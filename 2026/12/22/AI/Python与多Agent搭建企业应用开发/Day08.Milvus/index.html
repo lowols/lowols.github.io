@@ -1,0 +1,1365 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Day08.Milvus | Walon的技术博客</title><meta name="author" content="Leon Walon"><meta name="copyright" content="Leon Walon"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Day08.Milvus 之前我们都是使用InMemoryVectorStore这样的测试用向量库，而在项目中就必须使用企业级的高性能向量库了。今天我们就来学习企业最常用的高性能向量库就是Milvus 学习目标：  能使用Milvus定义Collection的Schema约束  能使用Milvus定义Collection的稀疏和稠密索引  能使用Milvus创建Collection  能使用Mil">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Day08.Milvus">
+<meta property="og:url" content="https://lowols.github.io/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/index.html">
+<meta property="og:site_name" content="Walon的技术博客">
+<meta property="og:description" content="Day08.Milvus 之前我们都是使用InMemoryVectorStore这样的测试用向量库，而在项目中就必须使用企业级的高性能向量库了。今天我们就来学习企业最常用的高性能向量库就是Milvus 学习目标：  能使用Milvus定义Collection的Schema约束  能使用Milvus定义Collection的稀疏和稠密索引  能使用Milvus创建Collection  能使用Mil">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png">
+<meta property="article:published_time" content="2026-12-22T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T15:42:54.177Z">
+<meta property="article:author" content="Leon Walon">
+<meta property="article:tag" content="Milvus">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lowols.github.io/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: {"appId":"LT5E5X8OYT","apiKey":"fb3624e785e54a179df31308a732967b","indexName":"hexo","hits":{"per_page":6},"languages":{"input_placeholder":"搜索文章","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Day08.Milvus',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-25 23:42:54'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/images/top.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Walon的技术博客"><span class="site-name">Walon的技术博客</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Day08.Milvus</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-22T12:00:00.000Z" title="发表于 2026-12-22 20:00:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-25T15:42:54.177Z" title="更新于 2026-12-25 23:42:54">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Day08.Milvus"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p><strong>Day08.Milvus</strong></p>
+<p>之前我们都是使用<code>InMemoryVectorStore</code>这样的测试用向量库，而在项目中就必须使用企业级的高性能向量库了。今天我们就来学习企业最常用的高性能向量库就是Milvus</p>
+<p>学习目标：</p>
+<ul>
+<li><p>能使用Milvus定义Collection的Schema约束</p>
+</li>
+<li><p>能使用Milvus定义Collection的稀疏和稠密索引</p>
+</li>
+<li><p>能使用Milvus创建Collection</p>
+</li>
+<li><p>能使用Milvus保存数据</p>
+</li>
+<li><p>能使用Milvus混合检索</p>
+</li>
+<li><p>能实现查询结果重排</p>
+</li>
+</ul>
+<h1 id="什么是Milvus"><a href="#什么是Milvus" class="headerlink" title="什么是Milvus"></a>什么是Milvus</h1><p>Milvus 由 Zilliz 开发，并即将捐赠给 Linux 基金会旗下的 LF AI &amp; Data Foundation，现已成为全球领先的开源向量数据库项目之一。 该项目采用 Apache 2.0 许可证发布，大多数贡献者来自高性能计算（HPC）领域的专家，他们专长于构建大规模系统和优化硬件感知代码。核心贡献者包括来自 Zilliz、ARM、NVIDIA、AMD、Intel、Meta、IBM、Salesforce、阿里巴巴和微软的专业人士。</p>
+<p>有趣的是，Zilliz 的每个开源项目都以鸟类命名，这一命名惯例象征着自由、远见以及技术的敏捷演进。Milvus是鹰科，鸢属的一种猛禽，以其飞行速度快、视力敏锐和非凡的适应能力而著称。</p>
+<p>Milvus 提供三种部署模式，覆盖广泛的数据规模——从 Jupyter Notebook 中的本地原型设计，到管理数百亿向量的大型 Kubernetes 集群：</p>
+<ul>
+<li><p>Milvus Lite 是一个 Python 库，可轻松集成到您的应用程序中。作为 Milvus 的轻量级版本，它非常适合在 Jupyter Notebook 中进行快速原型设计，或在资源有限的边缘设备上运行。<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/milvus_lite.md">了解更多</a>。</p>
+</li>
+<li><p>Milvus Standalone 是一种单服务器部署方案，所有组件打包到单个 Docker 镜像中，便于部署。<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/install_standalone-docker.md">了解更多</a>。</p>
+</li>
+<li><p>Milvus Distributed 可部署在 Kubernetes 集群上，采用专为数十亿量级甚至更大规模场景设计的云原生架构。该架构确保了关键组件的冗余性。<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/install_cluster-milvusoperator.md">了解更多</a>。</p>
+</li>
+</ul>
+<p>在我们提供的部署环境中，已经部署好了一套Milvus Standalone ，可以直接使用。</p>
+<h1 id="基本概念"><a href="#基本概念" class="headerlink" title="基本概念"></a>基本概念</h1><p>Milvus是向量数据库，与MySQL这样的关系型数据库一样都是存储数据的，因此在概念上有很多相似之处。</p>
+<h2 id="Collection、Field、Entity"><a href="#Collection、Field、Entity" class="headerlink" title="Collection、Field、Entity"></a>Collection、Field、Entity</h2><p>Milvus 中比较核心的概念有 3 个。它们与 MySQL 中的概念相似，但并不完全等价：</p>
+<table>
+<thead>
+<tr>
+<th>Milvus</th>
+<th>MySQL</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Collection</td>
+<td>Table</td>
+<td>一组结构相同的数据集合</td>
+</tr>
+<tr>
+<td>Field</td>
+<td>Column</td>
+<td>描述数据的某个属性，例如标题、文本、向量</td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>Row</td>
+<td>Collection 中的一条完整数据</td>
+</tr>
+</tbody></table>
+<p>下图展示了一个包含 8 个 Field 和 6 个 Entity 的 Collection：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_8930cc6e20444e872ce70d1f7b0d0bc1.png" alt="image.png"></p>
+<h2 id="Schema"><a href="#Schema" class="headerlink" title="Schema"></a>Schema</h2><p>MySQL中需要定义表结构，Milvus中也需要定义Collection结构。在Milvus中Collection结构是由Schema来控制的。</p>
+<p><strong>Schema</strong> 用来定义 Collection 中包含哪些 Field，以及每个 Field 的名称、数据类型和相关属性。</p>
+<p>常见的 Schema 属性可以按使用场景分为以下几类：</p>
+<table>
+<thead>
+<tr>
+<th>适用场景</th>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用</td>
+<td><code>field_name</code></td>
+<td>字段名称</td>
+</tr>
+<tr>
+<td></td>
+<td><code>datatype</code></td>
+<td>字段的数据类型</td>
+</tr>
+<tr>
+<td></td>
+<td><code>description</code></td>
+<td>字段说明</td>
+</tr>
+<tr>
+<td>主键</td>
+<td><code>is_primary</code></td>
+<td>是否为主键</td>
+</tr>
+<tr>
+<td></td>
+<td><code>auto_id</code></td>
+<td>是否由 Milvus 自动生成主键</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td><code>max_length</code></td>
+<td>字符串字段的最大长度</td>
+</tr>
+<tr>
+<td>向量</td>
+<td><code>dim</code></td>
+<td>向量的维度</td>
+</tr>
+<tr>
+<td>数组</td>
+<td><code>element_type</code></td>
+<td>数组中元素的数据类型</td>
+</tr>
+<tr>
+<td></td>
+<td><code>max_capacity</code></td>
+<td>数组最多可以保存的元素数量</td>
+</tr>
+</tbody></table>
+<p>以上属性并不是每个字段都需要配置，而是根据具体的数据类型来选择，Milvus支持的数据类型有很多，常见的有：</p>
+<ul>
+<li><p><code>VARCHAR</code>：也就是字符串，除了通用属性外，还需要设置<code>max_length</code>属性</p>
+</li>
+<li><p><code>INT32</code>、<code>INT64</code>：数字，通常设定通用属性即可</p>
+</li>
+<li><p><code>ARRAY</code>：数组，元素可以是其它类型，数组除了通用属性，还需要设定下列特有属性</p>
+<ul>
+<li><p><code>element_type</code>：数组中元素类型</p>
+</li>
+<li><p><code>max_capacity</code>：数组元素数量</p>
+</li>
+</ul>
+</li>
+<li><p>向量类型：下一节再细讲</p>
+</li>
+</ul>
+<p>在实际开发中，我们要根据文档的数据特点来选择合适的字段类型，例如官网给出的示例：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_d33571d2e49c77ce0e0250a416b72da7.png" alt="image.png"></p>
+<h2 id="Index"><a href="#Index" class="headerlink" title="Index"></a>Index</h2><p><strong>Index</strong>，也就是索引，用来提高数据检索速度。根据字段的数据类型不同，Milvus 中常用的索引可以分为三类：</p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>常见索引</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>稠密向量</td>
+<td><code>AUTOINDEX</code>、<code>HNSW</code>、<code>IVF_FLAT</code></td>
+<td>加速向量相似度检索</td>
+</tr>
+<tr>
+<td>稀疏向量</td>
+<td><code>SPARSE_INVERTED_INDEX</code></td>
+<td>加速稀疏向量检索</td>
+</tr>
+<tr>
+<td>标量字段（普通字段）</td>
+<td><code>INVERTED</code>、<code>BITMAP</code></td>
+<td>条件过滤，缩减向量检索范围</td>
+</tr>
+</tbody></table>
+<p>例如，一个保险产品文档切片：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;product_name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;达尔文12号重大疾病保险&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;category&quot;</span><span class="punctuation">:</span> <span class="string">&quot;重疾险&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;content&quot;</span><span class="punctuation">:</span> <span class="string">&quot;等待期后，被保人首次确诊合同约定的重大疾病，保险公司按照基本保险金额给付重大疾病保险金。&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>保存到 Milvus 时，这条文档可以同时包含下面几类数据：</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>示例数据</th>
+<th>数据类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>product_name</code></td>
+<td>达尔文12号重大疾病保险</td>
+<td>普通字段</td>
+<td>条件过滤</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>重疾险</td>
+<td>普通字段</td>
+<td>条件过滤</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>等待期后，被保险人首次确诊……</td>
+<td>普通字段</td>
+<td>展示</td>
+</tr>
+<tr>
+<td><code>dense_vector</code></td>
+<td><code>[0.12, -0.35, 0.67, ...]</code></td>
+<td>稠密向量</td>
+<td>向量检索</td>
+</tr>
+<tr>
+<td><code>sparse_vector</code></td>
+<td><code>&#123;1: 0.8, 3: 0.9, ...&#125;</code></td>
+<td>稀疏向量</td>
+<td>向量检索</td>
+</tr>
+</tbody></table>
+<p>其中：</p>
+<ul>
+<li><p><code>content</code>：也就是文档片段的原始内容，它的作用有两个，</p>
+<ul>
+<li><p>用来生成向量，</p>
+</li>
+<li><p>作为查询结果返回，也就是RAG检索的文档原文</p>
+</li>
+</ul>
+</li>
+<li><p><code>product_name</code>、<code>category</code>是文档原本的字段，用于条件过滤。类似数据库的<code>where key = value</code></p>
+</li>
+<li><p><code>dense_vector</code>、<code>sparse_vector</code>属于是衍生字段，通常是根据<code>content</code>内容向量化得来。</p>
+</li>
+</ul>
+<p>标量字段，也就是普通字段是类似于where条件的过滤，比较简单。</p>
+<p>但问题来了：</p>
+<blockquote>
+<p>这里的稠密向量、稀疏向量是什么意思呢？</p>
+</blockquote>
+<h3 id="稠密向量"><a href="#稠密向量" class="headerlink" title="稠密向量"></a>稠密向量</h3><p>Day07 中学习RAG时，我们使用 Embedding 模型将文本转换成向量，再根据向量相似度检索语义相近的文档。这里生成的就是<strong>稠密向量</strong>。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[<span class="number">0.12</span>, -<span class="number">0.35</span>, <span class="number">0.67</span>, <span class="number">0.28</span>, ...]</span><br></pre></td></tr></table></figure>
+
+<p>稠密向量的维度是固定的，例如<code>qwen3-embedding:0.6b</code>生成的是1024维的向量。并且大部分位置都有数值，所以称为“稠密”。</p>
+<p>稠密向量中的数值共同表示文本的语义，基于稠密向量的相似度检索就是根据<strong>语义检索</strong>，即使用户使用了不同的表达方式，只要含义相近，哪怕是写错字也可能检索到相关内容。</p>
+<p>例如：</p>
+<ul>
+<li><p>原始文档：<code>2.1.免责声明：遇到以下情形之一，不予理赔...</code></p>
+</li>
+<li><p>用户问题：<code>什么情况下保险不能赔？</code></p>
+</li>
+</ul>
+<p>两句话用词不同，但语义接近，稠密向量检索通常能够找到对应文档。</p>
+<h3 id="稀疏向量"><a href="#稀疏向量" class="headerlink" title="稀疏向量"></a>稀疏向量</h3><p>如果说稠密向量是基于语义的检索，那<strong>稀疏向量</strong>则是基于<strong>关键词</strong>的检索。</p>
+<p>稠密向量擅长理解语义，但在产品名称、疾病名称、条款编号等需要精确匹配的场景中不一定稳定。特别是一些专业词汇，一字之差意思就完全不同。</p>
+<p>例如，知识库中有两份保险条款：</p>
+<blockquote>
+<ul>
+<li><p>文档 A：本产品保障甲状腺乳头状癌。</p>
+</li>
+<li><p>文档 B：本产品保障甲状腺髓样癌。</p>
+</li>
+</ul>
+</blockquote>
+<p>用户询问：“甲状腺髓样癌是否可以赔付？”</p>
+<p>两份文档都包含“甲状腺”和“癌”，整体语义也非常接近。稠密向量检索可能认为它们都与问题高度相关，甚至把错误的文档 A 排在前面。</p>
+<p>稀疏向量检索则会重点关注“髓样癌”这个关键词，使包含完全匹配词语的文档 B 获得更高分。</p>
+<p>那么问题来了：</p>
+<blockquote>
+<p>什么是稀疏向量呢？它如何实现关键词检索呢？</p>
+</blockquote>
+<p>稀疏向量通常会有一份人类语言的<strong>词表</strong>。词表就是系统能够识别的所有词语集合，一个词表通常有几万到几十万词语，每个词语在向量中都有一个固定位置。例如下面这个简化的词表：</p>
+<table>
+<thead>
+<tr>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>…</th>
+<th>100000</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>医疗险</td>
+<td>重疾险</td>
+<td>意外险</td>
+<td>被保人</td>
+<td>等待期</td>
+<td>保险金</td>
+<td>投保年龄</td>
+<td>保费</td>
+<td>免责条款</td>
+<td>续保</td>
+<td>…</td>
+<td>xxx</td>
+</tr>
+</tbody></table>
+<p>文档转为稀疏向量，就是把文档中出现的重要词语在词表对应位置上给权重值，其他位置则是 <code>0</code>。示例文档含有：<em>被保人</em>、<em>等待期</em>、<em>保险金</em>，等词语，转换后的稀疏向量可以简化表示为：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0.9</span>, <span class="number">0.6</span>, <span class="number">0.7</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>]</span><br></pre></td></tr></table></figure>
+
+<p>实际系统中的词表可能包含几万甚至几十万词语，因此稀疏向量的维度通常很高。但是，一段文档只会涉及词表中的少量词语，所以绝大多数位置都是 <code>0</code>，这就是“<strong>稀疏</strong>”的含义。</p>
+<p>为了节省存储空间，实际使用时不需要保存大量的 <code>0</code>，只需要记录非零位置和对应的权重：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    <span class="number">3</span>: <span class="number">0.9</span>,</span><br><span class="line">    <span class="number">4</span>: <span class="number">0.6</span>,</span><br><span class="line">    <span class="number">5</span>: <span class="number">0.7</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>比较稀疏向量相似度，就是看关键词的出现位置和权重等是否接近，所以<strong>稀疏向量检索更擅长关键词的精确匹配检索</strong>。例如：地名、人名、医疗词汇等专有名词或者编号。</p>
+<p><strong>说明</strong>：</p>
+<p>稀疏向量的词条权重有两种获取方式：</p>
+<ul>
+<li><p><strong>统计式</strong>：<code>BM25</code>算法、<code>TF/IDF</code>算法等都是基于词频统计的稀疏检索算法，需要的计算资源较少，速度快</p>
+</li>
+<li><p><strong>学习式</strong>：<code>BGE-M3</code>、<code>SPLADE</code>，是基于神经网络模型训练实现稀疏检索，需要的计算资源多（GPU），速度慢，但理解能力会更强（带有一定的语义分析）</p>
+</li>
+</ul>
+<p>具体可以参考资料:</p>
+<ul>
+<li><p>官方文档：<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/v2.6.x/sparse/_vector.md">https://milvus.io/docs/zh/v2.6.x/sparse\_vector.md</a></p>
+</li>
+<li><p>本地资料：《资料\09.拓展资料\BGE-M3：稀疏嵌入、密集嵌入.pdf》</p>
+</li>
+</ul>
+<h3 id="索引类型"><a href="#索引类型" class="headerlink" title="索引类型"></a>索引类型</h3><p>由于稀疏向量、稠密向量、普通字段，在数据格式上有很大差别，因此建立索引的方式也不同。</p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>保存的内容</th>
+<th>常见索引</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>稠密向量</td>
+<td>文本的语义特征</td>
+<td><code>AUTOINDEX</code>、<code>HNSW</code>、<code>IVF_FLAT</code></td>
+</tr>
+<tr>
+<td>稀疏向量</td>
+<td>关键词及其权重</td>
+<td><code>SPARSE_INVERTED_INDEX</code></td>
+</tr>
+<tr>
+<td>普通字段</td>
+<td>名称、分类、状态等业务数据</td>
+<td><code>INVERTED</code>、<code>BITMAP</code></td>
+</tr>
+</tbody></table>
+<p>实际检索时，三类索引可以配合使用：</p>
+<ul>
+<li><p>先用普通字段索引过滤数据，缩小数据检索范围，</p>
+</li>
+<li><p>再用稠密向量索引匹配语义，稀疏向量索引匹配关键词。</p>
+</li>
+</ul>
+<p>稠密向量和稀疏向量不是替代关系，而是互补关系，实际中经常会同时使用两种检索方式，也就是<strong>混合检索</strong>。</p>
+<p><strong>说明</strong>：</p>
+<ul>
+<li><p>在Milvus中内置了BM25的稀疏向量实现，所以等一会儿我们会直接使用基于BM25的稀疏向量来演示。</p>
+</li>
+<li><p>想要了解更多 Milvus 的索引信息，可以参考官方文档：<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/index-explained.md">Index Explained | Milvus Documentation</a></p>
+</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>Milvus 是面向向量检索的数据库。除了向量之外，它也可以保存字符串、数字、数组等普通字段，并支持对这些字段创建索引和进行条件过滤。</p>
+<p>Milvus的概念与MySQL很相似：</p>
+<ul>
+<li><p>MySQL 使用 Table 组织数据，Milvus 使用 Collection；</p>
+</li>
+<li><p>MySQL 表有列，也就是字段；Milvus 的Collection有Field；</p>
+</li>
+<li><p>MySQL 创建表时需要定义列，Milvus 通过 Schema 定义 Field；</p>
+</li>
+<li><p>MySQL 和 Milvus 都可以通过索引提高检索效率，但 Milvus 需要根据向量字段和普通字段选择不同的 Index。</p>
+</li>
+</ul>
+<p>所以，我们要使用Milvus，也和使用MySQL的步骤类似：</p>
+<ol>
+<li><p>定义 Collection 的字段结构，也就是 Schema；<em>（MySQL定义表中每一个列的约束）</em></p>
+</li>
+<li><p>配置字段索引，也就是 Index；<em>（MySQL的字段索引）</em></p>
+</li>
+<li><p>根据 Schema 和 Index 创建 Collection。<em>（MySQL创建表）</em></p>
+</li>
+</ol>
+<h1 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h1><p>正式开始演示Milvus用法之前，我们要做一些准备工作：</p>
+<ul>
+<li><p>安装Milvus依赖</p>
+</li>
+<li><p>配置环境变量</p>
+</li>
+<li><p>准备文档</p>
+</li>
+<li><p>初始化向量模型</p>
+</li>
+</ul>
+<h2 id="安装依赖"><a href="#安装依赖" class="headerlink" title="安装依赖"></a>安装依赖</h2><p>首先是安装依赖：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv add pymilvus</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="环境变量"><a href="#环境变量" class="headerlink" title="环境变量"></a>环境变量</h2><p>Milvus也是数据库，需要将其URL地址配置到环境变量中。</p>
+<p>我们修改<code>.env</code>文件，添加下面的配置：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># milvus*</span></span><br><span class="line">MILVUS_HOST=<span class="number">192.168</span><span class="number">.150</span><span class="number">.101</span></span><br><span class="line">MILVUS_PORT=<span class="number">19530</span></span><br></pre></td></tr></table></figure>
+
+<p>然后，修改<code>app.core.config.py</code>文件，在<code>RAGSettings</code>中添加下面的配置：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">RAGSettings</span>(<span class="title class_ inherited__">EnvSettings</span>):</span><br><span class="line">    *<span class="string">&quot;&quot;&quot;RAG相关配置&quot;&quot;&quot;</span>*</span><br><span class="line">*    *mineru_token: <span class="built_in">str</span> = Field(alias=<span class="string">&quot;MINERU_TOKEN&quot;</span>)</span><br><span class="line">    milvus_host: <span class="built_in">str</span> = Field(alias=<span class="string">&quot;MILVUS_HOST&quot;</span>, default=<span class="string">&quot;127.0.0.1&quot;</span>)</span><br><span class="line">    milvus_port: <span class="built_in">int</span> = Field(alias=<span class="string">&quot;MILVUS_PORT&quot;</span>, default=<span class="number">19530</span>)</span><br><span class="line"></span><br><span class="line"><span class="meta">    @computed_field</span></span><br><span class="line"><span class="meta">    @property</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">milvus_url</span>(<span class="params">self</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">f&quot;http://<span class="subst">&#123;self.milvus_host&#125;</span>:<span class="subst">&#123;self.milvus_port&#125;</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="准备文档"><a href="#准备文档" class="headerlink" title="准备文档"></a>准备文档</h2><p>我们先把要写入索引库的文档准备好。</p>
+<p>我们在<code>notebooks/day08</code>下新建一个<code>01.Milvus.ipynb</code>文件，并拷贝昨天的测试资源：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_95dd7b4cc283919b6b7f5904f7a15b18.png" alt="image.png"></p>
+<p>然后在Notebook中新建一个Cell，把昨天的文档处理代码准备好：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langchain_text_splitters <span class="keyword">import</span> MarkdownHeaderTextSplitter</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">prepare_docs</span>():</span><br><span class="line">    *<span class="comment"># =============1.准备文档================*</span></span><br><span class="line">*    *<span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./resources/评估.md&#x27;</span>, <span class="string">&#x27;r&#x27;</span>, encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        doc = f.read()</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># =============2.切分文档================*</span></span><br><span class="line">*    <span class="comment"># 切分依据，这里是按照三级标题*</span></span><br><span class="line">*    *headers_to_split_on = [</span><br><span class="line">        (<span class="string">&quot;#&quot;</span>, <span class="string">&quot;h1&quot;</span>),</span><br><span class="line">        (<span class="string">&quot;##&quot;</span>, <span class="string">&quot;h2&quot;</span>),</span><br><span class="line">        (<span class="string">&quot;###&quot;</span>, <span class="string">&quot;h3&quot;</span>),</span><br><span class="line">    ]</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 创建切分器*</span></span><br><span class="line">*    *markdown_splitter = MarkdownHeaderTextSplitter(</span><br><span class="line">        headers_to_split_on,</span><br><span class="line">        strip_headers=<span class="literal">False</span>  *<span class="comment"># 在正文中是否去除标题，False，不去除*</span></span><br><span class="line">*    *)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 切分文档, 返回的是 list[Document]*</span></span><br><span class="line">*    *docs = markdown_splitter.split_text(doc)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> docs</span><br><span class="line"></span><br><span class="line">docs = prepare_docs()</span><br></pre></td></tr></table></figure>
+
+<p>切分好的文档结构是这样的：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;id&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">null</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;metadata&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;h1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第一章 教育概述&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第一节 中外教育家及其教育思想&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h3&quot;</span><span class="punctuation">:</span> <span class="string">&quot;（一）教育学萌芽时期代表作&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;page_content&quot;</span><span class="punctuation">:</span> <span class="string">&quot;# 第一章 教育概述  \n## 第一节 中外教育家及其教育思想  \n### （一）教育学萌芽时期代表作  \n国内：《学记》，世界最早，成文于战国末期，作者是乐正克。  \n国外：昆体良《雄辩术原理》/《论演说家的教育》。&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Document&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="向量模型"><a href="#向量模型" class="headerlink" title="向量模型"></a>向量模型</h2><p>我们依然使用之前演示过的<code>OllamaEmbedding</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langchain_ollama <span class="keyword">import</span> OllamaEmbeddings</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 1.初始化向量模型，可以把文档转稠密向量*</span></span><br><span class="line">embeddings = OllamaEmbeddings(</span><br><span class="line">    model=<span class="string">&quot;qwen3-embedding:0.6b&quot;</span>,  *<span class="comment"># 性价比高的模型*</span></span><br><span class="line">*    *dimensions=<span class="number">1024</span>  *<span class="comment"># 可选：减少维度以节省存储*</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h1 id="Collection操作"><a href="#Collection操作" class="headerlink" title="Collection操作"></a>Collection操作</h1><p>接下来，我们来演示Milvus的客户端操作collection。</p>
+<p>创建一个Collection的操作分为3步：</p>
+<ul>
+<li><p>定义Schema，也就是Field约束</p>
+</li>
+<li><p>定义Index，也就是添加索引</p>
+</li>
+<li><p>创建Collection，调用<code>client.create_collection</code>，传入</p>
+<ul>
+<li><p><code>collection_name</code>：collection名称</p>
+</li>
+<li><p><code>schema</code>：前面定义的schema信息</p>
+</li>
+<li><p><code>index_params</code>：前面定义的index信息</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="连接客户端"><a href="#连接客户端" class="headerlink" title="连接客户端"></a>连接客户端</h2><p>新建一个Cell，初始化Milvus的客户端：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> MilvusClient</span><br><span class="line"><span class="keyword">from</span> app.core.config <span class="keyword">import</span> settings</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 初始化客户端*</span></span><br><span class="line">client = MilvusClient(uri=settings.rag.milvus_url)</span><br><span class="line"></span><br><span class="line">*<span class="comment"># Collection名称*</span></span><br><span class="line">collection_name = <span class="string">&quot;my_collection_1&quot;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="创建collection"><a href="#创建collection" class="headerlink" title="创建collection"></a>创建collection</h2><p>我们准备好的文档结构是这样的：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;id&quot;</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;metadata&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;h1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第一章 教育概述&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第一节 中外教育家及其教育思想&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h3&quot;</span><span class="punctuation">:</span> <span class="string">&quot;（一）教育学萌芽时期代表作&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;page_content&quot;</span><span class="punctuation">:</span> <span class="string">&quot;# 第一章 教育概述  \n## 第一节 中外教育家及其教育思想  \n### （一）教育学萌芽时期代表作  \n国内：《学记》，世界最早，成文于战国末期，作者是乐正克。  \n国外：昆体良《雄辩术原理》/《论演说家的教育》。&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Document&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<p>我们来分析下文档的Schema，也就是需要的Field：</p>
+<ul>
+<li><p><code>id</code>：文档唯一标识，<code>INT</code>类型，一定需要，而且是主键</p>
+</li>
+<li><p><code>metadata</code>：元数据，也就是标题信息，可以作为过滤字段，我们存储一个h2进去演示用，<code>VARCHAR</code>类型</p>
+</li>
+<li><p><code>page_content</code>：原始文档内容，<code>VARCHAR</code>类型，稀疏和稠密向量都根据它生成</p>
+</li>
+</ul>
+<p>除了这3个基本字段，我们还需存储稀疏和稠密向量，用于检索文档。这两个字段属于是衍生字段，可以自定义：</p>
+<ul>
+<li><p><code>dense</code>：稠密向量，类型是<code>FLOAT_VECTOR</code></p>
+</li>
+<li><p><code>sparse</code>：稀疏向量，类型是<code>SPARSE_FLOAT_VECTOR</code></p>
+</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> Function, FunctionType, DataType</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">create_collection</span>():</span><br><span class="line">    *<span class="comment"># 1.schema*</span></span><br><span class="line">*    *schema = client.create_schema(</span><br><span class="line">        auto_id=<span class="literal">False</span>,  *<span class="comment"># 不自动生成id*</span></span><br><span class="line">*        *enable_dynamic_field=<span class="literal">False</span>,  *<span class="comment"># 是否允许动态字段*</span></span><br><span class="line">*    *)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 1.1.主键字段*</span></span><br><span class="line">*    *schema.add_field(field_name=<span class="string">&quot;id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="literal">True</span>)</span><br><span class="line">    *<span class="comment"># 1.2.稠密向量字段*</span></span><br><span class="line">*    *schema.add_field(field_name=<span class="string">&quot;dense&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=<span class="number">1024</span>)</span><br><span class="line">    *<span class="comment"># 1.3.稀疏向量字段*</span></span><br><span class="line">*    *schema.add_field(field_name=<span class="string">&quot;sparse&quot;</span>, datatype=DataType.SPARSE_FLOAT_VECTOR)</span><br><span class="line">    *<span class="comment"># 1.4.普通元数据字段，用来做数据过滤*</span></span><br><span class="line">*    *schema.add_field(field_name=<span class="string">&quot;h2&quot;</span>, datatype=DataType.VARCHAR, max_length=<span class="number">128</span>)</span><br><span class="line">    *<span class="comment"># 1.5.原始文档内容，需要被向量化*</span></span><br><span class="line">*    *schema.add_field(</span><br><span class="line">        field_name=<span class="string">&quot;content&quot;</span>,</span><br><span class="line">        datatype=DataType.VARCHAR,</span><br><span class="line">        max_length=<span class="number">2048</span>,</span><br><span class="line">        enable_analyzer=<span class="literal">True</span>,  *<span class="comment"># 允许对该字段分词，转BM25稀疏向量*</span></span><br><span class="line">*        *analyzer_params=&#123;<span class="string">&quot;type&quot;</span>: <span class="string">&quot;chinese&quot;</span>&#125;  *<span class="comment"># 指定分词方式，这里选择中文分词*</span></span><br><span class="line">*    *)</span><br><span class="line">    *<span class="comment"># 1.6.添加BM25函数，可以自动把原始文档转BM25向量存储*</span></span><br><span class="line">*    *bm25_function = Function(</span><br><span class="line">        name=<span class="string">&quot;text_bm25_emb&quot;</span>,  *<span class="comment"># Function name*</span></span><br><span class="line">*        *input_field_names=[<span class="string">&quot;content&quot;</span>],  *<span class="comment"># 包含原始文档数据的字段的名称*</span></span><br><span class="line">*        *output_field_names=[<span class="string">&quot;sparse&quot;</span>],  *<span class="comment"># 稀疏向量字段的名称*</span></span><br><span class="line">*        *function_type=FunctionType.BM25,  *<span class="comment"># Set to `BM25`*</span></span><br><span class="line">*    *)</span><br><span class="line">    schema.add_function(bm25_function)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 2.索引*</span></span><br><span class="line">*    *index_params = client.prepare_index_params()</span><br><span class="line">    *<span class="comment"># 2.1.稠密向量索引*</span></span><br><span class="line">*    *index_params.add_index(</span><br><span class="line">        field_name=<span class="string">&quot;dense&quot;</span>,  *<span class="comment"># 字段名*</span></span><br><span class="line">*        *index_type=<span class="string">&quot;AUTOINDEX&quot;</span>,  *<span class="comment"># 稠密向量索引方式*</span></span><br><span class="line">*        *metric_type=<span class="string">&quot;COSINE&quot;</span>  *<span class="comment"># 相似度计算方式，COSINE、IP*</span></span><br><span class="line">*    *)</span><br><span class="line">    *<span class="comment"># 2.2.稀疏向量索引*</span></span><br><span class="line">*    *index_params.add_index(</span><br><span class="line">        field_name=<span class="string">&quot;sparse&quot;</span>,  *<span class="comment"># 字段名*</span></span><br><span class="line">*        *index_type=<span class="string">&quot;SPARSE_INVERTED_INDEX&quot;</span>,  *<span class="comment"># 稀疏向量，采用倒排索引*</span></span><br><span class="line">*        *metric_type=<span class="string">&quot;BM25&quot;</span>,  *<span class="comment"># 相似度计算方式，支持 BM25、IP*</span></span><br><span class="line">*    *)</span><br><span class="line">    *<span class="comment"># 2.3.普通字段索引*</span></span><br><span class="line">*    *index_params.add_index(field_name=<span class="string">&quot;h2&quot;</span>, index_type=<span class="string">&quot;AUTOINDEX&quot;</span>)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 3.创建collection*</span></span><br><span class="line">*    *client.create_collection(</span><br><span class="line">        collection_name=collection_name,</span><br><span class="line">        schema=schema,</span><br><span class="line">        index_params=index_params</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">create_collection()</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>说明：</strong></p>
+<p>这里比较特殊的就是稀疏向量字段，我们不是手动把原始文档内容<code>content</code>转为稀疏向量，而是配置了Milvus内置的<code>bm25_function</code>，其关键配置是：</p>
+<ul>
+<li><p><code>input_field_names</code>：输入字段，就是原始文档字段，本例中是<code>content</code></p>
+</li>
+<li><p><code>output_field_names</code>：输出字段，就是保存稀疏向量的字段，本例中是<code>sparse</code></p>
+</li>
+</ul>
+<p>将来，Milvus会在存储阶段和检索阶段自动帮我们生成稀疏向量：</p>
+<ul>
+<li><p>存储文档时，<code>bm25_function</code>会自动根据<code>content</code>内容生成稀疏向量，存入<code>sparse</code>字段中</p>
+</li>
+<li><p>检索文档时，<code>bm25_function</code>会自动根据用户问题生成稀疏向量，作为检索条件</p>
+</li>
+</ul>
+<p>但需要特别注意的是，<code>input_field_names</code>指定的字段必须配置两个参数：</p>
+<ul>
+<li><p><code>enable_analyzer=True</code>：<em>允许对该字段分词，转BM25稀疏向量</em></p>
+</li>
+<li><p><code>analyzer_params=&#123;&quot;type&quot;: &quot;chinese&quot;&#125;</code>：* 指定分词方式，这里选择中文分词*</p>
+</li>
+</ul>
+<h2 id="查看Collection"><a href="#查看Collection" class="headerlink" title="查看Collection"></a>查看Collection</h2><p>示例：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 查看Collection*</span></span><br><span class="line">res = client.list_collections()</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(res)  *<span class="comment"># [&#x27;my_collection_1&#x27;]*</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="删除Collection"><a href="#删除Collection" class="headerlink" title="删除Collection"></a>删除Collection</h2><p>示例：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 删除Collection*</span></span><br><span class="line">client.drop_collection(collection_name=collection_name)</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h2 id="GUI"><a href="#GUI" class="headerlink" title="GUI"></a>GUI</h2><p>在虚拟机中，我们已经安装了Milvus的GUI工具，访问<a target="_blank" rel="noopener" href="http://192.168.150.101:3000/">http://192.168.150.101:3000</a> 即可查看到控制台：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_aa542cac322f218b4fcd94a46d5e8ecc.png" alt="image.png"></p>
+<p>进入后，点击侧边栏的对应按钮，可以查看Collection信息：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_8596f3b2998f91e074d3a20eddef5f93.png" alt="image.png"></p>
+<h1 id="Entity操作"><a href="#Entity操作" class="headerlink" title="Entity操作"></a>Entity操作</h1><p>准备好了Collection，就可以开始写入文档数据了，也就是Entity.</p>
+<p>Entity有三种常见操作：</p>
+<ul>
+<li><p><code>insert</code>：新增Entity，Entity格式为<code>dict</code>，可以是单个，也可以是<code>list</code></p>
+</li>
+<li><p><code>upsert</code>：新增或更新，原理是先根据id删除旧的，再填入新的，如果id不存在则等同于新增</p>
+</li>
+<li><p><code>delete</code>：删除，可以根据filter条件（非向量字段）删除、根据id删除</p>
+</li>
+</ul>
+<h2 id="insert"><a href="#insert" class="headerlink" title="insert"></a>insert</h2><p>先把前面切分的文档向量化，注意这里只有稠密向量，稀疏向量由Milvus的BM25函数自动生成：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 把文档向量化，要传入list[str]*</span></span><br><span class="line">vectors = embeddings.embed_documents([doc.page_content <span class="keyword">for</span> doc <span class="keyword">in</span> docs])</span><br></pre></td></tr></table></figure>
+
+<p>然后存入Collection：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># milvus接收的是dict，所以先做数据转换*</span></span><br><span class="line">data = [</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="string">&quot;id&quot;</span>: i+<span class="number">1</span>,</span><br><span class="line">        <span class="string">&quot;content&quot;</span>: doc.page_content,</span><br><span class="line">        <span class="string">&quot;h2&quot;</span>: doc.metadata.get(<span class="string">&quot;h2&quot;</span>, <span class="string">&quot;&quot;</span>),</span><br><span class="line">        <span class="string">&quot;dense&quot;</span>: vectors[i],  <span class="comment"># 稠密向量字段</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> i, doc <span class="keyword">in</span> <span class="built_in">enumerate</span>(docs)</span><br><span class="line">]</span><br><span class="line">*<span class="comment"># 插入*</span></span><br><span class="line">res = client.insert(collection_name, data)</span><br><span class="line"><span class="built_in">print</span>(res)</span><br><span class="line"></span><br><span class="line"><span class="comment">#&#123;&#x27;insert_count&#x27;: 21, &#x27;ids&#x27;: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]&#125;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<p>查看GUI，也能看到数据已经插入：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_3b9b75edaaeaacf3cc12e50cd0052bf2.png" alt="image.png"></p>
+<h2 id="upsert"><a href="#upsert" class="headerlink" title="upsert"></a>upsert</h2><p>upsert会先根据id删除旧的，再新增一条数据：</p>
+<ul>
+<li><p>如果id存在，等同于更新</p>
+</li>
+<li><p>如果id不存在，等同于新增</p>
+</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 1.准备两条数据</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># id为1的数据，修改其h2字段值，模拟更新</span></span><br><span class="line">data1 = data[<span class="number">0</span>]</span><br><span class="line">data1[<span class="string">&#x27;h2&#x27;</span>] = <span class="string">&quot;测试一下&quot;</span></span><br><span class="line"></span><br><span class="line"> <span class="comment"># id为2的数据，将其id修改为88，模拟新增</span></span><br><span class="line">data2 = data[<span class="number">1</span>]</span><br><span class="line">data2[<span class="string">&#x27;id&#x27;</span>] = <span class="number">88</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2.测试upsert</span></span><br><span class="line">res = client.upsert(collection_name, [data1, data2])</span><br><span class="line">**<span class="built_in">print</span>(res)<span class="comment"># &#123;&#x27;upsert_count&#x27;: 2, &#x27;ids&#x27;: [1, 88]&#125;*</span></span><br></pre></td></tr></table></figure>
+
+<p>打开GUI控制台，可以看到<code>id</code>为<code>1</code>的数据其字段<code>h2</code>已经被修改：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_86047b61a8d177c028d284c2249e8ef5.png" alt="image.png"></p>
+<p>同时，翻到最后一页，可以看到新增一条id为88的数据：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_179a33cc180fb1ae766dff9db29d540d.png" alt="image.png"></p>
+<h2 id="delete"><a href="#delete" class="headerlink" title="delete"></a>delete</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 根据id删除</span></span><br><span class="line">res = client.delete(collection_name, ids=[<span class="number">88</span>])</span><br><span class="line">**<span class="built_in">print</span>(res) <span class="comment"># &#123;&#x27;delete_count&#x27;: 1, &#x27;cost&#x27;: 0&#125;*</span></span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h1 id="Search"><a href="#Search" class="headerlink" title="Search"></a>Search</h1><p><code>search</code> 方法是进行向量相似性搜索的核心接口。Milvus的搜索采用了ANN（近似近邻）算法，搜索效率很高。</p>
+<p>ANN 和 k-Nearest Neighbors (kNN) 搜索是向量相似性搜索的常用方法。在 kNN 搜索中，必须将向量空间中的所有向量与搜索请求中携带的查询向量进行比较，然后找出最相似的向量，这既耗时又耗费资源。</p>
+<p>与 kNN 搜索不同，ANN 搜索算法要求提供一个索引文件，记录向量 Embeddings 的排序顺序。当收到搜索请求时，可以使用索引文件作为参考，快速找到可能包含与查询向量最相似的向量嵌入的子组。然后，你可以使用指定的度量类型来测量查询向量与子组中的向量之间的相似度，根据与查询向量的相似度对组成员进行排序，并找出前 K 个组成员。</p>
+<p>Milvus中ANN的索引方式有很多，比如最常用的：IVF_FLAT算法</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_5bfaf2f847059ee309ba187a503f9309.png" alt="image.png"></p>
+<h2 id="参数速查"><a href="#参数速查" class="headerlink" title="参数速查"></a>参数速查</h2><p>其常用参数及核心作用总结如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型&#x2F;结构</th>
+<th>作用与说明</th>
+<th>是否必填</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>collection_name</code></td>
+<td><code>string</code></td>
+<td>指定要执行搜索的目标集合名称。</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>list</code> &#x2F; <code>list[list]</code></td>
+<td>查询向量。可以是<strong>单个向量</strong>或包含<strong>多个向量</strong>的批量请求。</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td><code>anns_field</code></td>
+<td><code>string</code></td>
+<td>指定集合中用于存储向量的字段名称。</td>
+<td><strong>通常必填</strong></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>int</code></td>
+<td>返回与查询向量最相似的结果数量（即 <strong>top-K</strong>）。</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td><code>search_params</code><br></td>
+<td><code>dict</code><br></td>
+<td>配置搜索的详细参数。常用键值对示例：<br>- <code>&quot;metric_type&quot;</code>: 度量类型，如 <code>&quot;IP&quot;</code>(内积)、<code>&quot;L2&quot;</code>(欧氏距离)。<br>- <code>&quot;offset&quot;</code>: 与 <code>limit</code> 配合实现分页，表示跳过的记录数。<br>- <code>&quot;radius&quot;</code>, <code>&quot;range_filter&quot;</code>: 用于范围搜索。</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>filter</code><br></td>
+<td><code>string</code></td>
+<td>在向量搜索前执行的<strong>标量过滤</strong>表达式（如 <code>&quot;color == &#39;red&#39;&quot;</code>），用于缩小搜索范围。</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>output_fields</code><br></td>
+<td><code>list[string]</code></td>
+<td>指定搜索结果中需要返回的实体字段（如 <code>[&quot;id&quot;, &quot;color&quot;, &quot;price&quot;]</code>）。</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>order_by_fields</code></td>
+<td><code>list[dict]</code></td>
+<td>允许按标量字段排序（如 <code>[&#123;&quot;field&quot;: &quot;price&quot;, &quot;order&quot;: &quot;asc&quot;&#125;]</code>），覆盖默认的相似度排序。</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>ids</code><br></td>
+<td><code>list[int]</code></td>
+<td>通过已存在的主键 ID 替代 <code>data</code> 来指定查询向量。<strong>不可与 <strong><strong><code>data</code></strong></strong> 同时使用</strong>。</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>timezone</code><br></td>
+<td><code>string</code></td>
+<td>为本次搜索临时设置 IANA 时区（如 <code>&quot;America/Havana&quot;</code>），用于处理 <code>TIMESTAMPTZ</code> 字段。</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>使用要点提醒</strong>：</p>
+<ul>
+<li><p>分页时，<code>limit</code> 与 <code>offset</code> 的总和<strong>不能超过 16384</strong>。</p>
+</li>
+<li><p><code>search_params</code> 中的 <code>metric_type</code> 必须与集合索引构建时使用的类型一致。</p>
+</li>
+<li><p><code>ids</code> 与 <code>data</code> 是互斥的，只能提供其中一个。</p>
+</li>
+</ul>
+</blockquote>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> id, name             # output_fields</span><br><span class="line"><span class="keyword">from</span> xxx                    # collection_name</span><br><span class="line"><span class="keyword">where</span> name <span class="keyword">like</span> &quot;%xx%&quot;      # anns_field data</span><br><span class="line">limit <span class="number">10</span></span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h2 id="稠密向量检索"><a href="#稠密向量检索" class="headerlink" title="稠密向量检索"></a>稠密向量检索</h2><p>我们先定义一个稠密检索的函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 定义一个稠密检索的函数*</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">dense_search</span>(<span class="params">query: <span class="built_in">str</span></span>):</span><br><span class="line">    *<span class="comment"># 1.先把问题向量化*</span></span><br><span class="line">*    *query_vector = embeddings.embed_query(query)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 2.然后搜索：*</span></span><br><span class="line">*    *res = client.search(</span><br><span class="line">        collection_name=collection_name,    *<span class="comment"># Collection名称*</span></span><br><span class="line">*        *anns_field=<span class="string">&quot;dense&quot;</span>,                 *<span class="comment"># 检索字段名（稠密）*</span></span><br><span class="line">*        *data=[query_vector],                *<span class="comment"># 问题向量（稠密）*</span></span><br><span class="line">*        *limit=<span class="number">3</span>,                            *<span class="comment"># 查询文档最大数量*</span></span><br><span class="line">*        *search_params=&#123;<span class="string">&quot;metric_type&quot;</span>: <span class="string">&quot;COSINE&quot;</span>&#125;,  *<span class="comment"># 向量相似度算法，必须和索引时一致*</span></span><br><span class="line">*        *output_fields=[<span class="string">&quot;content&quot;</span>, <span class="string">&quot;h2&quot;</span>]  *<span class="comment"># 要返回的字段名，默认只返回id和score*</span></span><br><span class="line">*    *)</span><br><span class="line">    *<span class="comment"># 3.遍历结果*</span></span><br><span class="line">*    *<span class="keyword">for</span> hits <span class="keyword">in</span> res:</span><br><span class="line">        <span class="keyword">for</span> hit <span class="keyword">in</span> hits:</span><br><span class="line">            <span class="built_in">print</span>(hit)</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="语义相似查询"><a href="#语义相似查询" class="headerlink" title="语义相似查询"></a>语义相似查询</h3><p>稠密检索擅长语义相似度查询，用户输入模糊信息，也能检索到：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dense_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">15</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">0.6306518912315369</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;# 第二章 教育基本原理  \n## 第一节 教育的功能  \n### （一）个体发展功能和社会发展功能  \n教育的正向功能（积极功能）指教育有助于社会进步和个体发展的积极影响和作用。  \n教育的负向功能（消极功能）指阻碍社会进步和个体发展的消极影响和作用。  \n教育的显性功能是指教育活动依照教育目的，在实际运行中所出现的与之相吻合的结果。  \n教育的隐性功能指伴随显性功能所出现的非预期性的功能。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 教育的功能&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">16</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">0.5928167104721069</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;## 第二节 教育和社会的关系  \n### （一）政治与教育的关系  \n政治（经济制度）对教育具有决定作用，是决定教育性质的直接因素。具体表现为：决定了教育的性质和目的；决定了教育的领导权；决定了哪部分社会成员享有受教育的权利；决定了部分的教育内容；决定了教育的管理体制。  \n教育对政治发展的作用表现在：教育促进人的政治社会化；教育培养现代政治法律人才；教育促进现代政治民主化。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第二节 教育和社会的关系&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">21</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">0.5773072242736816</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （六）生产力与教育的关系  \n生产力对其它一切因素都起着决定的作用，是决定教育性质的根本因素。  \n生产力对教育的主要作用表现为：生产力发展水平决定着教育事业发展的规模和速度；生产力发展水平制约着人才培养的规格与教育结构；生产力的发展促进教育内容、教学方法和教学组织形式的发展与改革。  \n教育对生产力的作用表现为：教育再生产劳动力；教育是科学知识与技术发展的重要手段。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第二节 教育和社会的关系&#x27;</span>&#125;&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="专有名词查询"><a href="#专有名词查询" class="headerlink" title="专有名词查询"></a>专有名词查询</h3><p>如果用户搜索的内容是专有名称，就不一定能准确检索了：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 测试，《给教师的建议》是书的名字，属于专业名词*</span></span><br><span class="line">dense_search(<span class="string">&quot;给教师的建议是谁写的&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">1</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">0.48752158880233765</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;# 第一章 教育概述  \n## 第一节 中外教育家及其教育思想  \n### （一）教育学萌芽时期代表作  \n国内：《学记》，世界最早，成文于战国末期，作者是乐正克。  \n国外：昆体良《雄辩术原理》/《论演说家的教育》。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">6</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">0.45305097103118896</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （六）希腊三贤  \n**苏格拉底**：产婆术（谈话法），分三步：讽刺—定义—助产术。国外启发式教育第一人。  \n**柏拉图**：《理想国》提出普及教育的主张，教育目的是培养哲学王。  \n**亚里士多德**：提出自由教育，提倡对学生进行和谐全面发展的教育，灵魂说。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>&#125;&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="稀疏向量检索"><a href="#稀疏向量检索" class="headerlink" title="稀疏向量检索"></a>稀疏向量检索</h2><p>稀疏检索刚好与稠密检索相反，擅长关键词匹配，而不擅长语义分析。</p>
+<p>我们先定义一个稀疏检索函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 定义稀疏检索函数*</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">sparse_search</span>(<span class="params">query: <span class="built_in">str</span></span>):</span><br><span class="line">    *<span class="comment"># 1.直接检索，内置的hm25函数会自动把query转向量*</span></span><br><span class="line">*    *res = client.search(</span><br><span class="line">        collection_name=collection_name,  *<span class="comment"># Collection名称*</span></span><br><span class="line">*        *data=[query],</span><br><span class="line">        anns_field=<span class="string">&quot;sparse&quot;</span>,  *<span class="comment"># 检索字段名（稀疏）*</span></span><br><span class="line">*        *limit=<span class="number">3</span>,  *<span class="comment"># 查询文档最大数量*</span></span><br><span class="line">*        *output_fields=[<span class="string">&quot;content&quot;</span>, <span class="string">&quot;h2&quot;</span>]  *<span class="comment"># 要返回的字段名*</span></span><br><span class="line">*    *)</span><br><span class="line">    *<span class="comment"># 2.打印结果*</span></span><br><span class="line">*    *<span class="keyword">for</span> hits <span class="keyword">in</span> res:</span><br><span class="line">        <span class="keyword">for</span> hit <span class="keyword">in</span> hits:</span><br><span class="line">            <span class="built_in">print</span>(hit)</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="语义相似查询-1"><a href="#语义相似查询-1" class="headerlink" title="语义相似查询"></a>语义相似查询</h3><p>如果用户搜索内容与文档意思接近，但内容不同，往往检索不到：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 测试模糊的语义搜索，稀疏检索不太擅长*</span></span><br><span class="line">sparse_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">21</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">1.9043395519256592</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （六）生产力与教育的关系  \n生产力对其它一切因素都起着决定的作用，是决定教育性质的根本因素。  \n生产力对教育的主要作用表现为：生产力发展水平决定着教育事业发展的规模和速度；生产力发展水平制约着人才培养的规格与教育结构；生产力的发展促进教育内容、教学方法和教学组织形式的发展与改革。  \n教育对生产力的作用表现为：教育再生产劳动力；教育是科学知识与技术发展的重要手段。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第二节 教育和社会的关系&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">20</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">1.871191143989563</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （五）人口与教育的关系  \n人口对教育的作用主要表现在：人口的数量和增长是决定教育事业的规模、速度的一个重要因素；人口的质量影响教育的质量；人口的结构影响着教育的发展；人口流动影响着教育的发展。  \n教育对人口的作用主要表现在：控制人口的数量；提高人口的质量；改善人口结构；调整人才构成与流动等作用。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第二节 教育和社会的关系&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">5</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">1.8368871212005615</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （五）荀子主要思想  \n**人性论**：性恶论，化性起伪，善德是后天习得的，重视教育的作用。  \n**教学原则**：学以致用，锲而不舍。&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>&#125;&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="专有名词查询-1"><a href="#专有名词查询-1" class="headerlink" title="专有名词查询"></a>专有名词查询</h3><p>如果用户搜索的内容是专有名称，恰好是稀疏检索擅长的：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 专有名称查询：*</span></span><br><span class="line">sparse_search(<span class="string">&quot;给教师的建议是谁写的&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">8</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">5.089690685272217</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>, <span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （八）教育学分化时期代表人物及主要思想  \n**马卡连柯**：著有《教育诗》，提出集体主义教育。  \n**克鲁普斯卡娅**：著有《国民教育与民主制度》，是最早以马克思主义为基础探讨教育问题的教育家。  \n**杨贤江**：著有《新教育大纲》，是中国第一部以马克思主义为指导的教育学著作。  \n**凯洛夫**：著有《教育学》，是世界第一部马克思主义的教育学著作。  \n**布鲁姆**：著有《教学目标分类学》，提出了掌握学习理论：所有学生都能学好；目标分为认知、情感、动作技能。  \n**布鲁纳**：著有《教学过程》，提出了结构主义教学理论，倡导发现式学习。  \n**瓦·根舍因**：著有《范例教学理论》，与布鲁纳和赞可夫被认为课程现代化的三大代表人物。  \n**赞可夫**：著有《教学与发展》，提出了发展性教学理论的五原则：高难度、高速度、理论知识起主导作用、理解学习过程、所有学生包括差生都得到发展的原则。  \n**苏霍姆林斯基**：著有《给教师的建议》《把整个心灵献给孩子》《帕夫雷什中学》，提出个性全面和谐发展的教育思想，他的著作被称为“活的教育学”。  \n**巴班斯基**：著有《教学过程最优化》《教学教育过程最优化》，把现代控制论、系统论观点用于教学论研究，提出教学过程最优化的理论。  \n**皮亚杰**：提出儿童认知发展阶段论、道德发展阶段论，以及儿童与环境互相作用的两个过程：同化、顺应。  \n**维果斯基**：提出心理学的“文化—历史”发展理论；最近发展区理论，教学必须走在发展的前面；支架式教学；“内化”学说。&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">7</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">2.6363399028778076</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>, <span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （七）教育学创立时期代表人物及主要思想  \n**昆体良**：西方第一个专门论述教育问题的教育家。  \n**培根**：在《论科学的价值和发展》中首次把“教育学”作为一门独立的科学确立下来。  \n**夸美纽斯**（教育学之父、教育史上哥白尼）：代表作《大教学论》是教育学成为一门独立学科的标志。提出“泛智教育”、“班级授课制”和“学年制”；把教师比喻为太阳底下最光辉的事业。  \n**康德**：教育学作为一门课程在大学里讲授，始于康德。  \n**赫尔巴特**（传统教育代表、科学教育学之父）：《普通教育学》是教育学作为一门规范、独立的学科正式诞生的标志。提出以伦理学和心理学作为教育学的基础；教学要有教育性；三中心论：教师、教材、课堂；四阶段论：清楚、联想、系统和方法。  \n**杜威**（现代教育代表、实用主义哲学之父、儿童中心主义论、教育无目的论）：《民主主义与教育》提出教育的本质：教育即生活、教育即生长、教育即经验的改组或改造；学校即社会；从做中学；连带学习；三中心论：儿童、经验、活动；五步教学法：设疑—分析—假设—推断—验证。  \n**卢梭**：《爱弥儿》，提倡自然主义教育思想，认为教育的任务应该使儿童归于自然。  \n**洛克**：《教育漫画》，提出白板说，倡导绅士教育。  \n**裴斯泰洛奇**：《林哈德与葛笃德》，教育心理学化。  \n**斯宾塞**：反对思辨，主张用实证方法研究知识价值；生活预备说；科学知识最有价值，制定以科学知识为核心的课程体系。  \n**陶行知**：提出生活教育理论：生活即教育，社会即学校，教学做合一；“捧着一颗心来”（师德）；伟大的人民教育家。  \n**蔡元培**：思想自由，兼容并包；以美育代宗教；学界泰斗，人世楷模。&#x27;</span>&#125;&#125;</span><br><span class="line">&#123;<span class="string">&#x27;id&#x27;</span>: <span class="number">3</span>, <span class="string">&#x27;distance&#x27;</span>: <span class="number">2.613140344619751</span>, <span class="string">&#x27;entity&#x27;</span>: &#123;<span class="string">&#x27;h2&#x27;</span>: <span class="string">&#x27;第一节 中外教育家及其教育思想&#x27;</span>, <span class="string">&#x27;content&#x27;</span>: <span class="string">&#x27;### （三）孔子及《论语》主要思想  \n**教育作用**：庶、富、教；性相近，习相远。  \n**教育对象**：“有教无类”，教育民主思想。  \n**教育目的**：以完善人格为教育的首要目的，培养士和君子。  \n**教学内容**：文、行、忠、义。  \n**教学过程**：学、思、习、行。  \n**教学原则**：因材施教、启发诱导、学思结合、谦虚笃实。  \n**教师观**：其身正，不令而行；其身不正，虽令不从。&#x27;</span>&#125;&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="混合检索"><a href="#混合检索" class="headerlink" title="混合检索"></a>混合检索</h2><p>正如前面所演示的，单一采用稀疏或稠密检索都会存在问题:</p>
+<ul>
+<li><p><strong>稀疏检索</strong>: 可以精确匹配专业名词，但会漏掉同义词或语义接近的内容</p>
+</li>
+<li><p><strong>稠密检索</strong>: 擅长检索语义接近的内容，但可能错过专业名词，甚至错过关键词</p>
+</li>
+</ul>
+<p>所以，最佳的方案就是把两种方案结合，也就是<strong>混合检索</strong>。</p>
+<h3 id="混合检索流程"><a href="#混合检索流程" class="headerlink" title="混合检索流程"></a>混合检索流程</h3><p>混合检索流程是这样的：</p>
+<ol>
+<li><p><strong>多路召回</strong>：通过稀疏、稠密等多种方式分别查询文档列表，得到多个结果集</p>
+</li>
+<li><p><strong>融合重排</strong>：再将所有文档融合为一个列表，重新打分排序</p>
+</li>
+</ol>
+<p>混合搜索结合了稠密、稀疏等方法，既能提供广泛的语义理解，又能提供精确的术语查询。混合搜索充分利用了每种方法的优势，克服了单独方法的局限性，为复杂查询提供了更好的性能。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_31c5c24effc8f378810041db44070d6e.png" alt="image.png"></p>
+<p>但问题来了：</p>
+<blockquote>
+<p>多路召回的文档结果，该如何融合重排呢？</p>
+</blockquote>
+<p>常见的融合重排方式有：</p>
+<ul>
+<li><p>**加权求和: **首先需要对分数归一化，然后给不同的召回方案设置不同权重，然后合并分数</p>
+</li>
+<li><p><strong>RRF</strong>：基于倒数排名求和，只与排名有关，与分数无关。公式：1&#x2F;(k + rank)</p>
+</li>
+<li><p><strong>Cross-Encoder</strong>：利用神经网络模型，对多路结果做精排</p>
+</li>
+</ul>
+<h3 id="加权融合"><a href="#加权融合" class="headerlink" title="加权融合"></a>加权融合</h3><p><strong>加权融合</strong>顾名思义，就是给多路召回的文档分配不同的权重，然后将文档在每一路中的打分加权求和，重新排序。</p>
+<h4 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h4><p>例如，我们设定<strong>稠密</strong>与<strong>稀疏</strong>的权重比例为：<code>[0.6, 0.4]</code>，假设一篇文档得分如下：</p>
+<ul>
+<li><p>稠密检索得分：0.5</p>
+</li>
+<li><p>稀疏检索得分：0.8</p>
+</li>
+</ul>
+<p>最终得分就是：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">0.5</span> * <span class="number">0.6</span> + <span class="number">0.8</span> * <span class="number">0.4</span> = <span class="number">0.62</span></span><br><span class="line">─┬─   ─┬─   ─┬─   ─┬─</span><br><span class="line"> │     │     │     │</span><br><span class="line"> │     │     │     └──稀疏权重</span><br><span class="line"> │     │     └──稀疏得分</span><br><span class="line"> │     │     </span><br><span class="line"> │     └─稠密权重</span><br><span class="line"> └─ 稠密得分</span><br></pre></td></tr></table></figure>
+
+
+
+<p>不过，需要注意的是，由于不同的检索体系打分方式不同，分值差异可能较大：</p>
+<table>
+<thead>
+<tr>
+<th><strong>检索器</strong></th>
+<th><strong>分数范围</strong></th>
+<th><strong>典型值</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BM25</strong></td>
+<td>通常 0 ~ 10+</td>
+<td>0.5, 1.2, 5.0</td>
+</tr>
+<tr>
+<td><strong>向量余弦相似度</strong></td>
+<td>0 ~ 1（或 -1~1）</td>
+<td>0.85, 0.92</td>
+</tr>
+</tbody></table>
+<p>直接做加权求和没有意义，分数尺度大的检索器会主导结果。</p>
+<p>通常，我们都会把<strong>分数归一化</strong>，使所有分数分布到特定范围，比如<code>[0,1]</code>，常见的归一化方法有：</p>
+<ul>
+<li><p><strong>Min-Max</strong>: 计算简单，值范围固定为<code>[0,1]</code>，为公式为 score - min &#x2F; (max - min)</p>
+</li>
+<li><p><strong>Z-Score</strong>: 转为均值为0，标准差为1的正态分布。公式是 (s - avg) &#x2F; 标准差</p>
+</li>
+<li><p><strong>Softmax</strong>: 将分数转为概率分布，所有值在 0~1 之间，且总和为 1，分布均匀程度取决于temperature</p>
+</li>
+</ul>
+<p>整体流程如图：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_f76e6344e1c0c11001b17a2bdf2a6758.png" alt="image.png"></p>
+<h4 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h4><p>Milvus默认支持混合检索，基本步骤如下：</p>
+<ul>
+<li><p>创建多路请求，比如：稀疏、稠密</p>
+</li>
+<li><p>配置融合策略，比如：加权、RRF</p>
+</li>
+<li><p>发起请求</p>
+</li>
+</ul>
+<p>我们先定义一个混合检索函数，但融合重排策略作为参数传递：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># RRF 混合检索*</span></span><br><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> AnnSearchRequest</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">hybrid_search</span>(<span class="params">query: <span class="built_in">str</span>, ranker</span>):</span><br><span class="line">    *<span class="comment"># 1.创建稠密、稀疏请求*</span></span><br><span class="line">*    <span class="comment"># 稠密*</span></span><br><span class="line">*    *query_dense_vector = embeddings.embed_query(query)</span><br><span class="line">    dense_request = AnnSearchRequest(</span><br><span class="line">        data=[query_dense_vector],</span><br><span class="line">        anns_field=<span class="string">&quot;dense&quot;</span>,</span><br><span class="line">        param=&#123;<span class="string">&quot;metric_type&quot;</span>: <span class="string">&quot;COSINE&quot;</span>&#125;,</span><br><span class="line">        limit=<span class="number">3</span>,</span><br><span class="line">    )</span><br><span class="line">    *<span class="comment"># 稀疏*</span></span><br><span class="line">*    *sparse_request = AnnSearchRequest(</span><br><span class="line">        data=[query],</span><br><span class="line">        anns_field=<span class="string">&quot;sparse&quot;</span>,</span><br><span class="line">        param=&#123;<span class="string">&quot;metric_type&quot;</span>: <span class="string">&quot;BM25&quot;</span>&#125;,</span><br><span class="line">        limit=<span class="number">3</span>,</span><br><span class="line">    )</span><br><span class="line">    <span class="comment"># 混合在一起</span></span><br><span class="line">    reqs = [dense_request, sparse_request]</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 2.设定融合策略，发送请求*</span></span><br><span class="line">*    *res = client.hybrid_search(</span><br><span class="line">        collection_name=collection_name,</span><br><span class="line">        reqs=reqs,</span><br><span class="line">        ranker=ranker,</span><br><span class="line">        limit=<span class="number">2</span>,</span><br><span class="line">        output_fields=[<span class="string">&#x27;content&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>]</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">for</span> hits <span class="keyword">in</span> res:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;TopK results:&quot;</span>)</span><br><span class="line">        <span class="keyword">for</span> hit <span class="keyword">in</span> hits:</span><br><span class="line">            <span class="built_in">print</span>(hit)</span><br></pre></td></tr></table></figure>
+
+
+
+<p>然后使用Milvus提供好的权重融合策略：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> WeightedRanker</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 定义加权融合策略*</span></span><br><span class="line">ranker = WeightedRanker(<span class="number">0.5</span>, <span class="number">0.5</span>)</span><br><span class="line">*<span class="comment"># 测试*</span></span><br><span class="line">hybrid_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>, ranker)</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="RRF"><a href="#RRF" class="headerlink" title="RRF"></a>RRF</h3><p><strong>RRF（Reciprocal Rank Fusion，倒数排名融合）</strong> 是一种用于融合多个检索结果列表的算法，它与多路召回的文档得分无关，只关心排名。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>稠密</th>
+<th>稀疏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>**核心公式:     **${RRF}(d) &#x3D; \sum_{r&#x3D;1}^{n}\frac{1}{k + \text{rank}_r(d)}$</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$d$</td>
+<td>某个文档</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>常量，通常是60</td>
+</tr>
+<tr>
+<td>$\text{rank}_r(d)$</td>
+<td>文档 $d$ 在第 $r$ 个检索结果列表中的排名位置（从1开始）</td>
+</tr>
+<tr>
+<td>$\text{RRF}(d)$</td>
+<td>文档 $d$ 的最终融合得分</td>
+</tr>
+</tbody></table>
+<p>RRF 的特点：</p>
+<table>
+<thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无需归一化，因为与分数无关</td>
+<td>对排名靠后的文档不敏感</td>
+</tr>
+<tr>
+<td>对离群值不敏感</td>
+<td>无法处理得分&#x2F;置信度信息</td>
+</tr>
+<tr>
+<td>计算简单、效率高</td>
+<td></td>
+</tr>
+<tr>
+<td>可融合任意数量的检索列表</td>
+<td>所有检索源权重相同</td>
+</tr>
+</tbody></table>
+<p>Milvus同样提供了默认的RRF融合策略，用法如下：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> AnnSearchRequest, RRFRanker</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 定义RRF融合策略*</span></span><br><span class="line">ranker = RRFRanker(k=<span class="number">60</span>)</span><br><span class="line">*<span class="comment"># 测试*</span></span><br><span class="line">hybrid_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>, ranker)</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="Cross-Encoder"><a href="#Cross-Encoder" class="headerlink" title="Cross-Encoder"></a>Cross-Encoder</h3><p><strong>Cross-Encoder</strong>，交叉编码，把用户问题和每个文档一起输入模型，精确打分。</p>
+<p>与之相对的是：<strong>Bi-Encoder</strong>, 并行编码，把用户问题、文档分别交给模型，转为向量，然后比较相似度。</p>
+<p>Bi-Encoder由于是把文档和问题分开处理，所以可以把文档向量化放在离线阶段，存入向量库。检索时只需要把问题向量化，然后与文档向量比较即可。所以速度更快，能处理数以百万的文档，但精度略差，适合<strong>初筛</strong>。</p>
+<p>Cross-Encoder需要实时把文档和问题一起计算，效率较低，但精度较高，适合<strong>精排</strong>。</p>
+<p>我们之前所说的稀疏向量检索、稠密向量检索都属于是Bi-Encoder，相当于对文档做初步筛选。筛选后的结果再交给专业的Cross-Encoder模型做精排，检索的结果会更加精准。</p>
+<p>Cross-Encoder需要用专业的<strong>Reranker</strong>模型，比如：</p>
+<table>
+<thead>
+<tr>
+<th>模型名称</th>
+<th>研发机构</th>
+<th>发布时间</th>
+<th>参数量</th>
+<th>上下文长度</th>
+<th>授权协议</th>
+<th>核心亮点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3-Reranker-4B<br></td>
+<td>阿里通义</td>
+<td>2025-06</td>
+<td>4B<br></td>
+<td>32k<br></td>
+<td>Apache 2.0</td>
+<td>MMTEB-R 评分 72.74（高精度），支持32K长文本，中英文均衡适配，适合企业级高精度RAG</td>
+</tr>
+<tr>
+<td>mxbai-rerank-large-v2</td>
+<td>MixedBread</td>
+<td>2025-07</td>
+<td>1.5B</td>
+<td>8k</td>
+<td>Apache 2.0</td>
+<td>BEIR 18项任务零样本SOTA，完美适配德&#x2F;英&#x2F;西&#x2F;法等多语言场景，泛化性强</td>
+</tr>
+<tr>
+<td>bge-reranker-v2-m3<br></td>
+<td>BAAI</td>
+<td>2024-03</td>
+<td>567M</td>
+<td>8k</td>
+<td>Apache 2.0</td>
+<td>中文社区主流选择，量化后体积&lt;200MB，中英文混合场景表现突出，部署成本低</td>
+</tr>
+<tr>
+<td>jina-reranker-v3</td>
+<td>Jina AI</td>
+<td>202510</td>
+<td>0.6B</td>
+<td>默认8k</td>
+<td>CC-BY-NC-4.0（商用需授权）</td>
+<td>支持100+语言，专为Agentic-RAG场景微调，listwise交叉交互机制，适配多轮检索决策</td>
+</tr>
+<tr>
+<td>ms-marco-MiniLM-L6-v2</td>
+<td>Microsoft</td>
+<td>2021</td>
+<td>22M</td>
+<td>512</td>
+<td>MIT</td>
+<td>超轻量架构，CPU&#x2F;边缘端部署首选，英文通用场景标杆模型，推理速度快、集成成本低</td>
+</tr>
+<tr>
+<td>ColBERT v2</td>
+<td>CMU&#x2F;Stanford</td>
+<td>2021-12</td>
+<td>110M</td>
+<td>原生512</td>
+<td>MIT</td>
+<td>预编码+后期交互架构，百万级文档低延迟重排，吞吐较传统模型提升10倍，适合大规模英文知识库，长文本需分块处理</td>
+</tr>
+</tbody></table>
+<h4 id="实现方案"><a href="#实现方案" class="headerlink" title="实现方案"></a>实现方案</h4><p>Milvus天然支持Cross-Encoder的重排序方案，不过由于Cross-Encoder方案依赖于Rerank模型，所以需要你有可访问的Rerank模型服务才行。</p>
+<p>Milvus的Cross-Encoder重排实现流程是这样的：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_ba74ae465e62b619c10d6e6510d94dc8.png" alt="image.png"></p>
+<p>流程说明：</p>
+<ol>
+<li><p>初始查询：您的应用向 Milvus 发送查询请求</p>
+</li>
+<li><p>向量检索：Milvus 执行标准向量检索（可以是混合检索模式），以识别候选文档</p>
+</li>
+<li><p>候选召回：系统根据向量相似度，初步筛选出一组候选文档</p>
+</li>
+<li><p>模型评估：Rerank模型（Model Ranker Function）对（<strong>query-document</strong>）<strong>对</strong>进行处理：</p>
+<ul>
+<li><p>将Query和Document发送至外部模型服务</p>
+</li>
+<li><p>Rerank模型评估Query与每个Document之间的语义相关性</p>
+</li>
+<li><p>每个Document基于语义理解获得一个相关性分数</p>
+</li>
+</ul>
+</li>
+<li><p>智能重排：根据模型生成的相关性分数对文档重新排序</p>
+</li>
+<li><p>结果增强：您的应用收到的结果是按语义相关性排序的，而非仅依赖向量相似度</p>
+</li>
+</ol>
+<p>Milvus支持的外部模型有很多种，可以是自己部署的，也可以是云服务的：</p>
+<table>
+<thead>
+<tr>
+<th><strong>提供商</strong></th>
+<th>最适合</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>vLLM</strong></td>
+<td>需要深度语义理解和定制化的复杂应用</td>
+<td>- 支持各种大型语言模型<br>- 灵活的部署选项<br>- 更高的计算要求<br>- 更大的定制潜力</td>
+</tr>
+<tr>
+<td><strong>TEI</strong></td>
+<td>快速实施，资源利用率高</td>
+<td>- 针对文本操作进行优化的轻量级服务<br>- 部署更简便，资源需求更低<br>- 预优化重新排序模型<br>- 基础设施开销极低</td>
+</tr>
+<tr>
+<td><strong>Cohere</strong></td>
+<td>优先考虑可靠性和集成便捷性的企业级应用</td>
+<td>- 企业级可靠性和可扩展性<br>- 无需基础设施维护的托管服务<br>- 多语言重新排序功能<br>- 内置速率限制和错误处理</td>
+</tr>
+<tr>
+<td><strong>Voyage AI</strong></td>
+<td>具有特定性能和上下文要求的RAG应用</td>
+<td>- 专门针对重新排序任务训练的模型<br>- 针对不同文档长度的精细截断控制<br>- 针对生产环境工作负载优化的推理<br>- 多种模型变体（rerank-2、rerank-lite 等）</td>
+</tr>
+<tr>
+<td><strong>SiliconFlow</strong></td>
+<td>优先考虑成本效益的長文档处理应用</td>
+<td>- 支持可配置重叠度的先进文档分块技术<br>- 基于片段的评分<br>- 支持多种重新排序模型<br>- 提供标准版和专业版两种模型，性价比高</td>
+</tr>
+<tr>
+<td><strong>DashScope</strong></td>
+<td>使用阿里云或Qwen重新排序模型的应用程序<br>Milvus 3.x版本才支持</td>
+<td>- 托管式 DashScope 重新排序 API<br>- 支持以下重新排序模型：<code>gte-rerank-v2</code><br>- 基于 API 密钥的身份验证</td>
+</tr>
+<tr>
+<td><strong>Hugging Face</strong></td>
+<td>使用托管版 Hugging Face 句子相似度模型的应用程序<br></td>
+<td>- 使用托管版<code>hf-inference</code> 提供商<br>- 从 Hugging Face Hub 中选择模型<br>- 为每个候选项计算一个句子相似度分数<br>- 使用 API 密钥进行身份验证</td>
+</tr>
+</tbody></table>
+<p>有关各模型服务实现的详细信息，请参阅相关文档：</p>
+<ul>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/vllm-ranker.md">vLLM Ranker</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/tei-ranker.md">TEI Ranker</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/cohere-ranker.md">Cohere Ranker</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/voyage-ai-ranker.md">Voyage AI Ranker</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/siliconflow-ranker.md">SiliconFlow 排名器</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/dashscope-ranker.md">DashScope 排名系统</a></p>
+</li>
+<li><p><a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/hugging-face-ranker.md">Hugging Face 排名器</a></p>
+</li>
+</ul>
+<p><strong>注意：</strong></p>
+<p>DashScope的重排方案仅在Milvus3.0.x的版本才开始才支持，如果是小于这个版本，建议在企业中使用vLLM部署私有模型。</p>
+<p>下面，我们以DashScope为例来说明这种重排方案的用法。</p>
+<h4 id="配置密钥"><a href="#配置密钥" class="headerlink" title="配置密钥"></a>配置密钥</h4><p>不管使用哪种模型提供商，都需要在Milvus服务中配置授权密钥，也就是API_KEY.</p>
+<p>找到虚拟机中的<code>deploy/milvus/user.yaml</code>文件，将其中的<code>credential.dashscope_apikey.apikey</code>改成你自己的DashScope的<code>API_KEY</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">credential:</span><br><span class="line">  dashscope_apikey:</span><br><span class="line">    apikey: sk-xxxxxxx</span><br></pre></td></tr></table></figure>
+
+<p>然后重新启动milvus：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cd /root/deploy</span><br><span class="line"></span><br><span class="line">docker compose restart milvus</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="定义RerankFunction"><a href="#定义RerankFunction" class="headerlink" title="定义RerankFunction"></a>定义RerankFunction</h4><p>接着，我们回到Notebook，定义一个Cross-Encoder的Function：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># cross-encoder rerank*</span></span><br><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> Function, FunctionType</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">create_cross_encoder_ranker</span>(<span class="params">queries: <span class="built_in">list</span>[<span class="built_in">str</span>]</span>):</span><br><span class="line">    <span class="keyword">return</span> Function(</span><br><span class="line">        name=<span class="string">&quot;dashscope_semantic_ranker&quot;</span>,      *<span class="comment"># ranker名词，唯一即可*</span></span><br><span class="line">*        *input_field_names=[<span class="string">&quot;content&quot;</span>],          *<span class="comment"># 原始文档字段*</span></span><br><span class="line">*        *function_type=FunctionType.RERANK,  *<span class="comment"># ranker类型，这里是固定值*</span></span><br><span class="line">*        *params=&#123;</span><br><span class="line">            <span class="string">&quot;reranker&quot;</span>: <span class="string">&quot;model&quot;</span>,  *<span class="comment"># rerank类型，基于模型rerank，也就是cross-encoder*</span></span><br><span class="line">*            *<span class="string">&quot;provider&quot;</span>: <span class="string">&quot;ali&quot;</span>,  *<span class="comment"># rerank模型提供者*</span></span><br><span class="line">*            *<span class="string">&quot;model_name&quot;</span>: <span class="string">&quot;gte-rerank-v2&quot;</span>,  *<span class="comment"># rerank模型名称*</span></span><br><span class="line">*            *<span class="string">&quot;queries&quot;</span>: queries,  *<span class="comment"># 查询条件*</span></span><br><span class="line">*            *<span class="string">&quot;max_client_batch_size&quot;</span>: <span class="number">5</span>,  *<span class="comment"># 单批次中处理的文档最大数量*</span></span><br><span class="line">*        *&#125;,</span><br><span class="line">    )</span><br></pre></td></tr></table></figure>
+
+<p>这段代码是通用的代码，将来你的模型提供商会变化，但这段代码基本不变。</p>
+<p>Milvus中Cross-Encoder这种策略的Function定义是固定代码，变化的仅仅是模型的提供商、模型的名称。核心代码参数是这样的：</p>
+<ul>
+<li><p><code>name</code>：<em>ranker名词，自定义，但要唯一</em></p>
+</li>
+<li><p><code>input_field_names</code>：<em>用来存放原始文档的字段</em></p>
+</li>
+<li><p><code>params</code>：<em>ranker的核心参数</em></p>
+<ul>
+<li><p><code>reranker</code>：<em>rerank类型，支持model、rrf、weight等，model就是cross-encoder模式</em></p>
+</li>
+<li><p><code>provider</code>：<em>模型的提供商，就是上面说的几个</em></p>
+</li>
+<li><p><code>model_name</code>：<em>rerank模型名称</em></p>
+</li>
+<li><p><code>queries</code>：* 查询条件*</p>
+</li>
+<li><p><code>max_client_batch_size</code>：<em>单批次中处理的文档最大数量</em></p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="基于Cross-Encoder的混合检索"><a href="#基于Cross-Encoder的混合检索" class="headerlink" title="基于Cross-Encoder的混合检索"></a>基于Cross-Encoder的混合检索</h4><p>最后，沿用之前的混合检索函数，传递<code>create_cross_encoder_ranker</code>即可：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">cross_encoder_hybrid_search</span>(<span class="params">query: <span class="built_in">str</span></span>):</span><br><span class="line">    *<span class="comment"># 初始化一个cross-encoder的reranker*</span></span><br><span class="line">*    *cross_encoder_ranker = create_cross_encoder_ranker([query])</span><br><span class="line">    *<span class="comment"># 混合检索*</span></span><br><span class="line">*    *hybrid_search(query, cross_encoder_ranker)</span><br><span class="line">    </span><br><span class="line"></span><br><span class="line">cross_encoder_hybrid_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="过滤"><a href="#过滤" class="headerlink" title="过滤"></a>过滤</h2><p>除了向量搜索，Milvus也支持普通字段过滤。Milvus 收到携带过滤条件的搜索请求后，会将搜索范围限制在符合指定过滤条件的实体内，再进行向量检索，从而提高查询效率。</p>
+<p>如图：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_30dabb27d44bdc1790358ce44dfe3c8e.png" alt="image.png"></p>
+<p>Milvus中的混合检索条件就是一个普通字符串，其语法与MySQL的where条件几乎一样：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">filter</span> = <span class="string">&#x27;id == 1&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">filter</span> = <span class="string">&#x27;id &gt;= 1&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">filter</span> = <span class="string">&#x27;title like &quot;%重疾险%&quot;&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">filter</span> = <span class="string">&#x27;id in [11, 20, 30]&#x27;</span></span><br></pre></td></tr></table></figure>
+
+
+
+<p>具体语法参考官方文档：<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/basic-operators.md">https://milvus.io/docs/zh/basic-operators.md</a></p>
+<p>示例代码：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># RRF 混合检索</span></span><br><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> AnnSearchRequest</span><br><span class="line"></span><br><span class="line">**<span class="keyword">def</span> <span class="title function_">hybrid_search</span>(<span class="params">query: <span class="built_in">str</span>, ranker**, filter_query: <span class="built_in">str</span> = <span class="literal">None</span>**</span>):</span><br><span class="line">    <span class="comment"># 1.创建稠密、稀疏请求</span></span><br><span class="line">    <span class="comment"># 稠密</span></span><br><span class="line">    query_dense_vector = embeddings.embed_query(query)</span><br><span class="line">    dense_request = AnnSearchRequest(</span><br><span class="line">        data=[query_dense_vector],</span><br><span class="line">        anns_field=<span class="string">&quot;dense&quot;</span>,</span><br><span class="line">        param=&#123;<span class="string">&quot;metric_type&quot;</span>: <span class="string">&quot;COSINE&quot;</span>&#125;,</span><br><span class="line">        limit=<span class="number">3</span>,</span><br><span class="line">**        **<span class="built_in">filter</span>=filter_query**</span><br><span class="line">    )</span><br><span class="line">    <span class="comment"># 稀疏</span></span><br><span class="line">    sparse_request = AnnSearchRequest(</span><br><span class="line">        data=[query],</span><br><span class="line">        anns_field=<span class="string">&quot;sparse&quot;</span>,</span><br><span class="line">        param=&#123;<span class="string">&quot;metric_type&quot;</span>: <span class="string">&quot;BM25&quot;</span>&#125;,</span><br><span class="line">        limit=<span class="number">3</span>,</span><br><span class="line">**        **<span class="built_in">filter</span>=filter_query**</span><br><span class="line">    )</span><br><span class="line">    <span class="comment"># 混合在一起</span></span><br><span class="line">    reqs = [dense_request, sparse_request]</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2.设定融合策略，发送请求</span></span><br><span class="line">    res = client.hybrid_search(</span><br><span class="line">        collection_name=collection_name,</span><br><span class="line">        reqs=reqs,</span><br><span class="line">        ranker=ranker,</span><br><span class="line">        limit=<span class="number">2</span>,</span><br><span class="line">        output_fields=[<span class="string">&#x27;content&#x27;</span>, <span class="string">&#x27;h2&#x27;</span>]</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">for</span> hits <span class="keyword">in</span> res:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;TopK results:&quot;</span>)</span><br><span class="line">        <span class="keyword">for</span> hit <span class="keyword">in</span> hits:</span><br><span class="line">**            <span class="built_in">print</span>(hit)*</span><br><span class="line">   </span><br><span class="line">            </span><br><span class="line"><span class="keyword">from</span> pymilvus <span class="keyword">import</span> WeightedRanker</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 定义加权融合策略*</span></span><br><span class="line">ranker = WeightedRanker(<span class="number">0.5</span>, <span class="number">0.5</span>)</span><br><span class="line">*<span class="comment"># 测试*</span></span><br><span class="line">hybrid_search(<span class="string">&quot;教育的负面作用是什么&quot;</span>, ranker, filter_query=<span class="string">&quot;h2 == &#x27;第一节 教育的功能&#x27;&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+
+<p>数组类型字段比较特殊，过滤条件语法也很特殊，详见文档：<a target="_blank" rel="noopener" href="https://milvus.io/docs/zh/array/_data/_type.md">https://milvus.io/docs/zh/array\_data\_type.md</a></p>
+<h1 id="LangChain-Milvus"><a href="#LangChain-Milvus" class="headerlink" title="LangChain-Milvus"></a>LangChain-Milvus</h1><p>在之前我们都是使用Milvus的官方客户端，它的功能更全面，可以支持灵活定制，但使用起来有点麻烦。比较适合于需要各种定制化功能的场景。</p>
+<p>其实LangChain也是支持Milvus的，相比官方的客户端，LangChain功能有一定的限制，比如：</p>
+<ul>
+<li><p>混合检索仅支持稀疏+稠密两种模式</p>
+</li>
+<li><p>不支持多模态向量检索</p>
+</li>
+<li><p>不支持对普通字段加索引</p>
+</li>
+<li><p>…</p>
+</li>
+</ul>
+<p>不过，这对于大多数的场景已经够用了。接下来我们就来学习LangChain的Milvus客户端。</p>
+<h2 id="准备工作-1"><a href="#准备工作-1" class="headerlink" title="准备工作"></a>准备工作</h2><p>正式开始之前，我们先做一些准备工作。</p>
+<h3 id="安装依赖-1"><a href="#安装依赖-1" class="headerlink" title="安装依赖"></a>安装依赖</h3><p>LangChain提供了Milvus的特有依赖，需要单独安装：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv add langchain-milvus</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="准备文档-1"><a href="#准备文档-1" class="headerlink" title="准备文档"></a>准备文档</h3><p>为了不与之前的Milvus测试冲突，我们会重新准备文档，创建新的Collection.</p>
+<p>首先，在<code>notebooks/day08</code>下新建一个<code>02.LangChain-Milvus.ipynb</code>文件：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_74ca157bdc0c4e3b34d823c950752a85.png" alt="image.png"></p>
+<p>在第一个Cell中读取文档：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 一、准备文档*</span></span><br><span class="line"><span class="keyword">from</span> langchain_text_splitters <span class="keyword">import</span> MarkdownHeaderTextSplitter</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">prepare_docs</span>():</span><br><span class="line">    *<span class="comment"># =============1.准备文档================*</span></span><br><span class="line">*    *<span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&#x27;./resources/评估.md&#x27;</span>, <span class="string">&#x27;r&#x27;</span>, encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        doc = f.read()</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># =============2.切分文档================*</span></span><br><span class="line">*    <span class="comment"># 切分依据，这里是按照三级标题*</span></span><br><span class="line">*    *headers_to_split_on = [</span><br><span class="line">        (<span class="string">&quot;#&quot;</span>, <span class="string">&quot;h1&quot;</span>),</span><br><span class="line">        (<span class="string">&quot;##&quot;</span>, <span class="string">&quot;h2&quot;</span>),</span><br><span class="line">        (<span class="string">&quot;###&quot;</span>, <span class="string">&quot;h3&quot;</span>),</span><br><span class="line">    ]</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 创建切分器*</span></span><br><span class="line">*    *markdown_splitter = MarkdownHeaderTextSplitter(</span><br><span class="line">        headers_to_split_on,</span><br><span class="line">        strip_headers=<span class="literal">False</span>  *<span class="comment"># 在正文中是否去除标题，False，不去除*</span></span><br><span class="line">*    *)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 切分文档, 返回的是 list[Document]*</span></span><br><span class="line">*    *docs = markdown_splitter.split_text(doc)</span><br><span class="line"></span><br><span class="line">    *<span class="comment"># 为了方便查看，给每个Document加一个id，从1开始递增，但要注意的是LangChain的文档id要求是str*</span></span><br><span class="line">*    *<span class="keyword">for</span> i, doc <span class="keyword">in</span> <span class="built_in">enumerate</span>(docs, start=<span class="number">1</span>):</span><br><span class="line">        doc.<span class="built_in">id</span> = <span class="built_in">str</span>(i)</span><br><span class="line">    <span class="keyword">return</span> docs</span><br><span class="line"></span><br><span class="line">docs = prepare_docs()</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>注意：</strong></p>
+<ul>
+<li><p>LangChain写入Milvus的文档如果自定义ID，则ID必须是字符串类型！</p>
+</li>
+<li><p>也可以不指定ID，则ID由Milvus生成，为INT64类型</p>
+</li>
+</ul>
+<h3 id="向量模型-1"><a href="#向量模型-1" class="headerlink" title="向量模型"></a>向量模型</h3><p>与之前类似，我们还是使用Ollama的向量模型：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 二、初始化向量模型*</span></span><br><span class="line"><span class="keyword">from</span> langchain_ollama <span class="keyword">import</span> OllamaEmbeddings</span><br><span class="line"></span><br><span class="line">*<span class="comment"># 1.初始化向量模型*</span></span><br><span class="line">embeddings = OllamaEmbeddings(</span><br><span class="line">    model=<span class="string">&quot;qwen3-embedding:0.6b&quot;</span>,  *<span class="comment"># 性价比高的模型*</span></span><br><span class="line">*    *dimensions=<span class="number">1024</span>  *<span class="comment"># 可选：减少维度以节省存储*</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+
+
+<p>OK，准备工作都完成了。</p>
+<h2 id="VectorStore"><a href="#VectorStore" class="headerlink" title="VectorStore"></a>VectorStore</h2><p>LangChain中的操作是基于VectorStore的，当我们初始化VectorStore时，它可以自动帮我完成下列事情：</p>
+<ul>
+<li><p>自动根据<code>Document</code>中的数据生成schema，有一些固定的字段：</p>
+<ul>
+<li><p><code>pk</code>：也就是主键，如果你提供了id，就用你的id值，没有的话会由Milvus自动生成</p>
+</li>
+<li><p><code>text</code>：就是原始文本字段，存储的是<code>Document</code>的<code>page_content</code>值</p>
+</li>
+<li><p><code>向量字段</code>：会根据<code>text</code>值自动生成稠密和稀疏向量，名字可自定义</p>
+</li>
+<li><p><code>普通字段</code>：<code>Document</code>的<code>metadata</code>会被展开，其中的每个字段都会成为Collection中的一个字段</p>
+</li>
+</ul>
+</li>
+<li><p>自动给向量字段加索引，但其它字段不会有索引</p>
+</li>
+<li><p>初始化Collection</p>
+</li>
+<li><p>批量导入文档，也就是Entity</p>
+</li>
+</ul>
+<h3 id="初始化VectorStore"><a href="#初始化VectorStore" class="headerlink" title="初始化VectorStore"></a>初始化VectorStore</h3><p>示例代码：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 三、初始化Collection，或者叫VectorStore</span></span><br><span class="line"><span class="keyword">from</span> langchain_milvus <span class="keyword">import</span> Milvus, BM25BuiltInFunction</span><br><span class="line"><span class="keyword">from</span> app.core.config <span class="keyword">import</span> settings</span><br><span class="line"></span><br><span class="line">vectorstore = Milvus(</span><br><span class="line">    embeddings,                             <span class="comment"># 稠密向量模型</span></span><br><span class="line">    collection_name=<span class="string">&quot;langchain_collection&quot;</span>, <span class="comment"># collection名称</span></span><br><span class="line">    builtin_function=BM25BuiltInFunction(   <span class="comment"># 生成稀疏向量的函数</span></span><br><span class="line">        analyzer_params=&#123;<span class="string">&quot;type&quot;</span>: <span class="string">&quot;chinese&quot;</span>&#125; <span class="comment"># 指定中文分词</span></span><br><span class="line">    ),</span><br><span class="line">    vector_field=[<span class="string">&quot;dense&quot;</span>, <span class="string">&quot;sparse&quot;</span>],       <span class="comment"># 向量字段，包括稠密和稀疏</span></span><br><span class="line">    connection_args=&#123;</span><br><span class="line">        <span class="string">&quot;uri&quot;</span>: settings.rag.milvus_url,     <span class="comment"># milvus的uri路径</span></span><br><span class="line">    &#125;,</span><br><span class="line">    <span class="comment"># index_params=[index_param],             # 可选，索引参数，必须与vector_field对应</span></span><br><span class="line">    drop_old=<span class="literal">True</span>,                          <span class="comment"># 是否删除旧的collection，避免重复创建</span></span><br><span class="line">**)*</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="批量新增"><a href="#批量新增" class="headerlink" title="批量新增"></a>批量新增</h3><p>新增调用<code>add_documents()</code>直接 传入<code>list[Document]</code>即可，LangChain会自动根据Document生成Schema、Index、Collection，完全不用我们操心。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 四、添加数据*</span></span><br><span class="line">vectorstore.add_documents(docs)</span><br></pre></td></tr></table></figure>
+
+<p>此时，查看GUI界面，会发现Collection创建完毕了：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_da0072ac0785a238038633248ce245a1.png" alt="image.png"></p>
+<p>而且数据页已经导入：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_f77a85fee40c29df8ca86b2e3164e734.png" alt="image.png"></p>
+<h3 id="删除"><a href="#删除" class="headerlink" title="删除"></a>删除</h3><p>支持基于id的删除：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 1.删除，传入id集合*</span></span><br><span class="line">vectorstore.delete([<span class="number">468439912009399490</span>])</span><br></pre></td></tr></table></figure>
+
+
+
+<p>查看GUI界面，可以发现id为<code>468439912009399490</code>的文档已经没有了，总数量只有20了：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus_Img/img_190da362fe02e80446d27ab9b74b7aea.png" alt="image.png"></p>
+<h2 id="检索"><a href="#检索" class="headerlink" title="检索"></a>检索</h2><p>LangChain-Milvus实现了VectorStore接口，所以用法与昨天讲的VectorStore基本一样，并且也支持混合检索和融合策略了。</p>
+<p>我们以<code>similarity_search_with_score</code>为例，它接收参数：</p>
+<ul>
+<li><p><code>query</code>：查询条件</p>
+</li>
+<li><p><code>k</code>：查询文档数量</p>
+</li>
+<li><p><code>ranker_type</code>：重排策略，目前只支持<code>weighted</code>、<code>rrf</code>两个值</p>
+</li>
+<li><p><code>ranker_params</code>：重排参数，<code>ranker_type</code>不同，传入值也不同</p>
+<ul>
+<li><p><code>weighted</code>：传入<code>&#123;&quot;weights&quot;: [0.4, 0.6]&#125;</code></p>
+</li>
+<li><p><code>rrf</code>：传入<code>&#123;&quot;k&quot;: 60&#125;</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：一旦你的Collection设定了稀疏向量，LangChain默认会自动开启<strong>加权混合检索</strong>，必须传入混合检索参数，否则会报错。</p>
+<h3 id="基于权重的混合检索"><a href="#基于权重的混合检索" class="headerlink" title="基于权重的混合检索"></a>基于权重的混合检索</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 五、基于权重的混合检索*</span></span><br><span class="line">query = <span class="string">&quot;给教师的建议是谁写的&quot;</span></span><br><span class="line"></span><br><span class="line">*<span class="comment"># 带得分的相似度检索，返回值是list[tuple[Document, float]]*</span></span><br><span class="line">result = vectorstore.similarity_search_with_score(</span><br><span class="line">    query,</span><br><span class="line">    ranker_type=<span class="string">&quot;weighted&quot;</span>,</span><br><span class="line">    ranker_params=&#123;<span class="string">&quot;weights&quot;</span>: [<span class="number">0.4</span>, <span class="number">0.6</span>]&#125;</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> doc, score <span class="keyword">in</span> result:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;============score: <span class="subst">&#123;score&#125;</span>==============&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(doc.model_dump_json(indent=<span class="number">2</span>))</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="基于RRF的混合检索"><a href="#基于RRF的混合检索" class="headerlink" title="基于RRF的混合检索"></a>基于RRF的混合检索</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">*<span class="comment"># 六、基于RRF的混合检索*</span></span><br><span class="line">query = <span class="string">&quot;给教师的建议是谁写的&quot;</span></span><br><span class="line"></span><br><span class="line">*<span class="comment"># 带得分的相似度检索，返回值是list[tuple[Document, float]]*</span></span><br><span class="line">result = vectorstore.similarity_search_with_score(</span><br><span class="line">    query,</span><br><span class="line">    ranker_type=<span class="string">&quot;rrf&quot;</span>,</span><br><span class="line">    ranker_params=&#123;<span class="string">&quot;k&quot;</span>: <span class="number">60</span>&#125;</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> doc, score <span class="keyword">in</span> result:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;============score: <span class="subst">&#123;score&#125;</span>==============&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(doc.model_dump_json(indent=<span class="number">2</span>))</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="过滤搜索"><a href="#过滤搜索" class="headerlink" title="过滤搜索"></a>过滤搜索</h3><p>LangChain是支持过滤检索的，表达式与Milvus一样：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">query = <span class="string">&quot;给教师的建议是谁写的&quot;</span></span><br><span class="line"></span><br><span class="line">*<span class="comment"># 带得分的相似度检索，返回值是list[tuple[Document, float]]*</span></span><br><span class="line">result = vectorstore.similarity_search_with_score(</span><br><span class="line">    query,</span><br><span class="line">    ranker_type=<span class="string">&quot;rrf&quot;</span>,</span><br><span class="line">    ranker_params=&#123;<span class="string">&quot;k&quot;</span>: <span class="number">60</span>&#125;,</span><br><span class="line">    expr=<span class="string">&#x27;h3 like &quot;%代表人物%&quot;&#x27;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> doc, score <span class="keyword">in</span> result:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;============score: <span class="subst">&#123;score&#125;</span>==============&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(doc.model_dump_json(indent=<span class="number">2</span>))</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="基于Cross-Encoder的混合检索-1"><a href="#基于Cross-Encoder的混合检索-1" class="headerlink" title="基于Cross-Encoder的混合检索"></a>基于Cross-Encoder的混合检索</h3><p>rrf和加权是LangChain默认支持的重排方案，因此可以用<code>ranker_type</code>直接指定。</p>
+<p>但LangChain是不支持Cross-Encoder混合检索的，此时不能用<code>ranker_type</code>了，而是直接传递一个自定义的<code>reranker</code>.</p>
+<p>例如，我们要使用DashScope的重排模型，这么做：</p>
+<ol>
+<li>先定义生成ranker的函数</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">create_cross_encoder_ranker</span>(<span class="params">queries: <span class="built_in">list</span>[<span class="built_in">str</span>]</span>):</span><br><span class="line">    <span class="keyword">return</span> Function(</span><br><span class="line">        name=<span class="string">&quot;dashscope_semantic_ranker&quot;</span>,  *<span class="comment"># ranker名词，唯一即可*</span></span><br><span class="line">*        *input_field_names=[<span class="string">&quot;text&quot;</span>],  *<span class="comment"># 原始文档字段*</span></span><br><span class="line">*        *function_type=FunctionType.RERANK,  *<span class="comment"># ranker类型，这里是固定值*</span></span><br><span class="line">*        *params=&#123;</span><br><span class="line">            <span class="string">&quot;reranker&quot;</span>: <span class="string">&quot;model&quot;</span>,  *<span class="comment"># rerank类型，基于模型rerank，也就是cross-encoder*</span></span><br><span class="line">*            *<span class="string">&quot;provider&quot;</span>: <span class="string">&quot;ali&quot;</span>,  *<span class="comment"># rerank模型提供者*</span></span><br><span class="line">*            *<span class="string">&quot;model_name&quot;</span>: <span class="string">&quot;gte-rerank-v2&quot;</span>,  *<span class="comment"># rerank模型名称*</span></span><br><span class="line">*            *<span class="string">&quot;queries&quot;</span>: queries,  *<span class="comment"># 查询条件*</span></span><br><span class="line">*            *<span class="string">&quot;max_client_batch_size&quot;</span>: <span class="number">5</span>,  *<span class="comment"># 向模型发送请求时的批处理限制*</span></span><br><span class="line">*        *&#125;,</span><br><span class="line">    )</span><br></pre></td></tr></table></figure>
+
+
+
+<ol start="2">
+<li>再定义混合检索函数：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">cross_encoder_hybrid_search</span>(<span class="params">query: <span class="built_in">str</span>, <span class="built_in">filter</span>: <span class="built_in">str</span> = <span class="string">&quot;&quot;</span></span>):</span><br><span class="line">    *<span class="comment"># 1.混合搜索*</span></span><br><span class="line">*    *_search_results = vectorstore.similarity_search_with_score(</span><br><span class="line">        query,</span><br><span class="line">        k=<span class="number">3</span>,            <span class="comment"># 最终返回的TopK</span></span><br><span class="line">        fetch_k=<span class="number">5</span>,      <span class="comment"># 初筛时召回的文档的数量</span></span><br><span class="line">        expr=<span class="built_in">filter</span>,</span><br><span class="line">        reranker=create_cross_encoder_ranker([query])</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">return</span> _search_results</span><br></pre></td></tr></table></figure>
+
+
+
+<p>测试：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">query = <span class="string">&quot;教育的负面作用是什么&quot;</span></span><br><span class="line">results = cross_encoder_hybrid_search(query, <span class="string">&#x27;h2 like &quot;%教育的功能%&quot;&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">============score<span class="punctuation">:</span> <span class="number">0.29470494389533997</span>==============</span><br><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;id&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">null</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;metadata&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;h1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第二章 教育基本原理&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;第一节 教育的功能&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;h3&quot;</span><span class="punctuation">:</span> <span class="string">&quot;（一）个体发展功能和社会发展功能&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;pk&quot;</span><span class="punctuation">:</span> <span class="string">&quot;15&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;page_content&quot;</span><span class="punctuation">:</span> <span class="string">&quot;# 第二章 教育基本原理  \n## 第一节 教育的功能  \n### （一）个体发展功能和社会发展功能  \n教育的正向功能（积极功能）指教育有助于社会进步和个体发展的积极影响和作用。  \n教育的负向功能（消极功能）指阻碍社会进步和个体发展的消极影响和作用。  \n教育的显性功能是指教育活动依照教育目的，在实际运行中所出现的与之相吻合的结果。  \n教育的隐性功能指伴随显性功能所出现的非预期性的功能。&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Document&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://lowols.github.io">Leon Walon</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://lowols.github.io/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/">https://lowols.github.io/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://lowols.github.io" target="_blank">Walon的技术博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Milvus/">Milvus</a></div><div class="post_share"><div class="social-share" data-image="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/" title="Day09.保险顾问RAG"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Day09.保险顾问RAG</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/" title="Day07. RAG"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">Day07. RAG</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Leon Walon</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFMilvus"><span class="toc-text">什么是Milvus</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">基本概念</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Collection%E3%80%81Field%E3%80%81Entity"><span class="toc-text">Collection、Field、Entity</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Schema"><span class="toc-text">Schema</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Index"><span class="toc-text">Index</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F"><span class="toc-text">稠密向量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F"><span class="toc-text">稀疏向量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E7%B1%BB%E5%9E%8B"><span class="toc-text">索引类型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="toc-text">准备工作</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96"><span class="toc-text">安装依赖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="toc-text">环境变量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E6%96%87%E6%A1%A3"><span class="toc-text">准备文档</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B"><span class="toc-text">向量模型</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Collection%E6%93%8D%E4%BD%9C"><span class="toc-text">Collection操作</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="toc-text">连接客户端</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E5%BB%BAcollection"><span class="toc-text">创建collection</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8BCollection"><span class="toc-text">查看Collection</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%A0%E9%99%A4Collection"><span class="toc-text">删除Collection</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#GUI"><span class="toc-text">GUI</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Entity%E6%93%8D%E4%BD%9C"><span class="toc-text">Entity操作</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#insert"><span class="toc-text">insert</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#upsert"><span class="toc-text">upsert</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#delete"><span class="toc-text">delete</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Search"><span class="toc-text">Search</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5"><span class="toc-text">参数速查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2"><span class="toc-text">稠密向量检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%AD%E4%B9%89%E7%9B%B8%E4%BC%BC%E6%9F%A5%E8%AF%A2"><span class="toc-text">语义相似查询</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%93%E6%9C%89%E5%90%8D%E8%AF%8D%E6%9F%A5%E8%AF%A2"><span class="toc-text">专有名词查询</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2"><span class="toc-text">稀疏向量检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%AD%E4%B9%89%E7%9B%B8%E4%BC%BC%E6%9F%A5%E8%AF%A2-1"><span class="toc-text">语义相似查询</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%93%E6%9C%89%E5%90%8D%E8%AF%8D%E6%9F%A5%E8%AF%A2-1"><span class="toc-text">专有名词查询</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2"><span class="toc-text">混合检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E6%B5%81%E7%A8%8B"><span class="toc-text">混合检索流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A0%E6%9D%83%E8%9E%8D%E5%90%88"><span class="toc-text">加权融合</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8E%9F%E7%90%86"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0"><span class="toc-text">实现</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RRF"><span class="toc-text">RRF</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Cross-Encoder"><span class="toc-text">Cross-Encoder</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88"><span class="toc-text">实现方案</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%AF%86%E9%92%A5"><span class="toc-text">配置密钥</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89RerankFunction"><span class="toc-text">定义RerankFunction</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8ECross-Encoder%E7%9A%84%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2"><span class="toc-text">基于Cross-Encoder的混合检索</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4"><span class="toc-text">过滤</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#LangChain-Milvus"><span class="toc-text">LangChain-Milvus</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C-1"><span class="toc-text">准备工作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96-1"><span class="toc-text">安装依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E6%96%87%E6%A1%A3-1"><span class="toc-text">准备文档</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B-1"><span class="toc-text">向量模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#VectorStore"><span class="toc-text">VectorStore</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96VectorStore"><span class="toc-text">初始化VectorStore</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%B9%E9%87%8F%E6%96%B0%E5%A2%9E"><span class="toc-text">批量新增</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A0%E9%99%A4"><span class="toc-text">删除</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A3%80%E7%B4%A2"><span class="toc-text">检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E6%9D%83%E9%87%8D%E7%9A%84%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2"><span class="toc-text">基于权重的混合检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8ERRF%E7%9A%84%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2"><span class="toc-text">基于RRF的混合检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%87%E6%BB%A4%E6%90%9C%E7%B4%A2"><span class="toc-text">过滤搜索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8ECross-Encoder%E7%9A%84%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2-1"><span class="toc-text">基于Cross-Encoder的混合检索</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/" title="Day11.优化保险顾问Agent">Day11.优化保险顾问Agent</a><time datetime="2026-12-25T12:00:00.000Z" title="发表于 2026-12-25 20:00:00">2026-12-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/" title="Day10. LangGraph">Day10. LangGraph</a><time datetime="2026-12-24T12:00:00.000Z" title="发表于 2026-12-24 20:00:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/" title="Day09.保险顾问RAG">Day09.保险顾问RAG</a><time datetime="2026-12-23T12:00:00.000Z" title="发表于 2026-12-23 20:00:00">2026-12-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/" title="Day08.Milvus">Day08.Milvus</a><time datetime="2026-12-22T12:00:00.000Z" title="发表于 2026-12-22 20:00:00">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/" title="Day07. RAG">Day07. RAG</a><time datetime="2026-12-21T12:00:00.000Z" title="发表于 2026-12-21 20:00:00">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Leon Walon</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/copy-tex.min.js"></script><script>(() => {
+  document.querySelectorAll('#article-container span.katex-display').forEach(item => {
+    btf.wrap(item, 'div', { class: 'katex-wrap'})
+  })
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="algolia-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="search-wrap"><div id="algolia-search-input"></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-info"><div class="algolia-stats"></div><div class="algolia-poweredBy"></div></div></div></div></div><div id="search-mask"></div><script src="https://cdn.jsdelivr.net/npm/algoliasearch@4.22.1/dist/algoliasearch-lite.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instantsearch.js@4.65.0/dist/instantsearch.production.min.js"></script><script src="/js/search/algolia.js?v=4.13.0"></script></div></div></body></html>

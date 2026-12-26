@@ -1,0 +1,1283 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Day01. 项目环境-Linux | Walon的技术博客</title><meta name="author" content="Leon Walon"><meta name="copyright" content="Leon Walon"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Day01. 项目环境-Linux  Linux是一套免费使用和自由传播的操作系统。说到操作系统，大家比较熟知的应该就是Windows和MacOS操作系统，我们今天所学习的Linux也是一款操作系统。 我们作为软件开发工程师，将来在企业中开发时会涉及到很多的数据库、中间件等技术，比如MySQL、Redis、MQ等技术，而这些应用软件大多都是需要安装在Linux系统中使用的。我们做为开发人员，是需要">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Day01. 项目环境-Linux">
+<meta property="og:url" content="https://lowols.github.io/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/index.html">
+<meta property="og:site_name" content="Walon的技术博客">
+<meta property="og:description" content="Day01. 项目环境-Linux  Linux是一套免费使用和自由传播的操作系统。说到操作系统，大家比较熟知的应该就是Windows和MacOS操作系统，我们今天所学习的Linux也是一款操作系统。 我们作为软件开发工程师，将来在企业中开发时会涉及到很多的数据库、中间件等技术，比如MySQL、Redis、MQ等技术，而这些应用软件大多都是需要安装在Linux系统中使用的。我们做为开发人员，是需要">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png">
+<meta property="article:published_time" content="2026-12-15T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T15:42:54.152Z">
+<meta property="article:author" content="Leon Walon">
+<meta property="article:tag" content="Linux">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lowols.github.io/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: {"appId":"LT5E5X8OYT","apiKey":"fb3624e785e54a179df31308a732967b","indexName":"hexo","hits":{"per_page":6},"languages":{"input_placeholder":"搜索文章","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Day01. 项目环境-Linux',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-25 23:42:54'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/images/top.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Walon的技术博客"><span class="site-name">Walon的技术博客</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Day01. 项目环境-Linux</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-15T12:00:00.000Z" title="发表于 2026-12-15 20:00:00">2026-12-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-25T15:42:54.152Z" title="更新于 2026-12-25 23:42:54">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Day01. 项目环境-Linux"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p><strong>Day01. 项目环境-Linux</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_fe4751d3cdd1503249b3bc33fb782865.png" alt="image.png"></p>
+<p>Linux是一套免费使用和自由传播的操作系统。说到操作系统，大家比较熟知的应该就是Windows和MacOS操作系统，我们今天所学习的Linux也是一款操作系统。</p>
+<p>我们作为软件开发工程师，将来在企业中开发时会涉及到很多的数据库、中间件等技术，比如MySQL、Redis、MQ等技术，而这些应用软件大多都是需要安装在Linux系统中使用的。我们做为开发人员，是需要通过远程工具连接Linux操作系统，然后来操作这些软件的。而且一些小公司，可能还需要我们自己在服务器上安装这些软件。</p>
+<p>所以，不管从企业的用人需求层面，还是个人发展需要层面来讲，我们作为服务端开发工程师，Linux的基本使用是我们必不可少的技能。</p>
+<p><strong>对于Linux的常用指令的学习，最好的学习方法就是：****多敲、问AI</strong></p>
+<p><strong>课程内容：</strong></p>
+<ul>
+<li><p>Linux概述</p>
+</li>
+<li><p>Linux常用命令</p>
+</li>
+<li><p>Linux软件安装</p>
+</li>
+<li><p>项目部署</p>
+</li>
+</ul>
+<h1 id="Linux概述"><a href="#Linux概述" class="headerlink" title="Linux概述"></a>Linux概述</h1><ul>
+<li><p>Linux正式发布于1991年10月5日</p>
+</li>
+<li><p>Linux基于GPL(General Public Licene)协议，是一个自由的，免费的，源码开放的操作系统。</p>
+</li>
+<li><p>最初是由芬兰赫尔辛基大学学生<strong>Linus Torvalds</strong>开发的，由于自己不满意教学中使用的MINIX操作系统， 所以在1991年4月由于个人爱好设计出了Linux系统核心。后来发布于芬兰最大的ftp服务器上，用户可以免费下载。之后，Linux在不到三年的时间里成为了一个功能完善，稳定可靠的操作系统。</p>
+</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_5d589a1b8ba017af299aa8e3fc5bc720.png" alt="image.png"></p>
+<h2 id="主流操作系统"><a href="#主流操作系统" class="headerlink" title="主流操作系统"></a>主流操作系统</h2><p>不同领域的主流操作系统，主要分为以下这么几类： 桌面操作系统、服务器操作系统、移动设备操作系统、嵌入式操作系统。接下来，这几个领域中，代表性的操作系统是那些?</p>
+<p><strong>1). 桌面操作系统</strong></p>
+<p><strong>2). 服务器操作系统</strong></p>
+<p><strong>3). 移动设备操作系统</strong></p>
+<h2 id="Linux系统版本"><a href="#Linux系统版本" class="headerlink" title="Linux系统版本"></a>Linux系统版本</h2><p>Linux系统的版本分为两种，分别是： 内核版 和 发行版。</p>
+<p><strong>1). 内核版</strong></p>
+<ul>
+<li><p>由Linus Torvalds及其团队开发、维护</p>
+</li>
+<li><p>免费、开源</p>
+</li>
+<li><p>负责控制硬件</p>
+</li>
+</ul>
+<p><strong>2). 发行版</strong></p>
+<ul>
+<li><p>基于Linux内核版进行扩展</p>
+</li>
+<li><p>由各个Linux厂商开发、维护</p>
+</li>
+<li><p>有收费版本和免费版本</p>
+</li>
+</ul>
+<p>我们使用Linux操作系统，实际上选择的是Linux的发行版本。在linux系统中，有各种各样的发行版本，具体如下： </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_d21673074d5e059f0b798d13f5fa5c73.png" alt="image.png"></p>
+<p>除了上述罗列出来的发行版，还有很多其它Linux发行版，这里，我们就不再一一列举了。</p>
+<p>Linux系统的结构是这样的：</p>
+<ul>
+<li><p><strong>内核</strong>：是系统的心脏，是运行程序和管理像磁盘和打印机等硬件设备的核心程序。</p>
+</li>
+<li><p><strong>Shell(壳）</strong>：是系统的用户界面，提供了用户和内核进行交互操作的一种接口。它接收用户输入的命令并把它送入内核去执行，是一个命令解释器。但它不仅是命令解释器，而且还是高级编程语言，shell编程。</p>
+</li>
+<li><p><strong>FILE SYSTEMS</strong>(文件系统)：文件系统是文件存放在磁盘等存储设备上的组织方法，Linux支持多种文件系统，如ext3,ext2,NFS,SMB,iso9660等</p>
+</li>
+<li><p><strong>应用程序</strong>：标准的Linux操作系统都会有一套应用程序例如X-Window,Open Office等</p>
+</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_29f51b8ecf3d24ed74df4233f6ad602a.png" alt="image.png"></p>
+<h2 id="系统安装"><a href="#系统安装" class="headerlink" title="系统安装"></a>系统安装</h2><h3 id="安装方式"><a href="#安装方式" class="headerlink" title="安装方式"></a>安装方式</h3><p>Linux系统的安装方式，主要包含以下两种：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_42537a7dc2faf5a41f683b4cafe4caa3.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_8089693e01ff9fbe423374823547fd22.png" alt="image.png"></p>
+<p><strong>虚拟机</strong>（Virtual Machine）指通过软件模拟的具有完整硬件系统功能、运行在完全隔离环境中的完整计算机系统。常用虚拟机软件： </p>
+<ul>
+<li><p>VMWare </p>
+</li>
+<li><p>VirtualBox</p>
+</li>
+<li><p>VMLite WorkStation</p>
+</li>
+<li><p>Qemu</p>
+</li>
+<li><p>HopeddotVOS</p>
+</li>
+</ul>
+<p>那么我们就可以在课程中将Linux操作系统安装在虚拟机中，我们课上选择的虚拟机软件是<strong>VMware</strong>。</p>
+<h3 id="安装VMware"><a href="#安装VMware" class="headerlink" title="安装VMware"></a>安装VMware</h3><p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_182a9e9fa07092f5b841b3d51a6bd952.png" alt="image.png"></p>
+<p>在我们的课程资料中提供了VMware的安装程序。找到课程资料中的 Vmware的安装包（exe文件），然后双击下一步下一步的安装即可。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_8a6b0a4127f91dc9a1a37ab1ba125405.png" alt="image.png"></p>
+<p><strong>备注：如果之前安装过，就不用安装了。不要卸载！！！！ 不要卸载！！！！  不要卸载！！！！</strong></p>
+<p><strong>安装步骤:</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_5904d3941d7e450fc963c19c9887a501.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_5565da8640f123639b5a05bfccd28d80.png" alt="image.png"></p>
+<p>以上就是VMware在安装时的每一步操作，基本上就是点击 “下一步” 一直进行安装。</p>
+<h3 id="挂载Linux系统"><a href="#挂载Linux系统" class="headerlink" title="挂载Linux系统"></a>挂载Linux系统</h3><p>**1). 打开Vmware虚拟机，打开 <strong><strong><code>编辑</code></strong></strong> -&gt; ****<code>虚拟网络编辑器(N)...</code>**</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_da746b016afa564d6b30711bd5118111.png" alt="image.png"></p>
+<p>选择 <code>NAT模式</code>，然后选择右下角的 <code>更改设置</code>。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_7885f9b029d457038a8d0f8fbbe0396d.png" alt="image.png"></p>
+<p>设置子网IP为 **<code>192.168.150.0</code>**，然后选择 <code>应用</code> -&gt; <code>确定</code>。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f5e828ac6dce0ecc2d0cd76ff942fdc8.png" alt="image.png"></p>
+<p><strong>2). 解压 <strong><strong><code>资料/02.镜像/centos7.zip</code></strong></strong> 到一个比较大的磁盘中 (没有中文的目录)。</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_38086f31cfecb5cc87aecb1f8e4dbf1c.png" alt="image.png"></p>
+<p><strong>3). 打开解压目录，双击 <strong><strong><code>.vmx</code></strong></strong> 文件，选择以 <strong><strong><code>Vmware Workstation</code></strong></strong> 打开这个文件。</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_477e38f9ca9f1c031560bdb0eec7c5fa.png" alt="image.png"></p>
+<p><strong>4). 挂载完毕之后，启动Linux服务器。</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_2e0f55c799555276df947ebecc2b2556.png" alt="image.png"></p>
+<p>启动过程中，如果出现如下界面，选择 **<code>我已移动该虚拟机</code>**。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_1eabbfe67c0df50d2bbf104ac2f2b652.png" alt="image.png"></p>
+<p><strong>5). 启动完毕之后，登录服务器。 输入用户名：</strong><strong><code>root</code><strong><strong>，密码：</strong></strong><code>123321</code></strong>**  **<strong>（注意：linux系统输入密码是不显示的，输入完毕，回车即可登录）</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_fffc19a05be1db6e982e9f0f97e2f40d.png" alt="image.png"></p>
+<p>停止虚拟机：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f876f61523ebb542975ae3f54e62307a.png" alt="image.png"></p>
+<h2 id="生成快照"><a href="#生成快照" class="headerlink" title="生成快照"></a>生成快照</h2><p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f3e006ae9e0db0c16343dc423ed524a8.png" alt="image.png"></p>
+<p>点击拍摄快照：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_00f9bbc03581494ac7ae8222bb106be7.png" alt="image.png"></p>
+<p>填写快照信息：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f1233f47a0bb5541302b02fcd307f4e8.png" alt="image.png"></p>
+<p>如果以后你把虚拟机玩坏了，别着急，直接恢复即可：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_26776924c14f6ee19263969e5fc67dc4.png" alt="image.png"></p>
+<h2 id="安装SSH连接工具"><a href="#安装SSH连接工具" class="headerlink" title="安装SSH连接工具"></a>安装SSH连接工具</h2><h3 id="SSH连接工具介绍"><a href="#SSH连接工具介绍" class="headerlink" title="SSH连接工具介绍"></a>SSH连接工具介绍</h3><p>Linux已经安装并且配置好了，接下来我们要来学习Linux的基本操作指令。而在学习之前，我们还需要做一件事情，由于我们企业开发时，Linux服务器一般都是在远程的机房部署的，我们要操作服务器，不会每次都跑到远程的机房里面操作，而是会直接通过SSH连接工具进行连接操作。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_723130a3ad98b54ac99a5dbeab1d306f.png" alt="image.png"></p>
+<p>SSH（Secure Shell），建立在应用层基础上的安全协议。常用的SSH连接工具: </p>
+<ul>
+<li><p>Secure CRT</p>
+</li>
+<li><p>Final Shell</p>
+</li>
+<li><p>Mobar Xterm</p>
+</li>
+</ul>
+<p>这里我们使用开源免费的Mobar Xterm</p>
+<h3 id="FinalShell安装"><a href="#FinalShell安装" class="headerlink" title="FinalShell安装"></a>FinalShell安装</h3><p>在课程资料中，提供了finalShell的安装包（**”资料&#x2F;03.SSH客户端”**）。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_ff94c0aa5a2b7a1f48d28947e0ca9f4c.png" alt="image.png"></p>
+<p>双击.exe文件，然后进行正常的安装即可。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f914e048c39b375a7bee7c8ed69cd011.png" alt="image.png"></p>
+<h3 id="连接Linux"><a href="#连接Linux" class="headerlink" title="连接Linux"></a>连接Linux</h3><ul>
+<li>打开FinalShell，选择SSH连接。</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_06c7f3731d7183ae8bc055913883b199.png" alt="image.png"></p>
+<ul>
+<li>连接服务器，输入服务器的信息，IP固定的：**<code>192.168.150.10</code><strong><strong>1</strong>，用户名：**<code>root</code><strong>，密码：</strong><code>123321</code></strong></li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_079f66ed3f8f568a1ecdf324c1acbd9c.png" alt="image.png"></p>
+<ul>
+<li>配置完毕后,双击即可连接服务器。</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f04284498e4d76534f4bf582ab433a29.png" alt="image.png"></p>
+<p>然后选择保存密码：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_71726c68156b682bd95ab1b68a559198.png" alt="image.png"></p>
+<p>看到下面结果，说明连接成功：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_4fd16b8c508edcb145a2bc90b2bfd7c2.png" alt="image.png"></p>
+<h2 id="目录结构"><a href="#目录结构" class="headerlink" title="目录结构"></a>目录结构</h2><p>登录到Linux系统之后，我们需要先来熟悉一下Linux的目录结构。在Linux系统中，也是存在目录的概念的，但是Linux的目录结构和Windows的目录结构是存在比较多的差异的 在Windows目录下，是一个一个的盘符(C盘、D盘、E盘)，目录是归属于某一个盘符的。Linux系统中的目录有以下特点： </p>
+<ul>
+<li><p><strong>&#x2F; 是所有目录的顶点</strong></p>
+</li>
+<li><p><strong>目录结构像一颗倒挂的树</strong></p>
+</li>
+</ul>
+<p><strong>Linux 和 Windows的目录结构对比:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_0fa14ad88655e3222d0bdb0d7ec6cf1e.png" alt="image.png"></p>
+<p>Linux的目录结构，如下： </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_cc964dbd91f9f870c919353ab0b71a8e.png" alt="image.png"></p>
+<p>根目录 &#x2F; 下各个目录的作用及含义说明:  </p>
+<table>
+<thead>
+<tr>
+<th>### <strong>编号</strong></th>
+<th>### <strong>目录</strong></th>
+<th>### <strong>含义</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>&#x2F;bin</strong></td>
+<td>存放二进制可执行文件</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>&#x2F;boot</strong></td>
+<td>存放系统引导时使用的各种文件</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>&#x2F;dev</strong></td>
+<td>存放设备文件</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>&#x2F;etc</strong></td>
+<td>存放系统配置文件</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>&#x2F;home</strong></td>
+<td>存放系统用户的文件</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>&#x2F;lib</strong></td>
+<td>存放程序运行所需的共享库和内核模块</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>&#x2F;opt</strong></td>
+<td>额外安装的可选应用程序包所放置的位置</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>&#x2F;root</strong></td>
+<td>超级用户目录</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>&#x2F;sbin</strong></td>
+<td>存放二进制可执行文件，只有root用户才能访问</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>&#x2F;tmp</strong></td>
+<td>存放临时文件</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>&#x2F;usr</strong></td>
+<td>存放系统应用程序</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>&#x2F;var</strong></td>
+<td>存放运行时需要改变数据的文件，例如日志文件</td>
+</tr>
+</tbody></table>
+<p><strong>绝对路径</strong>：以<code>/</code>开头的路径，表示从根目录开始寻找</p>
+<p><strong>相对路径</strong>：以<code>.</code>开头或者以<code>../</code>开头，通常都是从当前目录或者上级目录寻找</p>
+<h1 id="Linux常用命令"><a href="#Linux常用命令" class="headerlink" title="Linux常用命令"></a>Linux常用命令</h1><h2 id="Linux命令初体验"><a href="#Linux命令初体验" class="headerlink" title="Linux命令初体验"></a>Linux命令初体验</h2><ul>
+<li><p>Linux 命令格式：<code>command ``[``-options``] [``parameter``]</code></p>
+</li>
+<li><p>说明：</p>
+<ul>
+<li><p><code>command</code>：命令名</p>
+</li>
+<li><p><code>[-options]</code>：选项，可用来对命令进行控制，也可以省略 （可选），支持两种格式：</p>
+<ul>
+<li><p>长格式：<code>--help</code></p>
+</li>
+<li><p>短格式：<code>-h</code></p>
+</li>
+</ul>
+</li>
+<li><p><code>[parameter]</code>：参数，可以是零个、一个或多个（可选）</p>
+</li>
+</ul>
+</li>
+<li><p>例如：</p>
+</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_486c6367a498fe6a3b90cdd313e04fc9.png" alt="image.png"></p>
+<p><strong>使用技巧：</strong></p>
+<ul>
+<li><p>Tab键自动补全</p>
+</li>
+<li><p>连续两次Tab键，给出操作提示</p>
+</li>
+<li><p>使用上下箭头快速调出曾经使用过的命令</p>
+</li>
+<li><p>使用clear命令或Ctrl+l快捷键实现清屏</p>
+</li>
+<li><p><strong>命令和参数严格区分大小写！</strong></p>
+</li>
+</ul>
+<p>当不确定某个命令该如何使用时，可以使用<code>--help</code>选项，查看帮助文档：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_0299a2d92398e76d43118b33d68e03fb.png" alt="image.png"></p>
+<h2 id="目录操作命令"><a href="#目录操作命令" class="headerlink" title="目录操作命令"></a>目录操作命令</h2><h3 id="ls"><a href="#ls" class="headerlink" title="ls"></a>ls</h3><ul>
+<li><p>作用: 显示指定目录下的内容</p>
+</li>
+<li><p>语法: <code>ls [-al] [dir]</code></p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p><code>-a</code> 显示所有文件及目录 (. 开头的隐藏文件也会列出)</p>
+<p><code>-l</code> 除文件名称外，同时将文件型态(d表示目录，-表示文件)、权限、拥有者、文件大小等信息详细列出</p>
+<ul>
+<li>注意:</li>
+</ul>
+<p>由于我们使用ls命令时经常需要加入-l选项，所以Linux为 <code>ls -l</code> 命令提供了一种简写方式，即 <code>ll</code>   </p>
+<ul>
+<li>常见用法:</li>
+</ul>
+<p><code>ls -al</code>           查看当前目录的所有文件及目录详细信息</p>
+<p><code>ls -al /etc</code>  查看&#x2F;etc目录下所有文件及目录详细信息</p>
+<p><code>ll</code>                 查看当前目录文件及目录的详细信息，等同于</p>
+<p><strong>操作示例:</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_68d7b61c3c885e2d32605008086e3e6f.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_83a0a1744ea174709ec4f6b98dd3235e.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_ecbfa7b694027c6f7d6dfc09f2726fa5.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_127250af76ca7f75fadbed7b4504f217.png" alt="image.png"></p>
+<h3 id="cd"><a href="#cd" class="headerlink" title="cd"></a>cd</h3><ul>
+<li><p>作用: 用于切换当前工作目录，即进入指定目录</p>
+</li>
+<li><p>语法: cd [dirName]</p>
+</li>
+<li><p>特殊说明:</p>
+</li>
+</ul>
+<p>~        表示用户的home目录</p>
+<p>.         表示目前所在的目录</p>
+<p>..        表示目前目录位置的上级目录</p>
+<ul>
+<li>举例:</li>
+</ul>
+<p>cd         ..                切换到当前目录的上级目录</p>
+<p>cd         ~                切换到用户的home目录</p>
+<p>cd         &#x2F;usr&#x2F;local     切换到&#x2F;usr&#x2F;local目录</p>
+<p>cd        -                 回到上一次所在目录</p>
+<ul>
+<li>备注:</li>
+</ul>
+<p>用户的home目录 </p>
+<p>root用户        &#x2F;root</p>
+<p>其他用户        &#x2F;home&#x2F;xxx</p>
+<p>**操作示例: **</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_e9708ae5153bc844ff9a86faa32fc42d.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_a6c58704ea393b16d430e0ee8671fe4f.png" alt="image.png"></p>
+<p>cd .. 切换到当前目录位置的上级目录; 可以通过 cd ..&#x2F;.. 来切换到上级目录的上级目录。</p>
+<h3 id="mkdir"><a href="#mkdir" class="headerlink" title="mkdir"></a>mkdir</h3><ul>
+<li><p>作用: 创建目录</p>
+</li>
+<li><p>语法: <code>mkdir [-p] dirName</code></p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p>-p: 确保目录名称存在，不存在的就创建一个。通过此选项，可以实现多层目录同时创建</p>
+<ul>
+<li>举例:</li>
+</ul>
+<p>mkdir itcast  在当前目录下，建立一个名为itcast的子目录</p>
+<p>mkdir -p itcast&#x2F;test   在工作目录下的itcast目录中建立一个名为test的子目录，若itcast目录不存在，则建立一个</p>
+<p><strong>操作演示:</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_c0263935d994aed67bcad819bc1ab915.png" alt="image.png"></p>
+<h3 id="rm"><a href="#rm" class="headerlink" title="rm"></a>rm</h3><ul>
+<li><p>作用: 删除文件或者目录</p>
+</li>
+<li><p>语法: <code>rm [-rf] name</code></p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p>-r: 将目录及目录中所有文件（目录）逐一删除，即递归删除</p>
+<p>-f: 无需确认，直接删除 </p>
+<ul>
+<li>举例:</li>
+</ul>
+<p><code>rm -r itcast/</code>    删除名为itcast的目录和目录中所有文件，删除前需确认</p>
+<p><code>rm -rf itcast/</code>    无需确认，直接删除名为itcast的目录和目录中所有文件</p>
+<p><code>rm -f hello.txt</code>   无需确认，直接删除hello.txt文件</p>
+<p><strong>操作示例:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_849dda7409cd6e192a42a3a0e26f28a0.png" alt="image.png"></p>
+<p>注意: 对于 <code>rm -rf xxx</code> 这样的指令，在执行的时候，一定要慎重，确认无误后再进行删除，避免误删。</p>
+<p><strong>警告</strong>：**一定不要执行 rm -rf ****&#x2F;* 这个指令，rm -rf *也要谨慎查看所在目录！！**</p>
+<p>**警告：一定不要执行 rm -rf ****&#x2F;* 这个指令，rm -rf *也要谨慎查看所在目录！！**</p>
+<h2 id="文件查看命令"><a href="#文件查看命令" class="headerlink" title="文件查看命令"></a>文件查看命令</h2><h3 id="cat"><a href="#cat" class="headerlink" title="cat"></a>cat</h3><ul>
+<li><p>作用: 用于显示文件内容</p>
+</li>
+<li><p>语法: <code>cat [-n] fileName</code></p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p><code>-n</code>: 由1开始对所有输出的行数编号</p>
+<ul>
+<li>举例:</li>
+</ul>
+<p><code>cat /etc/profile</code>                查看&#x2F;etc目录下的profile文件内容</p>
+<p><strong>操作演示:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f5894d3dca55f902a69c0af301fdc6cc.png" alt="image.png"></p>
+<p>cat 指令会一次性查看文件的所有内容，如果文件内容比较多，这个时候查看起来就不是很方便了，这个时候我们可以通过一个新的指令more。</p>
+<h3 id="more"><a href="#more" class="headerlink" title="more"></a>more</h3><ul>
+<li><p>作用: 以分页的形式显示文件内容</p>
+</li>
+<li><p>语法: <code>more fileName</code></p>
+</li>
+<li><p>操作说明:</p>
+<ul>
+<li><p>回车键               向下滚动一行</p>
+</li>
+<li><p>空格键               向下滚动一屏</p>
+</li>
+<li><p>b                       返回上一屏</p>
+</li>
+<li><p>q或者Ctrl+C        退出more</p>
+</li>
+</ul>
+</li>
+<li><p>举例：</p>
+<ul>
+<li>more &#x2F;etc&#x2F;profile                以分页方式显示&#x2F;etc目录下的profile文件内容</li>
+</ul>
+</li>
+</ul>
+<p>操作示例：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_401acf415e704548314b1562a688e67c.png" alt="image.png"></p>
+<p>当我们在查看一些比较大的文件时，我们可能需要经常查询文件尾部的数据信息，那这个时候如果文件很大，我们要一直向下翻页，直到最后一页，去看最新添加的数据，这种方式就比较繁琐了，此时，我们可以借助于tail指令。</p>
+<h3 id="head"><a href="#head" class="headerlink" title="head"></a>head</h3><ul>
+<li><p>作用：查看文件开头的内容</p>
+</li>
+<li><p>语法：<code>head`` [``-n``] ``fileName</code></p>
+</li>
+<li><p>说明:</p>
+<ul>
+<li>-n ：输出文件开头的n行内容</li>
+</ul>
+</li>
+<li><p>举例：</p>
+<ul>
+<li><p>head 1.log  默认显示1.log文件开头的10行内容</p>
+</li>
+<li><p>head -20 1.log  显示1.log文件开头的20行内容</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="tail"><a href="#tail" class="headerlink" title="tail"></a>tail</h3><ul>
+<li><p>作用: 查看文件末尾的内容</p>
+</li>
+<li><p>语法: tail [-f] fileName</p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p>-f : 动态读取文件末尾内容并显示，通常用于日志文件的内容输出   </p>
+<ul>
+<li><p>举例: </p>
+<ul>
+<li><p>tail &#x2F;etc&#x2F;profile                显示&#x2F;etc目录下的profile文件末尾10行的内容</p>
+</li>
+<li><p>tail -20 &#x2F;etc&#x2F;profile           显示&#x2F;etc目录下的profile文件末尾20行的内容</p>
+</li>
+<li><p>tail -f &#x2F;itcast&#x2F;my.log          动态读取&#x2F;itcast目录下的my.log文件末尾内容并显示</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>操作示例：</strong> </p>
+<p>A. 默认查询文件尾部10行记录</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_2ff0ef5a03c872c0d7ca12f0f04fb982.png" alt="image.png"></p>
+<p>B. 可以通过指定参数设置查询尾部指定行数的数据</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_a55133da89aade38d7e4fa99373bbafc.png" alt="image.png"></p>
+<p>C. 动态读取文件尾部的数据</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_d003ec15bda63586ee2a1ed6d46ce7f4.png" alt="image.png"></p>
+<p>在窗口1中执行指令 <code>tail -f 1.txt</code> 动态查看文件尾部的数据。然后在顶部的标签中右键选择 “复制标签”，打开新的窗口2 , 此时再新打开的窗口2中执行指令 <code>echo 1 &gt;&gt; 1.txt</code> , 往1.txt文件尾部追加内容，然后我们就可以在窗口1中看到最新的文件尾部的数据。</p>
+<p>如果我们不想查看文件尾部的数据了，可以直接使用快捷键 Ctrl+C ， 结束当前进程。</p>
+<h2 id="拷贝移动命令"><a href="#拷贝移动命令" class="headerlink" title="拷贝移动命令"></a>拷贝移动命令</h2><h3 id="cp"><a href="#cp" class="headerlink" title="cp"></a>cp</h3><p>copy 复制</p>
+<ul>
+<li><p>作用: 用于复制文件或目录</p>
+</li>
+<li><p>语法: cp [-r] source dest</p>
+</li>
+<li><p>说明:</p>
+</li>
+</ul>
+<p>-r: 如果复制的是目录需要使用此选项，此时将复制该目录下所有的子目录和文件</p>
+<ul>
+<li>举例:</li>
+</ul>
+<p>cp hello.txt itcast&#x2F;            将hello.txt复制到itcast目录中</p>
+<p>cp hello.txt .&#x2F;hi.txt           将hello.txt复制到当前目录，并改名为hi.txt</p>
+<p>   cp -r itcast&#x2F; .&#x2F;itheima&#x2F;            将itcast目录和目录下所有文件复制到itheima目录下</p>
+<p>cp -r itcast&#x2F;* .&#x2F;itheima&#x2F;                  将itcast目录下所有文件复制到itheima目录下</p>
+<p><strong>操作示例:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_8c27d629641bb50822e365fd9ed28e6b.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_39cdfe3d23b32e5f3e42788264ed1170.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_3443bca871484af789cc0b5db25942d3.png" alt="image.png"></p>
+<p>如果拷贝的内容是目录，需要加上参数 -r </p>
+<h3 id="mv"><a href="#mv" class="headerlink" title="mv"></a>mv</h3><p>mv -&gt; move  剪切</p>
+<ul>
+<li><p>作用: 为文件或目录改名、或将文件或目录移动到其它位置</p>
+</li>
+<li><p>语法: mv source dest</p>
+</li>
+<li><p>举例:</p>
+<ul>
+<li><p>mv hello.txt hi.txt                   将hello.txt改名为hi.txt</p>
+</li>
+<li><p>mv hi.txt itheima&#x2F;                   将文件hi.txt移动到itheima目录中</p>
+</li>
+<li><p>mv hi.txt itheima&#x2F;hello.txt        将hi.txt移动到itheima目录中，并改名为hello.txt</p>
+</li>
+<li><p>mv itcast&#x2F; itheima&#x2F;                 如果itheima目录不存在，将itcast目录改名为itheima</p>
+</li>
+<li><p>mv itcast&#x2F; itheima&#x2F;                 如果itheima目录存在，将itcast目录移动到itheima目录中</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>操作示例:</strong> </p>
+<p>mv 命令既能够改名，又可以移动，具体是改名还是移动,系统会根据我们输入的参数进行判定(如果第二个参数dest是一个已存在的目录,将执行移动操作,其他情况都是改名)</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_dbfe042ddd2e3f42ab58c4cc93e80610.png" alt="image.png"></p>
+<h2 id="打包压缩解压命令"><a href="#打包压缩解压命令" class="headerlink" title="打包压缩解压命令"></a>打包压缩解压命令</h2><ul>
+<li><p>作用: 对文件进行打包、解包、压缩、解压</p>
+</li>
+<li><p>语法: <code>tar  [-zcxvf]  fileName  [files]</code></p>
+<p>包文件后缀为.tar表示只是完成了打包，并没有压缩</p>
+</li>
+</ul>
+<p>包文件后缀为.tar.gz表示打包的同时还进行了压缩</p>
+<ul>
+<li><p>说明:</p>
+<ul>
+<li><p>-z: z代表的是gzip，通过gzip命令处理文件，gzip可以对文件压缩或者解压</p>
+</li>
+<li><p>-c: c代表的是create，即创建新的包文件， 是<strong>打包</strong>或<strong>压缩</strong></p>
+</li>
+<li><p>-x: x代表的是extract，实现从包文件中还原文件，是：<strong>解包</strong>或<strong>解压</strong></p>
+</li>
+<li><p>-v: v代表的是verbose，显示命令的执行过程</p>
+</li>
+<li><p>-f: f代表的是file，用于指定包文件的名称</p>
+</li>
+</ul>
+</li>
+<li><p>举例：</p>
+<ul>
+<li><p>打包</p>
+<ul>
+<li><p>tar -cvf hello.tar .&#x2F;*                                  将当前目录下所有文件打包，打包后的文件名为hello.tar</p>
+</li>
+<li><p>tar -zcvf hello.tar.gz .&#x2F;*                          将当前目录下所有文件打包并压缩，打包后的文件名为hello.tar.gz</p>
+</li>
+</ul>
+</li>
+<li><p>解包</p>
+<ul>
+<li><p>tar -xvf hello.tar                                          将hello.tar文件进行解包，并将解包后的文件放在当前目录</p>
+</li>
+<li><p>tar -zxvf hello.tar.gz                                  将hello.tar.gz文件进行解压，并将解压后的文件放在当前目录</p>
+</li>
+<li><p>tar -zxvf hello.tar.gz -C &#x2F;usr&#x2F;local     将hello.tar.gz文件进行解压，并将解压后的文件放在&#x2F;usr&#x2F;local目录</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>操作示例:</strong> </p>
+<p>A. 打包</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_082eb9a4a7e4c18f893bc382f98f0b42.png" alt="image.png"></p>
+<p>B. 打包并压缩</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_d5f75bdd0d2029821685aa7be9c55b91.png" alt="image.png"></p>
+<p>C. 解包</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_cc0db68e2bdd72dc6d8aad880c3d4239.png" alt="image.png"></p>
+<p>D. 解压</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_68a5019f4f05411ee8a463fd31ce40be.png" alt="image.png"></p>
+<p>解压到指定目录,需要加上参数 -C</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_5744d183a7a46b6a81aa102ef71927dc.png" alt="image.png"></p>
+<h2 id="文本编辑命令"><a href="#文本编辑命令" class="headerlink" title="文本编辑命令"></a>文本编辑命令</h2><p>文本编辑的命令，主要包含两个: <code>vi</code> 和 <code>vim</code>，两个命令的用法类似，我们课程中主要讲解vim的使用。</p>
+<h3 id="vi-vim介绍"><a href="#vi-vim介绍" class="headerlink" title="vi &amp; vim介绍"></a>vi &amp; vim介绍</h3><ul>
+<li><p>作用: vi命令是Linux系统提供的一个文本编辑工具，可以对文件内容进行编辑，类似于Windows中的记事本</p>
+</li>
+<li><p>语法: vi fileName</p>
+</li>
+<li><p>说明:</p>
+<ul>
+<li><p>1). vim是从vi发展来的一个功能更加强大的文本编辑工具，编辑文件时可以对文本内容进行着色，方便我们对文件进行编辑处理，所以实际工作中vim更加常用。</p>
+</li>
+<li><p>2). 要使用vim命令，需要我们自己完成安装。可以使用下面的命令来完成安装：<code>yum install vim</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="vim安装"><a href="#vim安装" class="headerlink" title="vim安装"></a>vim安装</h3><p>命令： <code>yum install vim</code></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_cab466cb407cfcbcc38264337b921552.png" alt="image.png"></p>
+<p>安装过程中，会有确认提示，此时输入 y，然后回车，继续安装：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_04afc7f93dcb587103a7b58f9b086654.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_7cc128bff325bb7f4f9433d03e6a1ce5.png" alt="image.png"></p>
+<h3 id="vim使用"><a href="#vim使用" class="headerlink" title="vim使用"></a>vim使用</h3><ul>
+<li><p>作用: 对文件内容进行编辑，vim其实就是一个文本编辑器</p>
+</li>
+<li><p>语法: vim fileName</p>
+</li>
+<li><p>说明:</p>
+<ul>
+<li><p>1). 在使用vim命令编辑文件时，如果指定的文件存在则直接打开此文件。如果指定的文件不存在则新建文件。</p>
+</li>
+<li><p>2). vim在进行文本编辑时共分为三种模式，分别是 命令模式（Command mode），插入模式（Insert mode）和底行模式（Last line mode）。这三种模式之间可以相互切换。我们在使用vim时一定要注意我们当前所处的是哪种模式。</p>
+</li>
+</ul>
+</li>
+<li><p>三种模式:</p>
+<ul>
+<li><p>命令模式</p>
+<ul>
+<li><p>A. 命令模式下可以查看文件内容、移动光标（上下左右箭头、gg、G)</p>
+</li>
+<li><p>B. 通过vim命令打开文件后，默认进入命令模式</p>
+</li>
+<li><p>C. 另外两种模式需要首先进入命令模式，才能进入彼此</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>命令模式指令</strong></th>
+<th><strong>含义</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>gg</strong></td>
+<td>定位到文本内容的第一行</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>定位到文本内容的最后一行</td>
+</tr>
+<tr>
+<td><strong>dd</strong></td>
+<td>删除光标所在行的数据</td>
+</tr>
+<tr>
+<td><strong>ndd</strong></td>
+<td>删除当前光标所在行及之后的n行数据</td>
+</tr>
+<tr>
+<td><strong>u</strong></td>
+<td>撤销操作</td>
+</tr>
+<tr>
+<td>**i 或 a 或 o **</td>
+<td>进入插入模式(进入后光标所处的位置不同而已)</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>插入模式（编辑模式）</p>
+<ul>
+<li><p>A. 插入模式下可以对文件内容进行编辑</p>
+</li>
+<li><p>B. 在命令模式下按下[i,a,o]任意一个，可以进入插入模式。进入插入模式后，下方会出现【insert】字样</p>
+</li>
+<li><p>C. 在插入模式下按下ESC键，回到命令模式</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>底行模式</p>
+<ul>
+<li><p>A. 底行模式下可以通过命令对文件内容进行查找、显示行号、退出等操作</p>
+</li>
+<li><p>B. 在命令模式下按下[:,&#x2F;]任意一个，可以进入底行模式</p>
+</li>
+<li><p>C. 通过&#x2F;方式进入底行模式后，可以对文件内容进行查找</p>
+</li>
+<li><p>D. 通过:方式进入底行模式后，可以输入wq（保存并退出）、q!（不保存退出）、set nu（显示行号）</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>底行模式指令</strong></th>
+<th><strong>含义</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>:wq</strong></td>
+<td>保存并退出</td>
+</tr>
+<tr>
+<td><strong>:q!</strong></td>
+<td>不保存退出</td>
+</tr>
+<tr>
+<td><strong>:set nu</strong></td>
+<td>显示行号</td>
+</tr>
+<tr>
+<td><strong>:set nonu</strong></td>
+<td>取消行号显示</td>
+</tr>
+<tr>
+<td><strong>:n</strong></td>
+<td>定位到第n行，如 :10 就是定位到第10行</td>
+</tr>
+</tbody></table>
+</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_83db9f0a0055f5b0be8550474154e26e.png" alt="image.png"></p>
+<h2 id="查找命令"><a href="#查找命令" class="headerlink" title="查找命令"></a>查找命令</h2><h3 id="find"><a href="#find" class="headerlink" title="find"></a>find</h3><ul>
+<li><p>作用: 在指定目录下查找文件</p>
+</li>
+<li><p>语法: find dirName -option fileName</p>
+</li>
+<li><p>举例:</p>
+<ul>
+<li><p><code>find  .  –name &quot;*.txt</code><em><code>&quot;</code></em>*                        在当前目录及其子目录下查找.txt结尾文件*</p>
+</li>
+<li><p><code>find  /itcast  -name &quot;*.txt&quot;</code>             在&#x2F;itcast目录及其子目录下查找.txt结尾的文件</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>操作示例:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_fe9f5239c40457415c59a5cd03d60a68.png" alt="image.png"></p>
+<h3 id="grep"><a href="#grep" class="headerlink" title="grep"></a>grep</h3><ul>
+<li><p>作用: 从指定文件中查找指定的文本内容</p>
+</li>
+<li><p>语法: <code>grep word fileName</code></p>
+</li>
+<li><p>选项：</p>
+<ul>
+<li><p>-i: 检索的关键字忽略(ignore)大小写</p>
+</li>
+<li><p>-n: 显示关键字所在的这一行的行号</p>
+</li>
+<li><p>-A: 输出关键字所在行及之后(After)的几行记录 (如:-A5 表示输出关键字所在行之后的5行记录)</p>
+</li>
+<li><p>-B: 输出关键字所在行及之前(Before)的几行记录 (如:-B5 表示输出关键字所在行之前的5行记录)</p>
+</li>
+</ul>
+</li>
+<li><p>举例:</p>
+<ul>
+<li><p>grep Hello HelloWorld.java        查找HelloWorld.java文件中出现的Hello字符串的位置</p>
+</li>
+<li><p>grep hello *.java                        查找当前目录中所有.java结尾的文件中包含hello字符串的位置</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>操作示例:</strong> </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_379b36c00927039bd4b976b22f40f497.png" alt="image.png"></p>
+<h3 id="管道"><a href="#管道" class="headerlink" title="管道"></a>管道</h3><p>管道命令，<code>|</code>，语法格式：</p>
+<figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">命令1</span> <span class="string">| 命令2</span></span><br></pre></td></tr></table></figure>
+
+<p>作用：把命令1的输出作为命令2的输入</p>
+<p>例如：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ls --help | grep 隐藏</span><br></pre></td></tr></table></figure>
+
+<p>就是把<code> ls --help</code> 输出的帮助文档交给<code>grep</code>去做筛选，找出包含<code>隐藏</code>的行，相当于是查找与<code>隐藏</code>有关的命令参数</p>
+<p>如图：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_2a43e471e389b1af840333e22ddb7be5.png" alt="image.png"></p>
+<h1 id="软件安装"><a href="#软件安装" class="headerlink" title="软件安装"></a>软件安装</h1><h2 id="软件安装方式"><a href="#软件安装方式" class="headerlink" title="软件安装方式"></a>软件安装方式</h2><p>在Linux系统中，安装软件的方式主要有四种，这四种安装方式的特点如下：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_457cfb4687eb14cf4a9934396035411d.png" alt="image.png"></p>
+<p>注意：</p>
+<ul>
+<li>rpm、yum仅仅在RedHat、Centos、Fedora这几个发行版可用</li>
+</ul>
+<p>比较常用的是yum安装，但yum下载的源地址是在国外，如果你觉得下载速度慢的话可以考虑更换为国内的yum源。</p>
+<ul>
+<li><p><strong>第1步</strong>：备份系统自带的官方源（重要！）</p>
+<p>  这是一个好习惯，万一新源有问题，可以快速恢复。</p>
+  <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mv /etc/yum.repos.d/CentOS-Base.repo /etc/yum.repos.d/CentOS-Base.repo.backup</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>第2步</strong>：下载新的阿里云源配置文件</p>
+</li>
+</ul>
+<p>使用 <code>curl</code> 或 <code>wget</code> 将阿里云提供的 <code>.repo</code> 文件下载到 <code>/etc/yum.repos.d/</code> 目录下。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -o /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-<span class="number">7.</span>repo</span><br></pre></td></tr></table></figure>
+
+<p>如果提示没有curl， 可以用wget:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">*wget -O /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-<span class="number">7.</span>repo*</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li><strong>第3步</strong>：生成 YUM 缓存</li>
+</ul>
+<p>下载新源后，需要清理并生成新的缓存，使更改立即生效。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yum clean <span class="built_in">all</span></span><br><span class="line">yum makecache</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>其他常用镜像源地址</strong></p>
+<p>如果你希望使用其他镜像，只需将第2步中的 URL 替换为对应的地址即可：</p>
+<table>
+<thead>
+<tr>
+<th>镜像站</th>
+<th>CentOS 7 源地址</th>
+<th>适用说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>清华大学</td>
+<td><code>https://mirrors.tuna.tsinghua.edu.cn/repo/centos-7.repo</code></td>
+<td>教育网访问极快</td>
+</tr>
+<tr>
+<td>中科大</td>
+<td><code>https://mirrors.ustc.edu.cn/repo/centos-7.repo</code></td>
+<td>通用，稳定性好</td>
+</tr>
+<tr>
+<td>网易</td>
+<td><code>http://mirrors.163.com/.help/CentOS7-Base-163.repo</code></td>
+<td>老牌镜像</td>
+</tr>
+</tbody></table>
+<h2 id="安装UV"><a href="#安装UV" class="headerlink" title="安装UV"></a>安装UV</h2><p>uv安装方式很多，其中一种是基于源码安装，但不是我们自己下载源码、编译安装，而是用uv官方提供的shell脚本。</p>
+<p>相关文档：<a target="_blank" rel="noopener" href="https://uv.doczh.com/getting-started/installation/">https://uv.doczh.com/getting-started/installation/</a></p>
+<p>命令：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -LsSf https://astral.sh/uv/install.sh | sh</span><br></pre></td></tr></table></figure>
+
+<p>没有curl也可以用wget:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget -qO- https://astral.sh/uv/install.sh | sh</span><br></pre></td></tr></table></figure>
+
+
+
+<p>安装完成后需要重新启动你的ssh客户端，接着通过命令查看安装的版本：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv --version</span><br></pre></td></tr></table></figure>
+
+<p>效果如图：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_a24334c7d100984f5f99abde36f74f39.png" alt="image.png"></p>
+<h2 id="安装MySQL"><a href="#安装MySQL" class="headerlink" title="安装MySQL"></a>安装MySQL</h2><p><strong>注意</strong>：提供好的虚拟机中已经安装好MySQL，所以大家无需重新安装。</p>
+<p><strong>注意</strong>：提供好的虚拟机中已经安装好MySQL，所以大家无需重新安装。</p>
+<p><strong>注意</strong>：提供好的虚拟机中已经安装好MySQL，所以大家无需重新安装。</p>
+<h3 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h3><p>对于MySQL数据库的安装，我们将要使用前面讲解的第一种安装方式进行安装。</p>
+<p><strong>1). 准备工作</strong></p>
+<p>在安装MySQL数据库之前，我们需要先检查一下当前Linux系统中，是否安装的有MySQL的相关服务（很多linux安装完毕之后，自带了低版本的mysql的依赖包），如果有，先需要卸载掉，然后再进行安装。</p>
+<p>A. 通过rpm相关指令，来<strong>查询</strong>当前系统中是否存在已安装的mysql软件包，执行指令如下：</p>
+<ul>
+<li><p><code>rpm -qa</code>                                  查询当前系统中安装的所有软件</p>
+</li>
+<li><p><code>rpm -qa | grep mysql</code>            查询当前系统中安装的名称带mysql的软件</p>
+</li>
+<li><p><code>rpm -qa | grep mariadb</code>        查询当前系统中安装的名称带mariadb的软件</p>
+</li>
+</ul>
+<p>通过rpm -qa 查询到系统通过rpm安装的所有软件，太多了，不方便查看，所以我们可以通过管道符 | 配合着grep进行过滤查询。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_84fa4107312d9a6e58a9db0753620f20.png" alt="image.png"></p>
+<p>通过查询，我们发现在当前系统中存在mariadb数据库，是CentOS7中自带的，而这个数据库和MySQL数据库是冲突的，所以要想保证MySQL成功安装，需要卸载mariadb数据库。</p>
+<p><strong>RPM：</strong>全称为 Red-Hat Package Manager，RPM软件包管理器，是红帽Linux用于管理和安装软件的工具。</p>
+<p>B. 通过 rpm 相关指令，来卸载对应的组件，执行指令如下：</p>
+<p>在rpm中，卸载软件的语法为：<code>rpm -e --nodeps  软件名称</code></p>
+<p>那么，我们就可以通过指令，卸载 mariadb，具体指令为： <code>rpm -e --nodeps mariadb-libs-5.5.60-1.el7_5.x86_64</code></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_fcbadfa78fe9dca131b827356d9dbb36.png" alt="image.png"></p>
+<p>我们看到执行完毕之后， 再次查询 mariadb，就查不到了，因为已经被成功卸载了。</p>
+<p><strong>2). 将资料中提供的MySQL安装包上传到Linux并解压</strong></p>
+<p>A. 上传MySQL安装包</p>
+<p>在课程资料中，提供的有MySQL的安装包 ，我们需要将该安装包上传到Linux系统的根目录 &#x2F;root 下面。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_e792c0f43972091bd45ef21444541569.png" alt="image.png"></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_71570e2ae93ccd8e475457988540d270.png" alt="image.png"></p>
+<p>B. 解压到 当前目录</p>
+<p>执行如下指令: </p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tar <span class="literal">-zxvf</span> mysql<span class="literal">-8</span>.<span class="number">0.30</span><span class="literal">-linux-glibc2</span>.<span class="number">12</span><span class="literal">-x86_64</span>.tar.xz</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f828a84a0e78b401fbef83b797f8dc49.png" alt="image.png"></p>
+<p>C. 将解压后的文件夹移动到 &#x2F;usr&#x2F;local 目录下， 并改名为 mysql</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mv mysql-8.0.30-linux-glibc2.12-x86_64 /usr/local/mysql</span><br><span class="line"></span><br><span class="line">cd /usr/local/mysql</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>3). 配置系统环境变量</strong></p>
+<p>配置MySQL的环境变量, 通过vi编辑器编辑 <code>/etc/profile</code> 文件, 在尾部追加:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">export MYSQL_HOME=/usr/local/mysql</span><br><span class="line">export PATH=$MYSQL_HOME/bin:$PATH</span><br></pre></td></tr></table></figure>
+
+
+
+<p>并执行如下指令, 注册MySQL为系统服务:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysql</span><br><span class="line">chkconfig --add mysql</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>5). 初始化数据库</strong></p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">创建一个用户组, 组名就叫mysql</span></span><br><span class="line">groupadd mysql</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">创建一个系统用户 mysql, 并归属于用户组 mysql</span> </span><br><span class="line">useradd -r -g mysql -s /bin/false mysql</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">初始化mysql</span></span><br><span class="line">mysqld --initialize --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data</span><br></pre></td></tr></table></figure>
+
+<p>执行上述指令时, 会输入如下日志，在日志中就输出了MySQL中root用户的一个临时密码【<strong>记得复制出来，记录下来</strong>】： </p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_31b4784b621fce7b7ebabcea45f902b7.png" alt="image.png"></p>
+<h3 id="启动MySQL"><a href="#启动MySQL" class="headerlink" title="启动MySQL"></a>启动MySQL</h3><p>在Linux系统中，有很多自启动的应用，其实就是系统中的一个service（服务）。而对服务管理，有统一的命令：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">启动某个服务</span></span><br><span class="line">systemctl start xxx</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">停止某个服务</span></span><br><span class="line">systemctl stop xxx</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">查看某个服务的状态</span></span><br><span class="line">systemctl status xxx</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">重启某个服务</span></span><br><span class="line">systemctl restart xxx</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">开机自启某个服务</span></span><br><span class="line">systemctl enable xxx</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">停止开机自启某个服务</span></span><br><span class="line">systemctl disable xxx</span><br></pre></td></tr></table></figure>
+
+
+
+<p>MySQL的服务名根据版本不同可能有差异，但通常是：<code>mysql</code>或者<code>mysqld</code>，所以只需要结合<code>systemctl</code>命令即可实现服务的启动、停止、重启等操作。</p>
+<p>A. 启动MySQL服务</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl start mysql</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">或者</span></span><br><span class="line">systemctl start mysqld</span><br></pre></td></tr></table></figure>
+
+
+
+<p>B. 通过命令, 登录MySQL</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">xxxxx 代表上述生成的root的临时密码</span></span><br><span class="line">mysql -uroot -pxxxxx</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_a7cfddf9683f0481f585f42cbdf56c47.png" alt="image.png"></p>
+<h3 id="配置MySQL"><a href="#配置MySQL" class="headerlink" title="配置MySQL"></a>配置MySQL</h3><p>A. 修改root用户的密码</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ALTER USER &#x27;root&#x27;@&#x27;localhost&#x27; IDENTIFIED WITH mysql_native_password BY &#x27;1234&#x27;;</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_3f4b88a637619292a55f30bdc1600927.png" alt="image.png"></p>
+<p><strong>注意: 这个root账号仅仅能够在本机<strong><strong>localhost</strong></strong>上访问，我们在windows上是无法访问的。如果需要在window上或其他服务器上也能远程访问，需要创建一个账号，用于远程访问的。</strong></p>
+<p>B. 创建账号, 并授权远程访问</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">CREATE USER &#x27;root&#x27;@&#x27;%&#x27; IDENTIFIED BY &#x27;1234&#x27;;</span><br><span class="line"></span><br><span class="line">GRANT ALL PRIVILEGES ON *.* TO &#x27;root&#x27;@&#x27;%&#x27;;</span><br><span class="line"></span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_c1690b2708c07158b497979e386b8dd7.png" alt="image.png"></p>
+<p>我们已经开启了MySQL的远程访问的权限，为什么还是连接不上MySQL服务器呢？？ 这是因为Linux系统的防火墙，将我们的访问拦截了。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_da00d0ecb459450e71a776ceb5e83c07.png" alt="image.png"></p>
+<h3 id="默认密码"><a href="#默认密码" class="headerlink" title="默认密码"></a>默认密码</h3><p>我给大家安装的MySQL密码是: MySQL123</p>
+<p>如果大家要修改密码，你需要先连接MySQL：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysql -uroot -pMySQL123</span><br></pre></td></tr></table></figure>
+
+
+
+<p>用下面的命令修改密码：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ALTER USER &#x27;root&#x27;@&#x27;localhost&#x27; IDENTIFIED WITH mysql_native_password BY &#x27;<span class="number">1234</span>&#x27;;</span><br><span class="line">ALTER USER &#x27;root&#x27;@&#x27;%&#x27; IDENTIFIED BY &#x27;<span class="number">1234</span>&#x27;;</span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="防火墙操作"><a href="#防火墙操作" class="headerlink" title="防火墙操作"></a>防火墙操作</h3><p>Linux系统安装完毕后，系统启动时，防火墙自动启动，防火墙拦截了所有端口的访问。接下来我们就需要学习一下，如何操作防火墙，具体指令如下： </p>
+<p>服务名： firewalld</p>
+<p>注意： 要想在windows上能够访问MySQL，需要开放防火墙的3306端口  或者 直接关闭防火墙 ，执行如下指令:</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">开发防火墙的3306端口号</span></span><br><span class="line">firewall-cmd --zone=public --add-port=3306/tcp --permanent</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">重新加载</span></span><br><span class="line">firewall-cmd --reload</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">查看开放的端口号</span></span><br><span class="line">firewall-cmd --zone=public --list-ports</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_6bed80d8d1f0d78368fb01f9bc0d7eaf.png" alt="image.png"></p>
+<p>或者直接关闭防火墙: </p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl stop firewalld</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_1f032c6986df9690632a1f171232596b.png" alt="image.png"></p>
+<p>永久关闭：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl disable firewalld</span><br></pre></td></tr></table></figure>
+
+<p>如图：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_219bb25fa26eceb8cb4cc283119a1523.png" alt="image.png"></p>
+<h3 id="连接测试"><a href="#连接测试" class="headerlink" title="连接测试"></a>连接测试</h3><p>关闭掉linux系统的防火墙之后，我们就可以打开windows上的命令行，通过mysql的客户端(命令行&#x2F;图形化界面)来连接远程linux上安装的MySQL数据库了。</p>
+<p>1). 客户端连接</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_dab1bc5cd897a62d133d61d435ff1aa3.png" alt="image.png"></p>
+<p>2). 打开DataGrip图形化工具连接</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_f2cb3d4ca832633489a785c188889c27.png" alt="image.png"></p>
+<h2 id="安装Nginx"><a href="#安装Nginx" class="headerlink" title="安装Nginx"></a>安装Nginx</h2><p>Nginx是一个非常实用轻量级的Web服务器，可以用来部署前端静态资源，并对请求做反向代理。</p>
+<ul>
+<li><p>部署前端静态资源：当用户访问<code>html、css、js、image</code>等资源时，直接从Nginx服务返回</p>
+</li>
+<li><p>反向代理：当用户访问页面所需的动态数据时，由Nginx把请求代理到后台服务器</p>
+</li>
+</ul>
+<p>在实际开发中，前端是要独立部署的，后端也是独立部署，也就是说：<strong>前后端分离</strong>。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_3f3ceda23091eb551581bc60c13a2988.jpeg" alt="image.png"></p>
+<h3 id="安装-1"><a href="#安装-1" class="headerlink" title="安装"></a>安装</h3><p>Nginx的安装包，从官方下载下来的是c语言的源码包，我们需要自己编译安装。具体操作步骤如下：</p>
+<p>1). 安装Nginx运行时需要的依赖</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install -y pcre pcre-devel zlib zlib-devel openssl openssl-devel</span><br></pre></td></tr></table></figure>
+
+<p>安装C语言的编译环境.</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install gcc-c++</span><br></pre></td></tr></table></figure>
+
+
+
+<p>2). 上传Nginx的源码包</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_046e80635db26d1c4decef2d303f08a3.png" alt="image.png"></p>
+<p>3). 解压源码包到当前目录</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tar -zxvf nginx-1.20.2.tar.gz</span><br></pre></td></tr></table></figure>
+
+
+
+<p>4). 进入到解压目录后，执行指令</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">进入解压目录</span></span><br><span class="line">cd nginx-1.20.2</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">执行命令配置, 生成Makefile文件</span></span><br><span class="line">./configure --prefix=/usr/local/nginx</span><br></pre></td></tr></table></figure>
+
+
+
+<p>5). 执行命令进行编译和安装</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">编译</span></span><br><span class="line">make</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">编译安装</span></span><br><span class="line">make install</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="启动Nginx"><a href="#启动Nginx" class="headerlink" title="启动Nginx"></a>启动Nginx</h3><p>进入到nginx安装目录<code>/usr/local/nginx</code>，启动nginx服务</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/nginx/</span><br><span class="line">sbin/nginx</span><br></pre></td></tr></table></figure>
+
+<p>**nginx服务常见操作指令: **</p>
+<ul>
+<li><p>启动: sbin&#x2F;nginx</p>
+</li>
+<li><p>重载: sbin&#x2F;nginx -s reload</p>
+</li>
+<li><p>停止: sbin&#x2F;nginx -s stop</p>
+</li>
+</ul>
+<p>启动完毕之后，我们可以通过 <code>ps</code> 指令查询当前系统中的nginx进程，从而确认nginx是否启动 。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ps -ef | grep nginx</span><br></pre></td></tr></table></figure>
+
+
+
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_c88ec1bef9e943af89d899717a083eaf.png" alt="image.png"></p>
+<p>然后，我们就可以打开浏览器，访问服务器上的nginx 。</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_49db826af6d418e8734d1fe96d069e72.png" alt="image.png"></p>
+<h3 id="静态资源代理"><a href="#静态资源代理" class="headerlink" title="静态资源代理"></a>静态资源代理</h3><p>我们来看看Nginx的目录：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_55b58a12841bc24de2d1deb354136deb.png" alt="image.png"></p>
+<p>先看conf目录：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_0646f8c060e19589cd56c95b8455ea62.png" alt="image.png"></p>
+<p>其中的核心代码如下：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">server &#123;</span><br><span class="line">        listen       <span class="number">80</span>;         <span class="comment"># 监听的端口，默认80</span></span><br><span class="line">        server_name  localhost;  <span class="comment"># 监听的地址，默认是localhost</span></span><br><span class="line">        </span><br><span class="line">        <span class="comment"># @app.get(&quot;/&quot;)</span></span><br><span class="line">        location / &#123;            <span class="comment"># 路径匹配，/ 就是匹配一切请求路径</span></span><br><span class="line">            root   html;        <span class="comment"># 静态资源目录，html就是安装目录下的 html目录</span></span><br><span class="line">            index  index.html index.htm;    <span class="comment"># 默认的首页</span></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">#error_page  404              /404.html;</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># redirect server error pages to the static page /50x.html</span></span><br><span class="line">        <span class="comment">#</span></span><br><span class="line">        error_page   <span class="number">500</span> <span class="number">502</span> <span class="number">503</span> <span class="number">504</span>  /50x.html;</span><br><span class="line">        location = /50x.html &#123;</span><br><span class="line">            root   html;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<p>默认情况下，我们访问localhost:80就会被路由到nginx的html目录下：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_782412a7ed820bcf54d990ee88336401.png" alt="image.png"></p>
+<p>也就是说，要在Nginx部署自己的前端页面，放到html目录即可。</p>
+<h3 id="后台运行"><a href="#后台运行" class="headerlink" title="后台运行"></a>后台运行</h3><p>默认情况下，必须进入Nginx所在的&#x2F;usr&#x2F;local&#x2F;nginx下才能运行nginx命令，例如，我们要停止刚才的服务：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/nginx</span><br><span class="line"></span><br><span class="line">sbin/nginx -s stop</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<p>为了方便以后启动和停止nginx，我们可以把nginx写成一个系统的service脚本。</p>
+<p>1). 编写service脚本</p>
+<p>首先，在系统目录新建一个<code>nginx.service</code>文件，注意文件名<code>nginx</code>就是将来的服务名：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/systemd/system/nginx.service</span><br></pre></td></tr></table></figure>
+
+<p>然后，添加下面的内容：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line">[Unit]</span><br><span class="line">Description=The NGINX HTTP and reverse proxy server</span><br><span class="line">After=network.target remote-fs.target nss-lookup.target</span><br><span class="line">Wants=network-online.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">Nginx 主程序路径</span></span><br><span class="line">ExecStart=/usr/local/nginx/sbin/nginx</span><br><span class="line">ExecReload=/usr/local/nginx/sbin/nginx -s reload</span><br><span class="line">ExecStop=/usr/local/nginx/sbin/nginx -s stop</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">或者用 quit（优雅停止）</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">ExecStop=/usr/local/nginx/sbin/nginx -s quit</span></span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">进程管理</span></span><br><span class="line">Type=forking</span><br><span class="line">PIDFile=/usr/local/nginx/logs/nginx.pid</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">安全加固（推荐）</span></span><br><span class="line">PrivateTmp=true</span><br><span class="line">NoNewPrivileges=true</span><br><span class="line">ProtectSystem=strict</span><br><span class="line">ProtectHome=true</span><br><span class="line">ReadWritePaths=/usr/local/nginx/logs /usr/local/nginx/html</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">如果进程意外退出，自动重启</span></span><br><span class="line">Restart=on-failure</span><br><span class="line">RestartSec=5s</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">启动超时时间</span></span><br><span class="line">TimeoutStartSec=30s</span><br><span class="line">TimeoutStopSec=30s</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">运行用户（Nginx 默认是 nobody，如果你配置了其他用户，需要保持一致）</span></span><br><span class="line">User=root</span><br><span class="line">Group=root</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">环境变量</span></span><br><span class="line">Environment=&quot;PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">资源限制</span></span><br><span class="line">LimitNOFILE=65535</span><br><span class="line">LimitNPROC=65535</span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br></pre></td></tr></table></figure>
+
+
+
+<p>2）加载systemd配置</p>
+<p>编写好service文件还要重新加载才能生效：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl daemon-reload</span><br></pre></td></tr></table></figure>
+
+<p>OK，现在我们的nginx已经成为一个系统服务了。</p>
+<p>不过，为了让进程有权限在nginx输出日志，我们把nginx目录权限修改为755：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod 755 /usr/local/nginx -R</span><br></pre></td></tr></table></figure>
+
+<p>现在，我们可以像操作MySQL一样操作nginx服务了。</p>
+<p>3). 操作命令</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">start</span> <span class="string">nginx</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看状态</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">status</span> <span class="string">nginx</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 停止服务</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">stop</span> <span class="string">nginx</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 重新加载 nginx 配置</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">reload</span> <span class="string">nginx</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 开机自启（谨慎）</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">enable</span> <span class="string">nginx</span></span><br></pre></td></tr></table></figure>
+
+
+
+
+
+
+
+<h1 id="项目部署"><a href="#项目部署" class="headerlink" title="项目部署"></a>项目部署</h1><p>在课前资料中，我给大家准备了一个聊天机器人项目：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_5c16b6fb9a04beac2f34794adf667557.png" alt="image.png"></p>
+<p>其中包含两部分：</p>
+<ul>
+<li><p>frontend: 前端</p>
+</li>
+<li><p>backend: 后端</p>
+</li>
+</ul>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_815a59506c0ec9fd07d986dd62ea7362.png" alt="image.png"></p>
+<p>前端是纯静态资源，需要基于nginx部署。</p>
+<p>后端是python实现，端口是8000</p>
+<p>后端依赖于MySQL数据库，数据库名为robot，我们用刚刚安装的MySQL</p>
+<p>我们先把robot库创建出来：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysql -u root -pMySQL123 -e <span class="string">&quot;CREATE DATABASE IF NOT EXISTS robot&quot;</span></span><br></pre></td></tr></table></figure>
+
+
+
+
+
+
+
+<h2 id="后端项目部署"><a href="#后端项目部署" class="headerlink" title="后端项目部署"></a>后端项目部署</h2><p>之前我们讲解Linux操作系统时，就提到，我们服务端开发工程师学习Linux系统的目的就是将来我们开发的项目绝大部分情况下都需要部署在Linux系统中。</p>
+<h3 id="环境准备"><a href="#环境准备" class="headerlink" title="环境准备"></a>环境准备</h3><p>在课前资料中，提供了一份后端项目代码：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_134db40de2f890bc02f5c543400d9ec6.png" alt="image.png"></p>
+<p>其中有一个.env文件，内容如下：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">*DEEPSEEK_API_KEY=change-to-your-api-key</span></span><br><span class="line"><span class="string">DEEPSEEK_BASE_URL=https://api.deepseek.com</span></span><br><span class="line"><span class="string">DEEPSEEK_MODEL=deepseek-v4-flash</span></span><br><span class="line"><span class="string">MYSQL_HOST=localhost</span></span><br><span class="line"><span class="string">MYSQL_PORT=3306</span></span><br><span class="line"><span class="string">MYSQL_USER=root</span> <span class="comment"># mysql用户名</span></span><br><span class="line"><span class="string">MYSQL_PASSWORD=MySQL123</span> <span class="comment"># mysql密码</span></span><br><span class="line"><span class="string">MYSQL_DB=robot</span></span><br><span class="line"><span class="string">JWT_SECRET=change-me-to-a-random-secret-string</span></span><br><span class="line"><span class="string">*</span></span><br></pre></td></tr></table></figure>
+
+<p>你要修改以下几项：</p>
+<ul>
+<li><p><code>DEEPSEEK_API_KEY</code>: 改成你自己的APi_KEY</p>
+</li>
+<li><p><code>MYSQL_USER</code>：改成你的数据库用户名</p>
+</li>
+<li><p><code>MYSQL_PASSWORD</code>：改成你的数据库密码</p>
+</li>
+</ul>
+<h3 id="部署"><a href="#部署" class="headerlink" title="部署"></a>部署</h3><p>将刚刚准备好的<code>backend</code>上传到虚拟机：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_b395ef06f86902583435dbaa32b0bd00.png" alt="image.png"></p>
+<p>进入backend目录，通过uv下载依赖：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入目录</span></span><br><span class="line">cd backend</span><br><span class="line"></span><br><span class="line"><span class="comment"># 执行sync</span></span><br><span class="line">uv sync</span><br></pre></td></tr></table></figure>
+
+<p>效果：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_dc771aff7242b2f1c4a344c108bececb.png" alt="image.png"></p>
+<p>启动项目：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run uvicorn src.main:app --host <span class="number">0.0</span><span class="number">.0</span><span class="number">.0</span> --port <span class="number">8000</span> --reload</span><br></pre></td></tr></table></figure>
+
+<p>启动成功后，可以看到运行日志：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_ab0fc9dd939f855065d8b8eb4847627e.png" alt="image.png"></p>
+<p>按下<code>CTRL</code>+ <code>C</code>即可终止。</p>
+<p>此时访问：<a target="_blank" rel="noopener" href="http://192.168.150.101:8000/docs%E5%8D%B3%E5%8F%AF%E7%9C%8B%E5%88%B0API%E6%96%87%E6%A1%A3">http://192.168.150.101:8000/docs即可看到API文档</a></p>
+<h3 id="后台运行-1"><a href="#后台运行-1" class="headerlink" title="后台运行"></a>后台运行</h3><p>默认情况下，运行后的程序会导致控制台阻塞，一直输出日志，不够优雅。</p>
+<p>为了方便以后启动和停止项目，我们可以把当前项目写成一个系统的service脚本。</p>
+<p>1). 编写service脚本</p>
+<p>首先，在系统目录新建一个<code>robot-api.service</code>文件，注意文件名<code>robot-api</code>就是将来的服务名：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/systemd/system/robot-api.service</span><br></pre></td></tr></table></figure>
+
+<p>然后，添加下面的内容：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line">[Unit]</span><br><span class="line">Description=Robot API Service</span><br><span class="line">After=network.target</span><br><span class="line">Wants=network-online.target</span><br><span class="line"></span><br><span class="line">[Service]</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">工作目录（日志会生成在这里）</span></span><br><span class="line">WorkingDirectory=/root/backend</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">启动命令（建议使用绝对路径）</span></span><br><span class="line">ExecStart=/root/.local/bin/uv run uvicorn src.main:app --host 0.0.0.0 --port 8000</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">日志输出到工作目录下的 robot.log</span></span><br><span class="line">StandardOutput=append:/root/backend/robot.log</span><br><span class="line">StandardError=append:/root/backend/robot.log</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">如果程序崩溃，自动重启</span></span><br><span class="line">Restart=always</span><br><span class="line">RestartSec=10</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">运行用户（安全考虑，不要用 root）</span></span><br><span class="line">User=root</span><br><span class="line">Group=root</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">环境变量（如果需要的话）</span></span><br><span class="line">Environment=&quot;PATH=/usr/local/bin:/usr/bin:/bin&quot;</span><br><span class="line">Environment=&quot;PYTHONUNBUFFERED=1&quot;</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">进程管理</span></span><br><span class="line">Type=simple</span><br><span class="line">KillMode=process</span><br><span class="line">KillSignal=SIGTERM</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">资源限制（可选）</span></span><br><span class="line">LimitNOFILE=65535</span><br><span class="line"></span><br><span class="line">[Install]</span><br><span class="line">WantedBy=multi-user.target</span><br></pre></td></tr></table></figure>
+
+
+
+<p>2）加载systemd配置</p>
+<p>编写好service文件还要重新加载才能生效：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl daemon-reload</span><br></pre></td></tr></table></figure>
+
+<p>OK，现在我们的robot-api已经成为一个系统服务了。</p>
+<p>不过，为了让进程有权限在backend输出日志，我们把backend目录权限修改为755：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod 755 /root/backend -R</span><br></pre></td></tr></table></figure>
+
+<p>现在，我们可以像操作MySQL一样操作robot-api服务了。</p>
+<p>3). 操作命令</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">start</span> <span class="string">robot-api</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看状态</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">status</span> <span class="string">robot-api</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 停止服务</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">stop</span> <span class="string">robot-api</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 开机自启（谨慎）</span></span><br><span class="line"><span class="string">systemctl</span> <span class="string">enable</span> <span class="string">robot-api</span></span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="前端项目部署"><a href="#前端项目部署" class="headerlink" title="前端项目部署"></a>前端项目部署</h2><p>前端也在课前资料中提供好了，我们用之前学过的nginx来部署。</p>
+<h3 id="上传前端资源"><a href="#上传前端资源" class="headerlink" title="上传前端资源"></a><strong>上传前端资源</strong></h3><p>将资料中提供的** <strong><strong>“资料\04.课前代码\robot\frontend”</strong></strong> <strong>目录下的</strong>public**目录就是项目的静态资源文件，全部上传到nginx安装目录下的 html 目录中.</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_878f5a4f8abf6f1994eab67d8f4d6cf3.png" alt="image.png"></p>
+<h3 id="上传配置"><a href="#上传配置" class="headerlink" title="上传配置"></a><strong>上传配置</strong></h3><p>首先，把课前资料提供的nginx.conf复制一份到其它目录：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_1a20aa09796b077e9f11d129c499290f.png" alt="image.png"></p>
+<p>然后修改复制好的这份文件，内容如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#user  nobody;</span></span><br><span class="line">worker_processes  1;</span><br><span class="line"></span><br><span class="line"><span class="comment">#error_log  logs/error.log;</span></span><br><span class="line"><span class="comment">#error_log  logs/error.log  notice;</span></span><br><span class="line"><span class="comment">#error_log  logs/error.log  info;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">#pid        logs/nginx.pid;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">events &#123;</span><br><span class="line">    worker_connections  1024;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">http &#123;</span><br><span class="line">    include       mime.types;</span><br><span class="line">    default_type  application/octet-stream;</span><br><span class="line"></span><br><span class="line">    <span class="comment">#access_log  logs/access.log  main;</span></span><br><span class="line"></span><br><span class="line">    sendfile        on;</span><br><span class="line">    <span class="comment">#tcp_nopush     on;</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">#keepalive_timeout  0;</span></span><br><span class="line">    keepalive_timeout  65;</span><br><span class="line"></span><br><span class="line">    <span class="comment">#gzip  on;</span></span><br><span class="line"></span><br><span class="line">    server &#123;</span><br><span class="line">        listen       80;</span><br><span class="line">        server_name  localhost;</span><br><span class="line"></span><br><span class="line">        location / &#123;</span><br><span class="line">            root   html/public;</span><br><span class="line">            index  index.html index.htm;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        error_page   500 502 503 504  /50x.html;</span><br><span class="line">        location = /50x.html &#123;</span><br><span class="line">            root   html;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        location /api/ &#123;</span><br><span class="line">            proxy_pass http://localhost:8000;</span><br><span class="line">            proxy_http_version 1.1;</span><br><span class="line">            proxy_set_header Host <span class="variable">$host</span>;</span><br><span class="line">            proxy_set_header X-Real-IP <span class="variable">$remote_addr</span>;</span><br><span class="line">            proxy_set_header X-Forwarded-For <span class="variable">$proxy_add_x_forwarded_for</span>;</span><br><span class="line">            proxy_set_header X-Forwarded-Proto <span class="variable">$scheme</span>;</span><br><span class="line">    </span><br><span class="line">            <span class="comment"># SSE support</span></span><br><span class="line">            proxy_buffering off;</span><br><span class="line">            proxy_cache off;</span><br><span class="line">            proxy_read_timeout 300s;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>将其上传到nginx安装目录下的 conf 目录中, 覆盖原本的nginx.conf文件.</strong></p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_0c114da8422d5caa8b73460ba0023779.png" alt="image.png"></p>
+<h3 id="重新加载nginx服务的配置文件"><a href="#重新加载nginx服务的配置文件" class="headerlink" title="重新加载nginx服务的配置文件"></a><strong>重新加载nginx服务的配置文件</strong></h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">重新加载配置文件</span></span><br><span class="line">systemctl reload nginx</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<h3 id="访问测试"><a href="#访问测试" class="headerlink" title="访问测试"></a><strong>访问测试</strong></h3><p><strong>访问：****<a target="_blank" rel="noopener" href="http://192.168.150.101/login.html">http://192.168.150.101/login.html</a></strong></p>
+<p>即可登录注册了：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_96ee63ebf9e1ab4e06dd4c049ffdc76e.png" alt="image.png"></p>
+<p>聊天：</p>
+<p><img src="https://fastly.jsdelivr.net/gh/lowols/Pictures@main/%E5%8D%9A%E5%AE%A2/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux_Img/img_d0e65bd7db1bfabd48fcf9cd6a7533dc.png" alt="image.png"></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://lowols.github.io">Leon Walon</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://lowols.github.io/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/">https://lowols.github.io/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://lowols.github.io" target="_blank">Walon的技术博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Linux/">Linux</a></div><div class="post_share"><div class="social-share" data-image="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/16/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day02.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Docker/" title="Day02. 项目环境-Docker"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Day02. 项目环境-Docker</div></div></a></div><div class="next-post pull-right"><a href="/2026/03/19/AI/AI%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E8%81%8C%E8%B4%A3/" title=""><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info"></div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Leon Walon</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Linux%E6%A6%82%E8%BF%B0"><span class="toc-text">Linux概述</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BB%E6%B5%81%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-text">主流操作系统</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Linux%E7%B3%BB%E7%BB%9F%E7%89%88%E6%9C%AC"><span class="toc-text">Linux系统版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85"><span class="toc-text">系统安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F"><span class="toc-text">安装方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85VMware"><span class="toc-text">安装VMware</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%82%E8%BD%BDLinux%E7%B3%BB%E7%BB%9F"><span class="toc-text">挂载Linux系统</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E5%BF%AB%E7%85%A7"><span class="toc-text">生成快照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85SSH%E8%BF%9E%E6%8E%A5%E5%B7%A5%E5%85%B7"><span class="toc-text">安装SSH连接工具</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SSH%E8%BF%9E%E6%8E%A5%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%BB%8D"><span class="toc-text">SSH连接工具介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#FinalShell%E5%AE%89%E8%A3%85"><span class="toc-text">FinalShell安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5Linux"><span class="toc-text">连接Linux</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84"><span class="toc-text">目录结构</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Linux%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-text">Linux常用命令</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Linux%E5%91%BD%E4%BB%A4%E5%88%9D%E4%BD%93%E9%AA%8C"><span class="toc-text">Linux命令初体验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95%E6%93%8D%E4%BD%9C%E5%91%BD%E4%BB%A4"><span class="toc-text">目录操作命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ls"><span class="toc-text">ls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cd"><span class="toc-text">cd</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#mkdir"><span class="toc-text">mkdir</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#rm"><span class="toc-text">rm</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%91%BD%E4%BB%A4"><span class="toc-text">文件查看命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#cat"><span class="toc-text">cat</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#more"><span class="toc-text">more</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#head"><span class="toc-text">head</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#tail"><span class="toc-text">tail</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%B7%E8%B4%9D%E7%A7%BB%E5%8A%A8%E5%91%BD%E4%BB%A4"><span class="toc-text">拷贝移动命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#cp"><span class="toc-text">cp</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#mv"><span class="toc-text">mv</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%93%E5%8C%85%E5%8E%8B%E7%BC%A9%E8%A7%A3%E5%8E%8B%E5%91%BD%E4%BB%A4"><span class="toc-text">打包压缩解压命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%91%BD%E4%BB%A4"><span class="toc-text">文本编辑命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#vi-vim%E4%BB%8B%E7%BB%8D"><span class="toc-text">vi &amp; vim介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#vim%E5%AE%89%E8%A3%85"><span class="toc-text">vim安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#vim%E4%BD%BF%E7%94%A8"><span class="toc-text">vim使用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9F%A5%E6%89%BE%E5%91%BD%E4%BB%A4"><span class="toc-text">查找命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#find"><span class="toc-text">find</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#grep"><span class="toc-text">grep</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%A1%E9%81%93"><span class="toc-text">管道</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85"><span class="toc-text">软件安装</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F"><span class="toc-text">软件安装方式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85UV"><span class="toc-text">安装UV</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85MySQL"><span class="toc-text">安装MySQL</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85"><span class="toc-text">安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%AF%E5%8A%A8MySQL"><span class="toc-text">启动MySQL</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AEMySQL"><span class="toc-text">配置MySQL</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%BB%98%E8%AE%A4%E5%AF%86%E7%A0%81"><span class="toc-text">默认密码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%B2%E7%81%AB%E5%A2%99%E6%93%8D%E4%BD%9C"><span class="toc-text">防火墙操作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5%E6%B5%8B%E8%AF%95"><span class="toc-text">连接测试</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85Nginx"><span class="toc-text">安装Nginx</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-1"><span class="toc-text">安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%AF%E5%8A%A8Nginx"><span class="toc-text">启动Nginx</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E4%BB%A3%E7%90%86"><span class="toc-text">静态资源代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8E%E5%8F%B0%E8%BF%90%E8%A1%8C"><span class="toc-text">后台运行</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2"><span class="toc-text">项目部署</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2"><span class="toc-text">后端项目部署</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87"><span class="toc-text">环境准备</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2"><span class="toc-text">部署</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8E%E5%8F%B0%E8%BF%90%E8%A1%8C-1"><span class="toc-text">后台运行</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2"><span class="toc-text">前端项目部署</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8A%E4%BC%A0%E5%89%8D%E7%AB%AF%E8%B5%84%E6%BA%90"><span class="toc-text">上传前端资源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8A%E4%BC%A0%E9%85%8D%E7%BD%AE"><span class="toc-text">上传配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8D%E6%96%B0%E5%8A%A0%E8%BD%BDnginx%E6%9C%8D%E5%8A%A1%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">重新加载nginx服务的配置文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BF%E9%97%AE%E6%B5%8B%E8%AF%95"><span class="toc-text">访问测试</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/" title="Day11.优化保险顾问Agent">Day11.优化保险顾问Agent</a><time datetime="2026-12-25T12:00:00.000Z" title="发表于 2026-12-25 20:00:00">2026-12-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/" title="Day10. LangGraph">Day10. LangGraph</a><time datetime="2026-12-24T12:00:00.000Z" title="发表于 2026-12-24 20:00:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/" title="Day09.保险顾问RAG">Day09.保险顾问RAG</a><time datetime="2026-12-23T12:00:00.000Z" title="发表于 2026-12-23 20:00:00">2026-12-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/" title="Day08.Milvus">Day08.Milvus</a><time datetime="2026-12-22T12:00:00.000Z" title="发表于 2026-12-22 20:00:00">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/" title="Day07. RAG">Day07. RAG</a><time datetime="2026-12-21T12:00:00.000Z" title="发表于 2026-12-21 20:00:00">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Leon Walon</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/copy-tex.min.js"></script><script>(() => {
+  document.querySelectorAll('#article-container span.katex-display').forEach(item => {
+    btf.wrap(item, 'div', { class: 'katex-wrap'})
+  })
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="algolia-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="search-wrap"><div id="algolia-search-input"></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-info"><div class="algolia-stats"></div><div class="algolia-poweredBy"></div></div></div></div></div><div id="search-mask"></div><script src="https://cdn.jsdelivr.net/npm/algoliasearch@4.22.1/dist/algoliasearch-lite.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instantsearch.js@4.65.0/dist/instantsearch.production.min.js"></script><script src="/js/search/algolia.js?v=4.13.0"></script></div></div></body></html>
