@@ -1,396 +1,597 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Walon的技术博客 - 欢迎，这里是Walon的博客</title><meta name="author" content="Leon Walon"><meta name="copyright" content="Leon Walon"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="Walon的技术博客">
-<meta property="og:url" content="https://lowols.github.io/index.html">
-<meta property="og:site_name" content="Walon的技术博客">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png">
-<meta property="article:author" content="Leon Walon">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lowols.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: {"appId":"LT5E5X8OYT","apiKey":"fb3624e785e54a179df31308a732967b","indexName":"hexo","hits":{"per_page":6},"languages":{"input_placeholder":"搜索文章","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
-  localSearch: undefined,
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: '复制成功',
-    error: '复制错误',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Walon的技术博客',
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: false,
-  isToc: false,
-  postUpdate: '2026-12-26 09:40:58'
-}</script><script>(win=>{
-      win.saveToLocal = {
-        set: (key, value, ttl) => {
-          if (ttl === 0) return
-          const now = Date.now()
-          const expiry = now + ttl * 86400000
-          const item = {
-            value,
-            expiry
-          }
-          localStorage.setItem(key, JSON.stringify(item))
-        },
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知识库</title>
+  <meta name="description" content="按目录组织的技术笔记">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="stylesheet" href="/css/wiki.css">
+  <link rel="canonical" href="https://lowols.github.io/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="知识库">
+  <meta property="og:site_name" content="知识库">
+  <meta property="og:description" content="按目录组织的技术笔记">
+
+<meta name="generator" content="Hexo 7.2.0"></head>
+<body>
+  <header class="topbar">
+  <button type="button" class="icon-btn drawer-btn" id="drawerBtn" aria-label="打开目录">☰</button>
+
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">◈</span>
+    <span class="brand-text">知识库</span>
+  </a>
+
+  <nav class="topnav" aria-label="站点导航">
+    
+    <a href="/" class="active">首页</a>
+    
+    <a href="/archives/" class="">归档</a>
+    
+    <a href="/categories/" class="">分类</a>
+    
+    <a href="/tags/" class="">标签</a>
+    
+    <a href="/about/" class="">关于</a>
+    
+  </nav>
+
+  <div class="topbar-right">
+    <button type="button" class="search-trigger" id="searchTrigger" aria-label="搜索">
+      <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/></svg></span>
+      <span class="st-text">搜索文档</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+
+
+  <div class="shell">
+    <aside class="sidebar" id="wikiSidebar" aria-label="知识库目录">
+      <div class="sidebar-head">
+        <span>知识库目录</span>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="关闭目录">×</button>
+      </div>
+      <nav class="tree-wrap">
+        <ul class="tree-level tree-root"><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">工具</span><span class="tree-count">4</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/14/%E5%B7%A5%E5%85%B7/%E7%BC%96%E8%BE%91%E5%99%A8/">typora</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/14/%E5%B7%A5%E5%85%B7/%E6%B5%8B%E8%AF%95markmap/">测试markmap</a></li><li class="tree-post"><a class="tree-link" href="/2025/12/08/%E5%B7%A5%E5%85%B7/git%E6%93%8D%E4%BD%9C%E7%AC%94%E8%AE%B0/">git操作笔记</a></li><li class="tree-post"><a class="tree-link" href="/2025/02/20/%E5%B7%A5%E5%85%B7/VS%20Code%E4%B8%AD%E7%9A%84vim/">VS Code中的vim</a></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">其他</span><span class="tree-count">1</span></button><ul class="tree-level"><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">做饭</span><span class="tree-count">1</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/15/%E5%85%B6%E4%BB%96/%E5%81%9A%E9%A5%AD/%E8%8F%9C%E8%B0%B1/">菜谱</a></li></ul></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">前端</span><span class="tree-count">1</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/10/12/%E5%89%8D%E7%AB%AF/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93/">前端开发核心总结</a></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">数据库</span><span class="tree-count">8</span></button><ul class="tree-level"><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Mysql</span><span class="tree-count">2</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/30/%E6%95%B0%E6%8D%AE%E5%BA%93/Mysql/MySQL%E9%AB%98%E7%BA%A7%E7%AF%87_01_%E6%9E%B6%E6%9E%84%E7%AF%87/">MySQL高级篇_01_架构篇</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/30/%E6%95%B0%E6%8D%AE%E5%BA%93/Mysql/MySQL%E9%AB%98%E7%BA%A7%E7%AF%87_02_%E7%B4%A2%E5%BC%95%E5%8F%8A%E8%B0%83%E4%BC%98%E7%AF%87/">MySQL高级篇_02_索引及调优篇</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Redis</span><span class="tree-count">6</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/12/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_01_%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/">Redis入门到实战_01_快速入门</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_02_%E5%AE%9E%E6%88%98%E7%AF%87/">Redis入门到实战_02_实战篇</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/26/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_03_%E9%AB%98%E7%BA%A7%E7%AF%87-%E5%88%86%E5%B8%83%E5%BC%8F%E7%BC%93%E5%AD%98/">Redis入门到实战_03_高级篇-分布式缓存</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/28/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_04_%E9%AB%98%E7%BA%A7%E7%AF%87-%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98/">Redis入门到实战_04_高级篇-多级缓存</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/28/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_05_%E9%AB%98%E7%BA%A7%E7%AF%87-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/">Redis入门到实战_05_高级篇-最佳实践</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/29/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_06_%E5%8E%9F%E7%90%86%E7%AF%87/">Redis入门到实战_06_原理篇</a></li></ul></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">数学</span><span class="tree-count">1</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/14/%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E4%B9%A6%E7%B1%8D/">数学书籍</a></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">AI</span><span class="tree-count">14</span></button><ul class="tree-level"><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">AI工具</span><span class="tree-count">2</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/claude%E4%BD%BF%E7%94%A8/">claude使用</a></li><li class="tree-post"><a class="tree-link" href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/cursor%E4%BD%BF%E7%94%A8/">cursor使用</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Python与多Agent搭建企业应用开发</span><span class="tree-count">11</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/">Day01. 项目环境-Linux</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/16/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day02.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Docker/">Day02. 项目环境-Docker</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/17/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day03.%20%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%90%AD%E5%BB%BA/">Day03. 环境准备与项目搭建</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/18/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day04.%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/">Day04.会话管理</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/19/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day05.%20LangChain/">Day05. LangChain</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/20/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day06.%20%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day06. 保险顾问Agent</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/">Day07. RAG</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/">Day08.Milvus</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/">Day09.保险顾问RAG</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/">Day10. LangGraph</a></li><li class="tree-post"><a class="tree-link" href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day11.优化保险顾问Agent</a></li></ul></li><li class="tree-post"><a class="tree-link" href="/2026/03/19/AI/AI%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E8%81%8C%E8%B4%A3/">AI与使用者的职责</a></li></ul></li><li class="tree-dir" data-depth="0"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Java编程</span><span class="tree-count">30</span></button><ul class="tree-level"><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">常用框架</span><span class="tree-count">3</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/14/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/JDBC%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/">JDBC核心技术</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/14/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/Mybatis%E4%BD%BF%E7%94%A8%E4%BB%8B%E7%BB%8D/">Mybatis使用介绍</a></li><li class="tree-post"><a class="tree-link" href="/2024/04/25/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/MybatisPlus%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">MybatisPlus使用教程</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">微服务</span><span class="tree-count">7</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6ES-%E4%B8%8A/">微服务常用组件ES-上</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6ES-%E4%B8%8B/">微服务常用组件ES-下</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6MQ-%E4%B8%8A/">微服务常用组件MQ-上</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6MQ-%E4%B8%8B/">微服务常用组件MQ-下</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%8A/">微服务入门与基本组件的使用-上</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%8B/">微服务入门与基本组件的使用-下</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%AD/">微服务入门与基本组件的使用-中</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Java语法</span><span class="tree-count">1</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2026/03/16/Java%E7%BC%96%E7%A8%8B/Java%E8%AF%AD%E6%B3%95/Effective%20Java/">Effective Java</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">JavaWeb</span><span class="tree-count">12</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_01_%E7%AC%AC%E4%B8%80%E7%AB%A0_%E6%A6%82%E8%BF%B0/">JavaWeb_01_第一章_概述</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_02_%E7%AC%AC%E4%BA%8C%E7%AB%A0_HTML%E4%B8%8ECSS/">JavaWeb_02_第二章_HTML与CSS</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_03_%E7%AC%AC%E4%B8%89%E7%AB%A0_JavaScript/">JavaWeb_03_第三章_JavaScript</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_04_%E7%AC%AC%E5%9B%9B%E7%AB%A0_XML_Tomcat_HTTP/">JavaWeb_04_第四章_XML_Tomcat_HTTP</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_05_%E7%AC%AC%E4%BA%94%E7%AB%A0_Servlet/">JavaWeb_05_第五章_Servlet</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_06_%E7%AC%AC%E5%85%AD%E7%AB%A0_%E4%BC%9A%E8%AF%9D_%E8%BF%87%E6%BB%A4%E5%99%A8_%E7%9B%91%E5%90%AC%E5%99%A8/">JavaWeb_06_第六章_会话_过滤器_监听器</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_07_%E7%AC%AC%E4%B8%83%E7%AB%A0_%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96/">JavaWeb_07_第七章_前端工程化</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_08_%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E5%BE%AE%E5%A4%B4%E6%9D%A1%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/">微头条项目开发</a></li><li class="tree-post"><a class="tree-link" href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_01_tomcat%E4%B8%8Eservlet/">JavaWeb_servlet使用与手撕MVC框架_01_tomcat与servlet</a></li><li class="tree-post"><a class="tree-link" href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_02_%E6%89%8B%E6%92%95MVC/">JavaWeb_servlet使用与手撕MVC框架_02_手撕MVC</a></li><li class="tree-post"><a class="tree-link" href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_03_MVC%E4%B8%8EIOC/">JavaWeb_servlet使用与手撕MVC框架_03_MVC与IOC</a></li><li class="tree-post"><a class="tree-link" href="/2024/06/16/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_04_Filter-Transaction-Listener/">JavaWeb_servlet使用与手撕MVC框架_04_Filter-Transaction-Listener</a></li></ul></li><li class="tree-dir" data-depth="1"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">Spring</span><span class="tree-count">7</span></button><ul class="tree-level"><li class="tree-dir" data-depth="2"><button type="button" class="tree-label"><span class="caret" aria-hidden="true"></span><span class="tree-name">SrpingMVC</span><span class="tree-count">4</span></button><ul class="tree-level"><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SpringMVC%E8%AF%B7%E6%B1%82%E6%B5%81%E7%A8%8B%E8%AE%BE%E8%AE%A1/">SpringMVC请求流程设计</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E8%AF%B7%E6%B1%82%E5%A4%84%E7%90%86%E6%BA%90%E7%A0%81%E8%AF%A6%E8%A7%A3/">SrpingMVC请求处理源码详解</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E5%AD%A6%E4%B9%A0-%E4%B8%8A-%E5%85%A5%E9%97%A8%E4%B8%8ERESTful/">SrpingMVC学习-上-入门与RESTful</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E5%AD%A6%E4%B9%A0-%E4%B8%8B-SSM%E6%95%B4%E5%90%88%E4%B8%8E%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6/">SrpingMVC学习-下-SSM整合与常用组件</a></li></ul></li><li class="tree-post"><a class="tree-link" href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_01_%E4%B9%8BIOC%E4%B8%8EDI/">Spring框架之IOC与DI</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_02_%E4%B9%8B%E7%AC%AC%E4%B8%89%E6%96%B9bean%E4%B8%8E%E6%B3%A8%E8%A7%A3%E5%BC%80%E5%8F%91/">Spring框架之第三方bean与注解开发</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_03_%E4%B9%8BAOP%E4%B8%8E%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/">Spring框架之AOP与事务管理</a></li></ul></li></ul></li><li class="tree-post"><a class="tree-link" href="/2024/04/25/%E5%9B%BE%E7%89%87%E5%8D%9A%E5%AE%A2/">图片博客</a></li><li class="tree-post"><a class="tree-link" href="/2024/04/24/%E8%AF%AD%E6%B3%95%E5%8D%9A%E5%AE%A2/">语法博客</a></li><li class="tree-post"><a class="tree-link" href="/2024/05/12/Docker%E6%95%99%E7%A8%8B/">Docker教程</a></li><li class="tree-post"><a class="tree-link" href="/2024/04/21/hello-world/">Hello World</a></li></ul>
+      </nav>
+    </aside>
+
+    <main class="content" id="wikiContent">
       
-        get: key => {
-          const itemStr = localStorage.getItem(key)
-      
-          if (!itemStr) {
-            return undefined
-          }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
-            localStorage.removeItem(key)
-            return undefined
-          }
-          return item.value
-        }
-      }
+<section class="home-hero">
+  <h1 class="hero-title">知识库</h1>
+  <p class="hero-sub">按目录组织的技术笔记</p>
+  <p class="hero-stats">63 篇文档 · 7 个目录</p>
+</section>
+
+
+<section class="home-block">
+  <div class="block-head"><h2>未归类的笔记</h2><span class="block-count">4</span></div>
+  <ul class="doc-list">
     
-      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        script.onerror = reject
-        script.onload = script.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          script.onload = script.onreadystatechange = null
-          resolve()
-        }
-
-        Object.keys(attr).forEach(key => {
-          script.setAttribute(key, attr[key])
-        })
-
-        document.head.appendChild(script)
-      })
+    <li>
+      <a href="/2024/05/12/Docker%E6%95%99%E7%A8%8B/">Docker教程</a>
+      <time>2024-05-12</time>
+    </li>
     
-      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onerror = reject
-        link.onload = link.onreadystatechange = function() {
-          const loadState = this.readyState
-          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-          link.onload = link.onreadystatechange = null
-          resolve()
-        }
-        document.head.appendChild(link)
-      })
+    <li>
+      <a href="/2024/04/25/%E5%9B%BE%E7%89%87%E5%8D%9A%E5%AE%A2/">图片博客</a>
+      <time>2024-04-25</time>
+    </li>
     
-      win.activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      win.activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-      const t = saveToLocal.get('theme')
+    <li>
+      <a href="/2024/04/24/%E8%AF%AD%E6%B3%95%E5%8D%9A%E5%AE%A2/">语法博客</a>
+      <time>2024-04-24</time>
+    </li>
     
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
+    <li>
+      <a href="/2024/04/21/hello-world/">Hello World</a>
+      <time>2024-04-21</time>
+    </li>
     
-      const detectApple = () => {
-        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
-          document.documentElement.classList.add('apple')
-        }
-      }
-      detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url('/images/bg.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Walon的技术博客"><span class="site-name">Walon的技术博客</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="site-info"><h1 id="site-title">Walon的技术博客</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/" title="Day11.优化保险顾问Agent">Day11.优化保险顾问Agent</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-25T12:00:00.000Z" title="发表于 2026-12-25 20:00:00">2026-12-25</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day11.优化保险顾问Agent
-目前为止，我们的保险顾问Agent仅仅实现了基本的聊天、保险咨询和推荐，功能并不完整。今天我们就用LangGraph来完善和优化保险顾问Agent
-Thinking In LangGraph开发一个LangGraph的Agent必须以LangGraph的思维来思考、分析业务。LangGraph的组成包括：
-
-Node：节点
-
-Edge：边，连接节点
-
-State：数据
-
-
-Node和Edge取决于业务流程，我们需要梳理业务流程，按照业务边界来划分职责，形成一个个Node，然后按业务流程顺序来定义节点执行顺序，这就是Edge。所以只要分析清楚了业务流程，Node和Edge就确定了。
-我们就按照这样的顺序来思考、分析需求。
-业务流程分析保险智能客服的职责很多，包括：
-
-
-
-能力
-说明
-
-
-
-闲聊
-用户与 AI 顾问聊天，但最终要引导到保险产品上
-
-
-产品咨询
-用户与 AI 顾问对话，询问保险产品信息，了解产品
-
-
-保险组合推荐
-AI 根据用户年龄、预算、职业和需求，不断与用户沟通，最终确定保险组合方案
-
-
-产品投保
-用户从方案中的某个产品进入传统投保流程 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/" title="Day10. LangGraph">Day10. LangGraph</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-24T12:00:00.000Z" title="发表于 2026-12-24 20:00:00">2026-12-24</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day10. LangGraph
-LangChain已经能帮助我们开发Agent、RAG系统了，为什么还要学习LangGraph呢？
-要明白这个问题，我们需要先弄清楚LangGraph到底能做什么。
-认识LangGraph让我们从AI应用的发展过程来了解LangGraph扮演的角色。
-AI应用的发展简单LLM应用在早期，AI应用就是简单的调用LLM：
-
-这时候的AI应用能力有限：
-
-无法调用工具
-
-无法访问外部数据
-
-无法实现复杂多步骤任务
-
-
-链式LLM应用（Chain）为了增强LLM应用的能力，人们开始自定义程序执行流程，添加额外的步骤：
-
-例如，在调用LLM前加入知识检索（retrieval），在模型调用之后加入工具调用（tool calls），此时整个由程序控制的工作流就形成了一个链条（Chain）。早期的LangChain也就是基于这种理念设计，这也是LangChain名字的由来。
-这种人工定制的工作流特点是稳定可靠（Reliable），你不管执行多少次，流程一定是这样，不会出现意外情况。但是它缺乏自主智能（Agentic），距离真正的智能体相差甚远。
-智能体（Agent）所 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/" title="Day09.保险顾问RAG">Day09.保险顾问RAG</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-23T12:00:00.000Z" title="发表于 2026-12-23 20:00:00">2026-12-23</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day09.保险顾问RAG
-智能保险顾问要回答用户与保险条款有关的问题，就必须有专业的保险条款作为支持，这就需要用到RAG技术了。本章我们就学习如何构建复杂的保险条款知识库，实现基于RAG的检索问答。
-思路分析先来回顾下RAG实现的整体流程，如图：
-
-构建知识库，也就是离线阶段，主要分成四步：
-
-解析保险条款PDF文档，转为Markdown
-
-切分文档，得到条款片段
-
-将条款片段向量化
-
-存入向量库
-
-
-检索回答，也就是在线阶段，分为三步：
-
-用户问题向量化
-
-根据问题向量检索知识片段
-
-根据片段生成答案
-
-
-不过，由于保险条款本身的特殊性，实际上知识库的构建和检索会复杂很多。我们一步步来分析。
-文档加载保险条款都是复杂的PDF格式，在课前资料中的【资料\08.保险条款\data\raw\kb】中能看到这些条款：
-
-内容格式多以复杂表格形式出现：
-
-针对这些内容，我们必须使用像MinerU这样的高级PDF处理工具。把PDF处理为纯文本格式的Markdown，然后再做进一步切分。
-切分策略保险条款结构复杂，切分策略也很特殊。
-文档结构切分由于保险条款的标题本身就是条款的条例，属于专业词汇 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/" title="Day08.Milvus">Day08.Milvus</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-22T12:00:00.000Z" title="发表于 2026-12-22 20:00:00">2026-12-22</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day08.Milvus
-之前我们都是使用InMemoryVectorStore这样的测试用向量库，而在项目中就必须使用企业级的高性能向量库了。今天我们就来学习企业最常用的高性能向量库就是Milvus
-学习目标：
-
-能使用Milvus定义Collection的Schema约束
-
-能使用Milvus定义Collection的稀疏和稠密索引
-
-能使用Milvus创建Collection
-
-能使用Milvus保存数据
-
-能使用Milvus混合检索
-
-能实现查询结果重排
-
-
-什么是MilvusMilvus 由 Zilliz 开发，并即将捐赠给 Linux 基金会旗下的 LF AI &amp; Data Foundation，现已成为全球领先的开源向量数据库项目之一。 该项目采用 Apache 2.0 许可证发布，大多数贡献者来自高性能计算（HPC）领域的专家，他们专长于构建大规模系统和优化硬件感知代码。核心贡献者包括来自 Zilliz、ARM、NVIDIA、AMD、Intel、Meta、IBM、Salesforce、阿里巴巴和微软的专业人士。
-有趣的是，Zilliz 的每个开源项目都以鸟类命名 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/" title="Day07. RAG">Day07. RAG</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-21T12:00:00.000Z" title="发表于 2026-12-21 20:00:00">2026-12-21</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day07. RAG
-大型语言模型（LLMs）功能强大，但存在几个关键局限性：
-
-知识局限性：模型的回答都来自于训练数据，对于完全未接触过的专业领域，无法给出正确的答案
-
-时间局限性：模型训练数据都来自于历史数据，比如DeepSeek的训练数据截止于2026年，无法回答实时问题
-
-
-而要解决这些问题，就需要用到RAG技术了。
-本章，我们就学习RAG技术，以及LangChain中如何实现RAG.
-认识RAGRAG，Retrieval-Augmented Generation，就是检索增强生成的意思。既，通过检索加载额外的知识作为上下文信息来增强LLM的生成回答。
-具体是什么意思呢？
-LLM的幻觉举例来说，某保险公司开发了一个自己的智能客服，希望智能客服可以7*24小时在线，回答用户与自家的保险产品、条款、理赔有关的问题。
-但是，受限于知识局限性，LLM对这家保险公司的产品、理赔条款完全不知道，是没办法回答的。如果强行回答，只能说一本正经的胡说八道，也就是所谓的幻觉。
-
-那么，怎么解决这个问题呢？
-外挂知识库按照RAG的思想，我们可以把LLM不知道的知识作为提示词的一部分发送给他，这样LL ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/20/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day06.%20%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/" title="Day06. 保险顾问Agent">Day06. 保险顾问Agent</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-20T12:00:00.000Z" title="发表于 2026-12-20 20:00:00">2026-12-20</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day06. 保险顾问Agent
-今天我们会使用前面所学的LangChain知识，来实现保险顾问Agent，目标：
-
-能实现PostgreSql实现Agent短期记忆
-
-能利用FastAPI管理Agent生命周期
-
-能基于SSE实现前端的流式对话
-
-能利用Checkpointer实现会话历史管理
-
-
-PostgreSQL Checkpointer之前LangChain入门中，我们使用 InMemorySaver 保存 Agent 的会话状态。它适合学习和测试，但数据只保存在当前进程中，一旦服务重启，会话记忆就会丢失。
-《安心保》保险顾问是一个需要长期运行的 Web 服务，因此本项目将 Checkpointer 换成基于 PostgreSQL 的实现。与InMemorySaver相比，区别只是会话状态会被持久化到数据库中。
-这里不再重复介绍 Checkpointer、会话状态和 thread_id 的作用，忘记的同学可以回顾 Day05 中的“会话记忆”部分。
-安装依赖LangGraph 的 PostgreSQL Checkpointer 不包含在 LangChain 的基础依赖中，需要 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/19/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day05.%20LangChain/" title="Day05. LangChain">Day05. LangChain</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-19T12:00:00.000Z" title="发表于 2026-12-19 20:00:00">2026-12-19</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day05. LangChain
-《安心保》的智能客服不仅仅是聊天机器人，还要对接业务能力，协助用户投保、理赔，这样的应用我们成为Agent，也就是智能体。而开发智能体最常用的框架就是LangChain，今天我们就来学习LangChain框架的使用。
-学习目标：
-
-知道ToolCalling原理
-
-会使用LangChain创建Agent
-
-会使用LangChain实现会话记忆
-
-会使用MCP
-
-会使用LangChain实现流式输出
-
-
-认识AgentLangChain框架的核心就是便捷的开发、调试、评估、部署Agent。那么问题来了：
-
-什么是Agent呢？
-
-什么是Agent什么是Agent，这其实没有一个标准的答案，每个人都有自己的理解。
-对于这个问题，LangChain创始人Harrison Chase有一个偏向技术性的答案：
-
-An AI agent is a system that uses an LLM to decide the control flow of an application.
-Agent是一种使用大语言模型（LLM）来决定应用程序控制流的系统。
-
-在人工智 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/18/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day04.%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/" title="Day04.会话管理">Day04.会话管理</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-18T12:00:00.000Z" title="发表于 2026-12-18 20:00:00">2026-12-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day04.会话管理
-智能客服需要支持多轮对话。用户可以同时拥有多个会话：
-
-会话数据分成两部分：
-
-会话标题、所属用户、创建时间等元数据保存在 chat_threads 表中；
-
-会话历史消息属于消息数据，将来用LangChain来管理。
-
-
-本章专注于会话管理功能。
-需要注意的是，保险商城有用户的概念，不同用户查看到的会话列表是不一样的，所以会话是与用户绑定的。
-不过，我们暂时不实现登录认证。前端在每次请求中固定携带 x-user-id 请求头，用它模拟当前登录用户，这里默认使用用户 ID 1，后续接入真实认证时再替换。
-本章我们要实现的功能包括：
-
-
-
-功能
-请求方式
-请求路径
-
-
-
-创建会话
-POST
-&#x2F;api&#x2F;v1&#x2F;chat-threads
-
-
-查询会话列表
-GET
-&#x2F;api&#x2F;v1&#x2F;chat-threads
-
-
-重命名会话
-PATCH
-&#x2F;api&#x2F;v1&#x2F;chat-threads&#x2F;{thread_id}
-
-
-删除会话
-DELETE
-&#x2F;api&#x2F;v1&#x2F;ch ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/17/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day03.%20%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%90%AD%E5%BB%BA/" title="Day03. 环境准备与项目搭建">Day03. 环境准备与项目搭建</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-17T12:00:00.000Z" title="发表于 2026-12-17 20:00:00">2026-12-17</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day03. 环境准备与项目搭建
-今日学习目标：
-
-能说出项目背景和系统架构
-
-会用 Docker Compose 启动基础设施
-
-理解项目结构和 pydantic-settings 配置管理
-
-能使用FastAPI的生命周期管理数据库连接
-
-能使用SqlAlchemy实现保险查询功能
-
-
-认识项目我们即将开发的「安心保」是一个在线保险商城，其中包含一个AI智能保险顾问，可以协助用户选购保险、理赔。
-
-《安心保》是一个在线保险商城，集合了各大保险公司的保险产品，让用户可以一站式构筑自己的保险组合方案。在商城中会展示大量不同类型的保险产品，例如：
-
-百万医疗险（“报销型”主力）：解决大病医疗费，社保报完剩下一万以上的部分，凭发票报销，最高能报几百万。主要担心的是“看不起病”。
-
-重疾险（“给付型”主力）：确诊合同约定的大病，直接赔一笔现金（比如买50万赔50万），这笔钱可以自由支配，用于还房贷、康复营养费或弥补收入损失。主要担心的是“养病没收入”。
-
-寿险（“责任型”主力）：在保障期内身故或全残，赔一笔钱给家人。主要防止家庭经济支柱突然倒下，房贷、子女教育、老人赡养无法维系。主要担心的是 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/16/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day02.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Docker/" title="Day02. 项目环境-Docker">Day02. 项目环境-Docker</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-16T12:00:00.000Z" title="发表于 2026-12-16 20:00:00">2026-12-16</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/AI/">AI</a></span></div><div class="content">Day02. 项目环境-Docker
-在昨天的课程中，我们学习了Linux操作系统的常见命令，在Linux上安装软件，以及如何在Linux上部署一个单体项目。大家想一想自己最大的感受是什么？
-我相信，除了个别天赋异禀的同学以外，大多数同学都会有相同的感受，那就是麻烦。核心体现在三点：
-
-命令太多了，记不住
-
-软件安装包名字复杂，不知道去哪里找
-
-安装和部署步骤复杂，容易出错
-
-
-其实上述问题不仅仅是新手，即便是运维在安装、部署的时候一样会觉得麻烦、容易出错 。
-特别是我们即将进入项目阶段的学习，项目动辄就是十几台、几十台、甚至上百台服务需要部署，有些大型项目甚至达到成千上万台服务。而由于每台服务器的运行环境不同，你写好的安装流程、部署脚本并不一定在每个服务器都能正常运行，经常会出错。这就给系统的部署运维带来了很多困难 。
-那么，有没有一种技术能够避免部署对服务器环境的依赖，减少复杂的部署流程呢？
-答案是肯定的，这就是我们今天要学习的Docker技术。你会发现，有了Docker以后项目的部署如丝般顺滑，大大减少了运维工作量。
-即便你对Linux不熟悉，你也能轻松部署各种常见软件、项目。
- ...</div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/page/2/#content-inner">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/#content-inner">7</a><a class="extend next" rel="next" href="/page/2/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Leon Walon</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">63</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">27</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">11</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/" title="Day11.优化保险顾问Agent">Day11.优化保险顾问Agent</a><time datetime="2026-12-25T12:00:00.000Z" title="发表于 2026-12-25 20:00:00">2026-12-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/" title="Day10. LangGraph">Day10. LangGraph</a><time datetime="2026-12-24T12:00:00.000Z" title="发表于 2026-12-24 20:00:00">2026-12-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/" title="Day09.保险顾问RAG">Day09.保险顾问RAG</a><time datetime="2026-12-23T12:00:00.000Z" title="发表于 2026-12-23 20:00:00">2026-12-23</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/" title="Day08.Milvus">Day08.Milvus</a><time datetime="2026-12-22T12:00:00.000Z" title="发表于 2026-12-22 20:00:00">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/" title="Day07. RAG">Day07. RAG</a><time datetime="2026-12-21T12:00:00.000Z" title="发表于 2026-12-21 20:00:00">2026-12-21</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分类</span>
-            <a class="card-more-btn" href="/categories/" title="查看更多">
-    <i class="fas fa-angle-right"></i></a>
-            </div>
-            <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">11</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Java/"><span class="card-category-list-name">Java</span><span class="card-category-list-count">21</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%89%8D%E7%AB%AF/"><span class="card-category-list-name">前端</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%90%8E%E7%AB%AF/"><span class="card-category-list-name">后端</span><span class="card-category-list-count">16</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93/"><span class="card-category-list-name">数据库</span><span class="card-category-list-count">7</span></a></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%95%B0%E5%AD%A6/"><span class="card-category-list-name">数学</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E7%94%9F%E6%B4%BB%E6%8A%80%E8%83%BD/"><span class="card-category-list-name">生活技能</span><span class="card-category-list-count">1</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E7%94%9F%E6%B4%BB%E6%8A%80%E8%83%BD/%E5%81%9A%E9%A5%AD/"><span class="card-category-list-name">做饭</span><span class="card-category-list-count">1</span></a></li></ul></li>
-            </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/Agent/" style="font-size: 1.17em; color: #999c9f">Agent</a> <a href="/tags/JDBC/" style="font-size: 1.1em; color: #999">JDBC</a> <a href="/tags/LangGraph/" style="font-size: 1.1em; color: #999">LangGraph</a> <a href="/tags/Spring/" style="font-size: 1.23em; color: #999ea6">Spring</a> <a href="/tags/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/" style="font-size: 1.1em; color: #999">环境搭建</a> <a href="/tags/JavaWeb/" style="font-size: 1.5em; color: #99a9bf">JavaWeb</a> <a href="/tags/%E5%BE%AE%E6%9C%8D%E5%8A%A1/" style="font-size: 1.37em; color: #99a4b2">微服务</a> <a href="/tags/Redis/" style="font-size: 1.43em; color: #99a6b9">Redis</a> <a href="/tags/Linux/" style="font-size: 1.1em; color: #999">Linux</a> <a href="/tags/ES/" style="font-size: 1.17em; color: #999c9f">ES</a> <a href="/tags/Java/" style="font-size: 1.23em; color: #999ea6">Java</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 1.1em; color: #999">数学</a> <a href="/tags/HTML5/" style="font-size: 1.1em; color: #999">HTML5</a> <a href="/tags/%E5%81%9A%E9%A5%AD/" style="font-size: 1.1em; color: #999">做饭</a> <a href="/tags/%E5%AE%B9%E5%99%A8/" style="font-size: 1.1em; color: #999">容器</a> <a href="/tags/%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/" style="font-size: 1.1em; color: #999">会话管理</a> <a href="/tags/LangChain/" style="font-size: 1.1em; color: #999">LangChain</a> <a href="/tags/Docker/" style="font-size: 1.1em; color: #999">Docker</a> <a href="/tags/Milvus/" style="font-size: 1.1em; color: #999">Milvus</a> <a href="/tags/MySQL/" style="font-size: 1.17em; color: #999c9f">MySQL</a> <a href="/tags/RAG/" style="font-size: 1.17em; color: #999c9f">RAG</a> <a href="/tags/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/" style="font-size: 1.17em; color: #999c9f">消息队列</a> <a href="/tags/Mybatis/" style="font-size: 1.1em; color: #999">Mybatis</a> <a href="/tags/SpringMVC/" style="font-size: 1.23em; color: #999ea6">SpringMVC</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" style="font-size: 1.37em; color: #99a4b2">数据库</a> <a href="/tags/%E6%96%87%E6%A1%A3%E7%BC%96%E8%BE%91/" style="font-size: 1.3em; color: #99a1ac">文档编辑</a> <a href="/tags/Web/" style="font-size: 1.1em; color: #999">Web</a></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><span class="card-archive-list-count">11</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">三月 2026</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/12/"><span class="card-archive-list-date">十二月 2025</span><span class="card-archive-list-count">1</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/02/"><span class="card-archive-list-date">二月 2025</span><span class="card-archive-list-count">1</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/10/"><span class="card-archive-list-date">十月 2024</span><span class="card-archive-list-count">1</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/06/"><span class="card-archive-list-date">六月 2024</span><span class="card-archive-list-count">4</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/05/"><span class="card-archive-list-date">五月 2024</span><span class="card-archive-list-count">37</span></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2024/04/"><span class="card-archive-list-date">四月 2024</span><span class="card-archive-list-count">4</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站资讯</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">63</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总访问量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-26T01:40:57.106Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By Leon Walon</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="algolia-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="search-wrap"><div id="algolia-search-input"></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-info"><div class="algolia-stats"></div><div class="algolia-poweredBy"></div></div></div></div></div><div id="search-mask"></div><script src="https://cdn.jsdelivr.net/npm/algoliasearch@4.22.1/dist/algoliasearch-lite.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instantsearch.js@4.65.0/dist/instantsearch.production.min.js"></script><script src="/js/search/algolia.js?v=4.13.0"></script></div></div></body></html>
+  </ul>
+</section>
+
+
+<section class="home-block">
+  <div class="block-head"><h2>按目录浏览</h2><span class="block-count">7</span></div>
+  <div class="sec-grid">
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>工具</h3>
+        <span class="sec-count">4 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2025/12/08/%E5%B7%A5%E5%85%B7/git%E6%93%8D%E4%BD%9C%E7%AC%94%E8%AE%B0/">git操作笔记</a>
+          <time>2025-12-08</time>
+        </li>
+        
+        <li>
+          <a href="/2025/02/20/%E5%B7%A5%E5%85%B7/VS%20Code%E4%B8%AD%E7%9A%84vim/">VS Code中的vim</a>
+          <time>2025-02-20</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/14/%E5%B7%A5%E5%85%B7/%E7%BC%96%E8%BE%91%E5%99%A8/">typora</a>
+          <time>2024-05-14</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/14/%E5%B7%A5%E5%85%B7/%E6%B5%8B%E8%AF%95markmap/">测试markmap</a>
+          <time>2024-05-14</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>其他</h3>
+        <span class="sec-count">1 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2024/05/15/%E5%85%B6%E4%BB%96/%E5%81%9A%E9%A5%AD/%E8%8F%9C%E8%B0%B1/">菜谱</a>
+          <time>2024-05-15</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>前端</h3>
+        <span class="sec-count">1 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2024/10/12/%E5%89%8D%E7%AB%AF/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91%E6%A0%B8%E5%BF%83%E6%80%BB%E7%BB%93/">前端开发核心总结</a>
+          <time>2024-10-12</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>数据库</h3>
+        <span class="sec-count">8 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2024/05/30/%E6%95%B0%E6%8D%AE%E5%BA%93/Mysql/MySQL%E9%AB%98%E7%BA%A7%E7%AF%87_02_%E7%B4%A2%E5%BC%95%E5%8F%8A%E8%B0%83%E4%BC%98%E7%AF%87/">MySQL高级篇_02_索引及调优篇</a>
+          <time>2024-05-30</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/30/%E6%95%B0%E6%8D%AE%E5%BA%93/Mysql/MySQL%E9%AB%98%E7%BA%A7%E7%AF%87_01_%E6%9E%B6%E6%9E%84%E7%AF%87/">MySQL高级篇_01_架构篇</a>
+          <time>2024-05-30</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/29/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_06_%E5%8E%9F%E7%90%86%E7%AF%87/">Redis入门到实战_06_原理篇</a>
+          <time>2024-05-29</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/28/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_05_%E9%AB%98%E7%BA%A7%E7%AF%87-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/">Redis入门到实战_05_高级篇-最佳实践</a>
+          <time>2024-05-28</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/28/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_04_%E9%AB%98%E7%BA%A7%E7%AF%87-%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98/">Redis入门到实战_04_高级篇-多级缓存</a>
+          <time>2024-05-28</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/26/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_03_%E9%AB%98%E7%BA%A7%E7%AF%87-%E5%88%86%E5%B8%83%E5%BC%8F%E7%BC%93%E5%AD%98/">Redis入门到实战_03_高级篇-分布式缓存</a>
+          <time>2024-05-26</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_02_%E5%AE%9E%E6%88%98%E7%AF%87/">Redis入门到实战_02_实战篇</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/%E6%95%B0%E6%8D%AE%E5%BA%93/Redis/Redis%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98_01_%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/">Redis入门到实战_01_快速入门</a>
+          <time>2024-05-12</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>数学</h3>
+        <span class="sec-count">1 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2024/05/14/%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E4%B9%A6%E7%B1%8D/">数学书籍</a>
+          <time>2024-05-14</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>AI</h3>
+        <span class="sec-count">14 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day11.优化保险顾问Agent</a>
+          <time>2026-12-25</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/">Day10. LangGraph</a>
+          <time>2026-12-24</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/">Day09.保险顾问RAG</a>
+          <time>2026-12-23</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/">Day08.Milvus</a>
+          <time>2026-12-22</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/">Day07. RAG</a>
+          <time>2026-12-21</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/20/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day06.%20%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day06. 保险顾问Agent</a>
+          <time>2026-12-20</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/19/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day05.%20LangChain/">Day05. LangChain</a>
+          <time>2026-12-19</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/18/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day04.%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/">Day04.会话管理</a>
+          <time>2026-12-18</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/17/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day03.%20%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%90%AD%E5%BB%BA/">Day03. 环境准备与项目搭建</a>
+          <time>2026-12-17</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/16/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day02.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Docker/">Day02. 项目环境-Docker</a>
+          <time>2026-12-16</time>
+        </li>
+        
+        <li>
+          <a href="/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/">Day01. 项目环境-Linux</a>
+          <time>2026-12-15</time>
+        </li>
+        
+        <li>
+          <a href="/2026/03/19/AI/AI%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E8%81%8C%E8%B4%A3/">AI与使用者的职责</a>
+          <time>2026-03-19</time>
+        </li>
+        
+        <li>
+          <a href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/cursor%E4%BD%BF%E7%94%A8/">cursor使用</a>
+          <time>2026-03-16</time>
+        </li>
+        
+        <li>
+          <a href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/claude%E4%BD%BF%E7%94%A8/">claude使用</a>
+          <time>2026-03-16</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="sec-card">
+      <div class="sec-head">
+        <h3>Java编程</h3>
+        <span class="sec-count">30 篇</span>
+      </div>
+      <ul class="sec-list">
+        
+        <li>
+          <a href="/2026/03/16/Java%E7%BC%96%E7%A8%8B/Java%E8%AF%AD%E6%B3%95/Effective%20Java/">Effective Java</a>
+          <time>2026-03-16</time>
+        </li>
+        
+        <li>
+          <a href="/2024/06/16/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_04_Filter-Transaction-Listener/">JavaWeb_servlet使用与手撕MVC框架_04_Filter-Transaction-Listener</a>
+          <time>2024-06-16</time>
+        </li>
+        
+        <li>
+          <a href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_03_MVC%E4%B8%8EIOC/">JavaWeb_servlet使用与手撕MVC框架_03_MVC与IOC</a>
+          <time>2024-06-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_02_%E6%89%8B%E6%92%95MVC/">JavaWeb_servlet使用与手撕MVC框架_02_手撕MVC</a>
+          <time>2024-06-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/06/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_servlet%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%89%8B%E6%92%95MVC%E6%A1%86%E6%9E%B6_01_tomcat%E4%B8%8Eservlet/">JavaWeb_servlet使用与手撕MVC框架_01_tomcat与servlet</a>
+          <time>2024-06-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_02_%E7%AC%AC%E4%BA%8C%E7%AB%A0_HTML%E4%B8%8ECSS/">JavaWeb_02_第二章_HTML与CSS</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_08_%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E5%BE%AE%E5%A4%B4%E6%9D%A1%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/">微头条项目开发</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_07_%E7%AC%AC%E4%B8%83%E7%AB%A0_%E5%89%8D%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%8C%96/">JavaWeb_07_第七章_前端工程化</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_01_%E7%AC%AC%E4%B8%80%E7%AB%A0_%E6%A6%82%E8%BF%B0/">JavaWeb_01_第一章_概述</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_03_%E7%AC%AC%E4%B8%89%E7%AB%A0_JavaScript/">JavaWeb_03_第三章_JavaScript</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_04_%E7%AC%AC%E5%9B%9B%E7%AB%A0_XML_Tomcat_HTTP/">JavaWeb_04_第四章_XML_Tomcat_HTTP</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_05_%E7%AC%AC%E4%BA%94%E7%AB%A0_Servlet/">JavaWeb_05_第五章_Servlet</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/JavaWeb/JavaWeb_06_%E7%AC%AC%E5%85%AD%E7%AB%A0_%E4%BC%9A%E8%AF%9D_%E8%BF%87%E6%BB%A4%E5%99%A8_%E7%9B%91%E5%90%AC%E5%99%A8/">JavaWeb_06_第六章_会话_过滤器_监听器</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SpringMVC%E8%AF%B7%E6%B1%82%E6%B5%81%E7%A8%8B%E8%AE%BE%E8%AE%A1/">SpringMVC请求流程设计</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E5%AD%A6%E4%B9%A0-%E4%B8%8B-SSM%E6%95%B4%E5%90%88%E4%B8%8E%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6/">SrpingMVC学习-下-SSM整合与常用组件</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E8%AF%B7%E6%B1%82%E5%A4%84%E7%90%86%E6%BA%90%E7%A0%81%E8%AF%A6%E8%A7%A3/">SrpingMVC请求处理源码详解</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/15/Java%E7%BC%96%E7%A8%8B/Spring/SrpingMVC/SrpingMVC%E5%AD%A6%E4%B9%A0-%E4%B8%8A-%E5%85%A5%E9%97%A8%E4%B8%8ERESTful/">SrpingMVC学习-上-入门与RESTful</a>
+          <time>2024-05-15</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/14/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/Mybatis%E4%BD%BF%E7%94%A8%E4%BB%8B%E7%BB%8D/">Mybatis使用介绍</a>
+          <time>2024-05-14</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/14/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/JDBC%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/">JDBC核心技术</a>
+          <time>2024-05-14</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_03_%E4%B9%8BAOP%E4%B8%8E%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/">Spring框架之AOP与事务管理</a>
+          <time>2024-05-13</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_02_%E4%B9%8B%E7%AC%AC%E4%B8%89%E6%96%B9bean%E4%B8%8E%E6%B3%A8%E8%A7%A3%E5%BC%80%E5%8F%91/">Spring框架之第三方bean与注解开发</a>
+          <time>2024-05-13</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/13/Java%E7%BC%96%E7%A8%8B/Spring/Spring%E6%A1%86%E6%9E%B6_01_%E4%B9%8BIOC%E4%B8%8EDI/">Spring框架之IOC与DI</a>
+          <time>2024-05-13</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6ES-%E4%B8%8B/">微服务常用组件ES-下</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6ES-%E4%B8%8A/">微服务常用组件ES-上</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6MQ-%E4%B8%8B/">微服务常用组件MQ-下</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%B8%B8%E7%94%A8%E7%BB%84%E4%BB%B6MQ-%E4%B8%8A/">微服务常用组件MQ-上</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%8B/">微服务入门与基本组件的使用-下</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%AD/">微服务入门与基本组件的使用-中</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/05/12/Java%E7%BC%96%E7%A8%8B/%E5%BE%AE%E6%9C%8D%E5%8A%A1/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%9F%BA%E6%9C%AC%E7%BB%84%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8-%E4%B8%8A/">微服务入门与基本组件的使用-上</a>
+          <time>2024-05-12</time>
+        </li>
+        
+        <li>
+          <a href="/2024/04/25/Java%E7%BC%96%E7%A8%8B/%E5%B8%B8%E7%94%A8%E6%A1%86%E6%9E%B6/MybatisPlus%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">MybatisPlus使用教程</a>
+          <time>2024-04-25</time>
+        </li>
+        
+      </ul>
+    </div>
+    
+  </div>
+</section>
+
+<section class="home-block">
+  <div class="block-head"><h2>最近更新</h2></div>
+  <ul class="doc-list">
+    
+    <li>
+      <a href="/2026/12/25/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day11.%E4%BC%98%E5%8C%96%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day11.优化保险顾问Agent</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-25</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/24/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day10.%20LangGraph/">Day10. LangGraph</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-24</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/23/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day09.%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AERAG/">Day09.保险顾问RAG</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-23</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/22/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day08.Milvus/">Day08.Milvus</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-22</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/21/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day07.%20RAG/">Day07. RAG</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-21</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/20/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day06.%20%E4%BF%9D%E9%99%A9%E9%A1%BE%E9%97%AEAgent/">Day06. 保险顾问Agent</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-20</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/19/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day05.%20LangChain/">Day05. LangChain</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-19</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/18/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day04.%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86/">Day04.会话管理</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-18</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/17/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day03.%20%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%90%AD%E5%BB%BA/">Day03. 环境准备与项目搭建</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-17</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/16/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day02.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Docker/">Day02. 项目环境-Docker</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-16</time>
+    </li>
+    
+    <li>
+      <a href="/2026/12/15/AI/Python%E4%B8%8E%E5%A4%9AAgent%E6%90%AD%E5%BB%BA%E4%BC%81%E4%B8%9A%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/Day01.%20%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83-Linux/">Day01. 项目环境-Linux</a>
+      <span class="doc-dir">AI / Python与多Agent搭建企业应用开发</span>
+      <time>2026-12-15</time>
+    </li>
+    
+    <li>
+      <a href="/2026/03/19/AI/AI%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%80%85%E7%9A%84%E8%81%8C%E8%B4%A3/">AI与使用者的职责</a>
+      <span class="doc-dir">AI</span>
+      <time>2026-03-19</time>
+    </li>
+    
+    <li>
+      <a href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/cursor%E4%BD%BF%E7%94%A8/">cursor使用</a>
+      <span class="doc-dir">AI / AI工具</span>
+      <time>2026-03-16</time>
+    </li>
+    
+    <li>
+      <a href="/2026/03/16/AI/AI%E5%B7%A5%E5%85%B7/claude%E4%BD%BF%E7%94%A8/">claude使用</a>
+      <span class="doc-dir">AI / AI工具</span>
+      <time>2026-03-16</time>
+    </li>
+    
+    <li>
+      <a href="/2026/03/16/Java%E7%BC%96%E7%A8%8B/Java%E8%AF%AD%E6%B3%95/Effective%20Java/">Effective Java</a>
+      <span class="doc-dir">Java编程 / Java语法</span>
+      <time>2026-03-16</time>
+    </li>
+    
+  </ul>
+</section>
+
+    </main>
+
+    
+  </div>
+
+  <footer class="wiki-footer">
+  <div class="footer-inner">
+    <span>© 2026 Leon Walon</span>
+    <span class="footer-note">Hexo · wiki theme</span>
+  </div>
+</footer>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-field">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索标题、目录或正文…" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" id="searchClose" aria-label="关闭">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">输入关键词开始搜索</div>
+    </div>
+    <div class="search-foot">↑ ↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
+</div>
+
+  <script src="/js/wiki.js"></script>
+</body>
+</html>
